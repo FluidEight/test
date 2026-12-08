@@ -74,6 +74,8 @@ button, input, select, textarea { font: inherit; }
 
 
 /* chrome */
+.proto-banner { margin: 0; max-width: none; padding: var(--space-xs) var(--gutter); background: var(--color-paper-3); color: var(--color-ink-2); font-size: var(--text-sm); text-align: center; }
+.proto-banner a { color: var(--color-ink); }
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
 .skip:focus-visible { top: var(--space-md); }
 .nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
@@ -394,7 +396,8 @@ dl.rows { margin: 0; }
 </style>
 </head>
 <body>
-<a class="skip" href="#index/main-index">Naar de inhoud</a>
+<p class="proto-banner">Ontwerpvoorstel voor de nieuwe website van Zanglust, december 2026. Dit is niet de officiële site: concerten, tickets en info staan op <a href="https://www.zanglust.be/">zanglust.be</a>.</p>
+<a class="skip" href="#index--main-index">Naar de inhoud</a>
 <div data-page="index" data-title="Koninklijk Koor en Orkest Zanglust Tielt, honderd jaar in 2027">
 <header class="nav">
   <div class="container nav__inner">
@@ -406,7 +409,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
     </nav>
     <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
     <details class="nav__menu">
@@ -418,7 +421,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
       </nav>
     </details>
   </div>
@@ -435,7 +438,7 @@ dl.rows { margin: 0; }
       <p class="lead">Het nieuwjaarsconcert waarmee Zanglust zijn honderdste jaar opent.</p>
       <div class="actions">
         <a class="btn btn--primary" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets voor Sprong</a>
-        <a class="btn btn--ghost" href="#index/programma">Het programma</a>
+        <a class="btn btn--ghost" href="#index--programma">Het programma</a>
       </div>
     </div>
     <figure class="hero__poster" data-slot="affiche" data-alt="Affiche van Sprong, het nieuwjaarsconcert van 9 en 10 januari 2027 in CC Gildhof Tielt">
@@ -578,7 +581,7 @@ dl.rows { margin: 0; }
   <div class="container">
     <div class="split-head">
       <h2>Met de steun van</h2>
-      <a class="link" href="#steun/sponsor-worden">Sponsor worden</a>
+      <a class="link" href="#steun--sponsor-worden">Sponsor worden</a>
     </div>
     <ul class="sponsors__grid">
       <li><figure class="sponsor" data-slot="sponsor-vulkoprin" data-alt="Logo van Vulkoprin">Vulkoprin</figure></li>
@@ -651,7 +654,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
     </nav>
     <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
     <details class="nav__menu">
@@ -663,7 +666,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
       </nav>
     </details>
   </div>
@@ -695,7 +698,7 @@ dl.rows { margin: 0; }
           <p>Het nieuwjaarsconcert waarmee we ons honderdste jaar openen. Klassieke meesterwerken van Dvořák en Borodin naast originele arrangementen uit Les Misérables en The Mission, met warme koorklanken en het volle orkest.</p>
           <div class="actions">
             <a class="btn btn--primary" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets voor Sprong</a>
-            <a class="link" href="#index/programma">Het programma</a>
+            <a class="link" href="#index--programma">Het programma</a>
           </div>
         </div>
         <figure class="event__photo event__photo--poster" data-slot="affiche-concerten" data-alt="Affiche van Sprong">
@@ -761,7 +764,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact" aria-current="page">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
     </nav>
     <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
     <details class="nav__menu">
@@ -773,7 +776,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact" aria-current="page">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
       </nav>
     </details>
   </div>
@@ -833,7 +836,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
     </nav>
     <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
     <details class="nav__menu">
@@ -845,7 +848,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
       </nav>
     </details>
   </div>
@@ -904,7 +907,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
     </nav>
     <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
     <details class="nav__menu">
@@ -916,7 +919,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
       </nav>
     </details>
   </div>
@@ -991,7 +994,7 @@ dl.rows { margin: 0; }
     <div class="article__body prose">
       <p>Van het ontstaan tot 2014 was Zanglust een feitelijke vereniging. Daarna werd ze de vzw Koninklijk Koor en Orkest Zanglust. In die periode werd Zanglust na elkaar voorgezeten door Remi Hoste, Alfons Desmet, Jos Boone, Henry Loosveldt, Leon Van Luchene, opnieuw Henry Loosveldt, Eric Van Luchene, Daniël Vander Meulen, Jan De Poortere en Els Maes, die op 28 juli 2013 na een slepende ziekte overleed.</p>
       <p>Op 27 december 2013 nam Philippe Vindevogel de taak van voorzitter op zich. Sinds eind 2025 draagt <strong>Merel Lefevere</strong> de fakkel als voorzitter.</p>
-      <p><a href="#over/bestuur">Het huidige bestuur</a></p>
+      <p><a href="#over--bestuur">Het huidige bestuur</a></p>
     </div>
   </div>
 </section>
@@ -1008,7 +1011,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister" aria-current="page">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
     </nav>
     <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
     <details class="nav__menu">
@@ -1020,7 +1023,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister" aria-current="page">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
       </nav>
     </details>
   </div>
@@ -1102,7 +1105,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
     </nav>
     <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
     <details class="nav__menu">
@@ -1114,7 +1117,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
       </nav>
     </details>
   </div>
@@ -1173,7 +1176,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
     </nav>
     <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
     <details class="nav__menu">
@@ -1185,7 +1188,7 @@ dl.rows { margin: 0; }
         <a href="#steun">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
       </nav>
     </details>
   </div>
@@ -1249,7 +1252,7 @@ dl.rows { margin: 0; }
         <a href="#steun" aria-current="page">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
     </nav>
     <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
     <details class="nav__menu">
@@ -1261,7 +1264,7 @@ dl.rows { margin: 0; }
         <a href="#steun" aria-current="page">Steun</a>
         <a href="#kijk-en-luister">Kijk en luister</a>
         <a href="#contact">Contact</a>
-        <a href="#index/leden">Leden</a>
+        <a href="#index--leden">Leden</a>
       </nav>
     </details>
   </div>
@@ -1366,7 +1369,7 @@ dl.rows { margin: 0; }
 <script>(() => {
   const pages = [...document.querySelectorAll('[data-page]')];
   const show = () => {
-    const [name, frag] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const [name, frag] = decodeURIComponent(location.hash.slice(1)).split('--');
     const page = pages.find((p) => p.dataset.page === name) || pages[0];
     pages.forEach((p) => { p.hidden = p !== page; });
     document.title = page.dataset.title;

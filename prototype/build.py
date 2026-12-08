@@ -7,9 +7,11 @@ Each src file starts with three comment lines:
 followed by the content of <main>.
 
 Run:  python3 build.py
-Writes one .html per src file next to this script, plus zanglust-prototype.html:
-a single file with every page, the styles and the photos inside, that opens by
-double-clicking (pages switch with #page links).
+Writes one .html per src file next to this script, plus:
+- zanglust-prototype.html: a single file with every page, the styles and the
+  photos inside, that opens by double-clicking (pages switch with #page links);
+- artifact/: the same single page with the photos and the heading font as files
+  beside it, for a private claude.ai link the board can open.
 """
 import base64
 import pathlib
@@ -123,7 +125,7 @@ ROUTER = """
 <script>(() => {
   const pages = [...document.querySelectorAll('[data-page]')];
   const show = () => {
-    const [name, frag] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const [name, frag] = decodeURIComponent(location.hash.slice(1)).split('--');
     const page = pages.find((p) => p.dataset.page === name) || pages[0];
     pages.forEach((p) => { p.hidden = p !== page; });
     document.title = page.dataset.title;
@@ -193,6 +195,16 @@ PARTIALS = {
 }
 
 
+BANNER = """<p class="proto-banner">Ontwerpvoorstel voor de nieuwe website van Zanglust, december 2026. Dit is niet de officiële site: concerten, tickets en info staan op <a href="https://www.zanglust.be/">zanglust.be</a>.</p>
+"""
+
+BOSKA = """@font-face { font-family: "Boska"; src: url("fonts/boska-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+"""
+
+SEARCH = """<meta name="claude:search" content="Ontwerpvoorstel voor een nieuwe website van een koor en symfonisch orkest uit Tielt dat honderd jaar bestaat. Je bladert door een homepage met een concertaffiche en pagina's over concerten, geschiedenis, dirigent, meedoen, steun met sponsortegels, archief en contact. Donkere concertzaal-stijl met crèmekleurige serifkoppen en goud accent; een prototype van een verenigingswebsite.">
+"""
+
+
 def parse(path):
     text = path.read_text(encoding="utf-8")
     meta = dict(re.findall(r"<!-- (\w+): (.*?) -->", text[:600]))
@@ -231,14 +243,14 @@ def inline_images(html, cache={}):
 
 
 def bundle_links(html, name):
-    # page.html#frag -> #page/frag, page.html -> #page, #frag -> #name/frag
+    # page.html#frag -> #page--frag, page.html -> #page, #frag -> #name--frag
     def repl(m):
         href = m.group(1)
         if href.startswith("#"):
-            return f'href="#{name}/{href[1:]}"'
+            return f'href="#{name}--{href[1:]}"'
         page, _, frag = href.partition("#")
         key = page[:-5]
-        return f'href="#{key}/{frag}"' if frag else f'href="#{key}"'
+        return f'href="#{key}--{frag}"' if frag else f'href="#{key}"'
 
     return re.sub(r'href="((?:[a-z-]+\.html)?(?:#[a-z0-9-]*)?)"', lambda m: repl(m) if m.group(1) else m.group(0), html)
 
@@ -256,21 +268,36 @@ def main():
     blocks = []
     for name, meta, body in pages:
         inner = nav(meta.get("nav", "").strip()) + f'\n<main id="main-{name}">\n' + body.strip() + "\n</main>\n"
-        inner = bundle_links(inner, name).replace('href="#index/', 'href="#index/')
+        inner = bundle_links(inner, name)
         title = meta["title"].replace('"', "&quot;")
         blocks.append(f'<div data-page="{name}" data-title="{title}">{inner}</div>')
     home = pages[0][1]
     single = (
         HEAD.format(title=home["title"], desc=home["desc"])
         .replace('<link rel="stylesheet" href="site.css">', "<style>\n" + inline_css() + "\n</style>")
-        .replace('href="#main"', 'href="#index/main-index"')
+        .replace('href="#main"', 'href="#index--main-index"')
+        .replace("<body>\n", "<body>\n" + BANNER)
         + "\n".join(blocks)
         + bundle_links(FOOTER, "index")
         + ROUTER
         + SCRIPT
     )
     (ROOT / "zanglust-prototype.html").write_text(inline_images(single), encoding="utf-8")
-    print("built", ", ".join(p[0] for p in pages), "and zanglust-prototype.html")
+
+    # artifact: Fontshare is not reachable from a claude.ai page, so Boska ships as a file
+    out = ROOT / "artifact"
+    (out / "img" / "zanglust").mkdir(parents=True, exist_ok=True)
+    (out / "fonts").mkdir(exist_ok=True)
+    art = single.replace(
+        '<link href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" rel="stylesheet">\n', ""
+    ).replace("<style>\n", "<style>\n" + BOSKA, 1).replace(
+        "</title>\n", "</title>\n" + SEARCH + '<meta name="robots" content="noindex">\n', 1
+    )
+    (out / "index.html").write_text(art, encoding="utf-8")
+    for rel in sorted(set(re.findall(r'src="(img/[a-z0-9/-]+\.jpg)"', art))):
+        (out / rel).write_bytes((ROOT / rel).read_bytes())
+    (out / "fonts" / "boska-500.woff2").write_bytes((ROOT / "fonts" / "boska-500.woff2").read_bytes())
+    print("built", ", ".join(p[0] for p in pages), "zanglust-prototype.html and artifact/")
 
 
 if __name__ == "__main__":
