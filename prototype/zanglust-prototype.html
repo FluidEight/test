@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koninklijk Koor en Orkest Zanglust Tielt, honderd jaar in 2027</title>
+<meta name="description" content="Vierstemmig koor en symfonisch orkest uit Tielt. Concerten, tickets en meedoen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Catalogue (concert bill as the index) · genre: editorial · theme: Specimen (deal manual: user tone klassiek & elegant; dealt broadside/formwork/ink refused) · job: attend · draw: 2337a1
+ * hero: Index · nav: three-part bar (swap from search-led: five destinations, nothing to search) · footer: letter close · imagery: photographs, library 1, duotone · signature: Sprong set at poster size with its cap height, x-height and baseline drawn as guides, leading the 2027 concert bill
+ * axes: light/high-contrast-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: P, a calm programme-booklet page for a hundred-year-old choir; the argument is the bill itself, so the concerts lead and the history is one sentence */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(96.5% 0.016 82); --color-paper-2: oklch(93.5% 0.02 80); --color-paper-3: oklch(89% 0.024 78);
+  --color-ink: oklch(17% 0.012 60); --color-ink-2: oklch(28% 0.014 60); --color-muted: oklch(49% 0.014 65);
+  --color-rule: oklch(80% 0.018 75); --color-rule-2: oklch(66% 0.02 72);
+  --color-accent: oklch(45% 0.18 262); --color-accent-ink: oklch(97% 0.012 82); --color-focus: oklch(50% 0.18 262);
+  --color-guide: oklch(55% 0.16 262 / 0.5);
+  --font-display: "Bodoni Moda", ui-serif, Georgia, serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Geist Mono", ui-monospace, monospace;
+  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px;
+  --shadow-card: none;
+  --tracking-display: -0.02em; --display-weight: 400; --display-optical: 96;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+.num, .figure, td.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-slot] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2, var(--color-paper)), var(--color-paper-3, var(--color-paper))); }
+[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+/* photographs: duotone ink paper con=8 */
+[data-slot]:has(> img) { isolation: isolate; background: var(--color-paper); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+[data-slot] > img { z-index: 0; filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; }
+[data-slot]:has(> img)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-ink); mix-blend-mode: lighten; pointer-events: none; }
+
+
+/* chrome */
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav__inner { display: flex; align-items: center; gap: var(--space-xl); min-height: 72px; }
+.wordmark { font-family: var(--font-display); font-size: var(--text-xl); font-variation-settings: "opsz" 96; letter-spacing: var(--tracking-display); text-decoration: none; white-space: nowrap; }
+.nav__links { display: flex; gap: var(--space-lg); margin-inline: auto; }
+.nav__links a, .nav__menu a { font-size: var(--text-sm); font-weight: 500; text-decoration: none; white-space: nowrap; color: var(--color-ink-2); transition: color var(--dur-short) var(--ease-out); }
+.nav__links a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
+.nav__links a:focus-visible, .wordmark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.nav__menu { display: none; }
+.nav__menu summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 500; list-style: none; }
+.nav__menu summary::-webkit-details-marker { display: none; }
+.nav__menu summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.nav__menu nav { position: absolute; left: 0; right: 0; top: 100%; display: grid; gap: var(--space-sm); padding: var(--space-lg) var(--gutter); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav__menu:not([open]) nav { display: none; }
+.nav__menu nav a { font-size: var(--text-md); padding-block: var(--space-xs); }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-card); font: 500 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn--primary { background: var(--color-ink); color: var(--color-paper); }
+.btn--primary:hover { background: var(--color-ink-2); }
+.btn--secondary { background: transparent; color: var(--color-ink); }
+.btn--secondary:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.nav__cta { min-height: 44px; }
+.link, .link-on-ink { font-weight: 500; text-decoration-line: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.18em; transition: color var(--dur-short) var(--ease-out); }
+.link:hover, .link-on-ink:hover { text-decoration-thickness: 2px; }
+.link:focus-visible, .link-on-ink:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.link:active, .link-on-ink:active { opacity: 0.8; }
+.link-on-ink { color: var(--color-paper); text-decoration-color: var(--color-paper); }
+.link-on-ink:focus-visible { outline-color: var(--color-paper); }
+.members__links a, .footer a, .bill__lead-link { transition: color var(--dur-short) var(--ease-out); }
+.members__links a:focus-visible, .footer a:focus-visible, .bill__lead-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.members__links a:hover, .footer a:hover { text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.members__links a:active, .footer a:active { opacity: 0.8; }
+
+/* type helpers */
+h1, h2 { font-variation-settings: "opsz" var(--display-optical); line-height: 1.02; }
+h3 { font-optical-sizing: auto; line-height: 1.15; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+.fill { padding: 0 0.25em; border: 1px dashed color-mix(in oklch, var(--color-muted) 70%, transparent); color: var(--color-muted); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* hero: the concert bill */
+.hero { padding-block: var(--space-2xl) var(--space-xl); }
+.hero__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; }
+.hero__head h1 { grid-column: 1 / 8; font-size: var(--text-display-s); max-width: 16ch; }
+.hero__aside { grid-column: 9 / 13; }
+.bill { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; border-top: var(--rule-hair) solid var(--color-ink); }
+.bill > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.bill > li > time { grid-column: 1 / 4; font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.bill > li > span { grid-column: 4 / 13; font-family: var(--font-display); font-size: var(--text-title); }
+.bill > .bill__lead { align-items: end; padding-block: var(--space-lg) var(--space-lg); }
+.bill__lead-link { grid-column: 1 / 9; position: relative; display: block; text-decoration: none; }
+.bill__word { display: block; font-family: var(--font-display); font-size: clamp(5rem, 11vw, 10.5rem); font-variation-settings: "opsz" 96; letter-spacing: -0.03em; line-height: 1; padding-bottom: 0.12em; }
+.bill__lead-link:hover .bill__word { color: var(--color-ink-2); }
+.specimen { position: absolute; inset: 0; pointer-events: none; font-size: clamp(5rem, 11vw, 10.5rem); line-height: 1; }
+.guide { position: absolute; left: 0; right: 0; border-top: var(--rule-hair) solid var(--color-guide); }
+.guide small { position: absolute; right: 0; top: var(--space-2xs); font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-accent); }
+.guide--cap { top: 0.1em; }
+.guide--x { top: 0.385em; }
+.guide--base { top: 0.86em; }
+.bill__meta { grid-column: 9 / 13; display: grid; gap: var(--space-xs); padding-bottom: var(--space-sm); }
+.bill__kind { font-size: var(--text-sm); color: var(--color-muted); }
+.bill__date { font-family: var(--font-display); font-size: var(--text-title); line-height: 1.2; }
+
+/* section rhythm */
+.programme { padding-block: var(--section-gap) var(--section-gap-s); }
+.history { padding-block: var(--section-gap-s); }
+.join { padding-block: var(--section-gap-l) var(--section-gap); }
+.support { padding-block: var(--section-gap-s) var(--section-gap); }
+.members { padding-block: var(--space-3xl); }
+.split-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
+.split-head h2 { grid-column: 1 / 7; }
+.split-head .lead { grid-column: 8 / 13; color: var(--color-ink-2); }
+
+/* programme rows */
+.rows { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-ink); }
+.rows li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.rows h3 { grid-column: 1 / 7; font-size: var(--text-2xl); }
+.rows p { grid-column: 7 / 12; color: var(--color-ink-2); }
+.programme__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg); margin-top: var(--space-xl); }
+
+/* history on the ink band */
+.band-ink { background: var(--color-ink); color: var(--color-paper); }
+.statement { font-family: var(--font-display); font-size: var(--text-section); font-variation-settings: "opsz" 96; letter-spacing: var(--tracking-display); line-height: 1.12; max-width: 24ch; text-wrap: balance; }
+.rule--double { margin: var(--space-2xl) 0 0; border: 0; border-top: 3px double var(--color-rule-2); }
+.conductors { width: 100%; border-collapse: collapse; }
+.conductors th, .conductors td { padding-block: var(--space-md); text-align: left; border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-paper) 22%, transparent); font-weight: 400; }
+.conductors thead th { font-size: var(--text-sm); color: var(--color-paper-3); font-weight: 500; white-space: nowrap; }
+.conductors tbody th { font-family: var(--font-display); font-size: var(--text-title); width: 60%; }
+.conductors td { font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-paper-2); }
+.history .link-on-ink { display: inline-block; margin-top: var(--space-xl); }
+
+/* join */
+.photo { aspect-ratio: 21 / 9; min-height: 440px; margin: 0; border-radius: var(--radius-card); }
+.schedule { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: var(--space-xl) 0; }
+.schedule > div { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+.schedule dt { font-family: var(--font-display); font-size: var(--text-title); line-height: 1.2; }
+.schedule dd { margin: var(--space-xs) 0 0; color: var(--color-ink-2); }
+
+/* support: cells */
+.cells { list-style: none; margin: 0 0 var(--space-xl); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: var(--rule-hair) solid var(--color-rule); }
+.cells li { min-height: 240px; padding: var(--space-xl); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-lg); }
+.cells li + li { border-left: var(--rule-hair) solid var(--color-rule); }
+.cells h3 { font-size: var(--text-2xl); }
+.cells p { color: var(--color-ink-2); }
+
+/* members */
+.band-paper { background: var(--color-paper-2); }
+.members__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.members h2 { grid-column: 1 / 5; }
+.members__links { grid-column: 5 / 11; list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--gap-columns); }
+.members__links li { break-inside: avoid; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.members__links a { text-decoration: none; font-weight: 500; }
+.members .btn { grid-column: 11 / 13; justify-self: end; }
+
+/* footer: letter close */
+.footer { padding-block: var(--space-3xl) var(--space-xl); border-top: var(--rule-hair) solid var(--color-ink); }
+.footer__close, .footer__sign { font-family: var(--font-display); font-size: var(--text-section); font-variation-settings: "opsz" 96; letter-spacing: var(--tracking-display); line-height: 1.1; }
+.footer__sign { margin-bottom: var(--space-2xl); }
+.footer__cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
+.footer address { grid-column: 1 / 5; font-style: normal; }
+.footer ul { grid-column: 6 / 9; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+.footer__legal { grid-column: 10 / 13; color: var(--color-muted); }
+.footer__credits { margin-top: var(--space-xl); font-size: var(--text-xs); color: var(--color-muted); }
+
+/* responsive */
+@media (max-width: 60rem) {
+  .nav__links { display: none; }
+  .nav__menu { display: block; margin-left: auto; }
+  .nav__inner { gap: var(--space-md); }
+  .hero__head, .split-head, .members__inner, .footer__cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
+  .hero__head h1, .hero__aside, .split-head h2, .split-head .lead, .members h2, .members__links, .members .btn, .footer address, .footer ul, .footer__legal { grid-column: 1 / -1; }
+  .members .btn { justify-self: start; }
+  .bill > li, .rows li { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs); }
+  .bill > li > time, .bill > li > span, .bill__lead-link, .bill__meta, .rows h3, .rows p { grid-column: 1 / -1; }
+  .guide small { display: none; }
+  .schedule, .cells { grid-template-columns: minmax(0, 1fr); }
+  .cells li + li { border-left: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+  .cells li { min-height: 0; }
+  .photo { aspect-ratio: 4 / 3; min-height: 0; }
+}
+@media (max-width: 40rem) {
+  .nav__cta { padding-inline: var(--space-md); }
+  .members__links { columns: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .link, .link-on-ink, .nav__links a, .members__links a, .footer a, .bill__lead-link { transition: none; }
+}
+
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="wordmark" href="#top" aria-label="Zanglust, naar de start">Zanglust</a>
+    <nav class="nav__links" aria-label="Hoofdmenu">
+      <a href="#concerten">Concerten</a>
+      <a href="#meedoen">Meedoen</a>
+      <a href="#geschiedenis">Honderd jaar</a>
+      <a href="#steun">Steun</a>
+      <a href="#leden">Leden</a>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
+    <details class="nav__menu">
+      <summary>Menu</summary>
+      <nav aria-label="Menu op kleine schermen">
+        <a href="#concerten">Concerten</a>
+        <a href="#meedoen">Meedoen</a>
+        <a href="#geschiedenis">Honderd jaar</a>
+        <a href="#steun">Steun</a>
+        <a href="#leden">Leden</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero__head">
+      <h1>Honderd jaar samen muziek maken.</h1>
+      <div class="hero__aside">
+        <p class="lead">Vierstemmig koor en symfonisch orkest uit Tielt, sinds 1927.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets voor Sprong</a>
+          <a class="btn btn--secondary" href="#meedoen">Kom meezingen</a>
+        </div>
+      </div>
+    </div>
+
+    <ol class="bill" id="concerten" aria-label="Concerten in 2027">
+      <li class="bill__lead">
+        <a href="#programma" class="bill__lead-link">
+          <span class="specimen" aria-hidden="true">
+            <span class="guide guide--cap"><small>hoofdletterhoogte</small></span>
+            <span class="guide guide--x"><small>x-hoogte</small></span>
+            <span class="guide guide--base"><small>basislijn</small></span>
+          </span>
+          <span class="bill__word">Sprong</span>
+        </a>
+        <div class="bill__meta">
+          <p class="bill__kind">Nieuwjaarsconcert, opening van het jubileumjaar</p>
+          <p class="bill__date"><time datetime="2027-01-09">zaterdag 9</time> en <time datetime="2027-01-10">zondag 10 januari 2027</time></p>
+        </div>
+      </li>
+      <li><time datetime="2027-05-08">8 mei 2027</time><span>Lentevoorstelling met Ballet Attitude</span></li>
+      <li><time datetime="2027-11-20">20 november 2027</time><span>Schwung, feestavond voor leden, oud-leden en sympathisanten</span></li>
+      <li><time datetime="2027-12-18">18 december 2027</time><span>Kerstconcert in Kanegem, met de Gezinsbond</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="programme" id="programma">
+  <div class="container">
+    <div class="split-head">
+      <h2>Op de lessenaar voor Sprong</h2>
+      <p class="lead">Klassieke meesterwerken naast muziek uit film en musical, voor koor en orkest samen.</p>
+    </div>
+    <ul class="rows">
+      <li><h3>Antonín Dvořák</h3><p>Romantiek uit Bohemen, waar het orkest kan zingen.</p></li>
+      <li><h3>Alexander Borodin</h3><p>Russische melodieën die blijven hangen na het slotakkoord.</p></li>
+      <li><h3>Les Misérables</h3><p>In een eigen arrangement voor ons koor en orkest.</p></li>
+      <li><h3>The Mission</h3><p>Ennio Morricone, eveneens opnieuw gearrangeerd.</p></li>
+    </ul>
+    <div class="programme__foot">
+      <p>Waar: <span class="fill" data-fill="venue">locatie volgt</span></p>
+      <a class="btn btn--secondary" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Kies je plaatsen</a>
+    </div>
+  </div>
+</section>
+
+<section class="history band-ink" id="geschiedenis">
+  <div class="container">
+    <p class="statement">In 1927 begonnen als mannenkoor. In 1931 zongen de eerste vrouwen mee, in 1937 kwam het orkest erbij.</p>
+    <hr class="rule--double">
+    <table class="conductors">
+      <caption class="visually-hidden">Vaste dirigenten van Zanglust</caption>
+      <thead><tr><th scope="col">Dirigent</th><th scope="col">Aan de lessenaar</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Valeer Vermeersch</th><td class="num">1929 tot 1952</td></tr>
+        <tr><th scope="row">Marcel Van Quickelberghe</th><td class="num">1952 tot 1987</td></tr>
+        <tr><th scope="row">Bart Snauwaert</th><td class="num">1987 tot 2024</td></tr>
+        <tr><th scope="row">Joeri Van hove</th><td>vandaag</td></tr>
+      </tbody>
+    </table>
+    <a class="link-on-ink" href="https://www.zanglust.be/geschiedenis-zanglust/">Lees de hele geschiedenis</a>
+  </div>
+</section>
+
+<section class="join" id="meedoen">
+  <div class="container">
+    <div class="split-head">
+      <h2>Speel of zing mee</h2>
+      <p class="lead">Zangers en strijkers, blazers en slagwerkers: kom eens meerepeteren. Het lidmaatschap is gratis.</p>
+    </div>
+    <figure class="photo" data-slot="repetitie" data-alt="Koor en orkest tijdens een repetitie in het doksaal van de O.L.V.-kerk in Tielt">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg/1280px-York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg/960px-York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg/1280px-York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg/1920px-York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg 1920w" sizes="(min-width: 90rem) 1312px, 100vw" width="10000" height="7059" alt="" loading="lazy" style="object-position: 50% 55%">
+    </figure>
+    <dl class="schedule">
+      <div><dt>Dinsdag, 20u tot 22u</dt><dd>Koorrepetitie</dd></div>
+      <div><dt>Vrijdag, 20u tot 22u</dt><dd>Orkest en gezamenlijke repetitie</dd></div>
+      <div><dt>Waar</dt><dd>Groot doksaal van de O.L.V.-kerk, hoek Stationsstraat en Vredestraat</dd></div>
+    </dl>
+    <a class="btn btn--secondary" href="mailto:info@zanglust.be?subject=Ik%20wil%20eens%20meerepeteren">Meld je aan voor een repetitie</a>
+  </div>
+</section>
+
+<section class="support" id="steun">
+  <div class="container">
+    <div class="split-head">
+      <h2>Bouw mee aan het jubileumjaar</h2>
+      <p class="lead">Ondernemingen en sympathisanten maken de grote projecten van 2027 mogelijk.</p>
+    </div>
+    <ul class="cells">
+      <li><h3>In het programmaboekje</h3><p>Je naam in onze boekjes en op deze website.</p></li>
+      <li><h3>Op onze kanalen</h3><p>Promotie via onze sociale media.</p></li>
+      <li><h3>In de zaal</h3><p>Zichtbaar in de sponsorcommunicatie tijdens de concerten.</p></li>
+    </ul>
+    <a class="link" href="https://www.zanglust.be/steun-zanglust/">Bekijk de sponsorpakketten</a>
+  </div>
+</section>
+
+<section class="members band-paper" id="leden">
+  <div class="container members__inner">
+    <h2>Voor leden</h2>
+    <ul class="members__links">
+      <li><a href="https://www.zanglust.be/ledeninfo/afwezigheid-melden/">Afwezigheid melden</a></li>
+      <li><a href="https://www.zanglust.be/ledeninfo/partituren/">Partituren</a></li>
+      <li><a href="https://www.zanglust.be/ledeninfo/documenten/">Documenten</a></li>
+      <li><a href="https://www.zanglust.be/ledeninfo/">Ledenlijst</a></li>
+      <li><a href="https://www.zanglust.be/ledeninfo/contactbestuur/">Vraag aan het bestuur</a></li>
+    </ul>
+    <a class="btn btn--secondary" href="https://www.zanglust.be/wp-login.php">Inloggen</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__close">Tot in de zaal,</p>
+    <p class="footer__sign">Koor en orkest Zanglust</p>
+    <div class="footer__cols">
+      <address>Koninklijk Koor &amp; Orkest Zanglust vzw<br>Luxemburglaan 19, 8700 Tielt<br><a href="mailto:info@zanglust.be">info@zanglust.be</a></address>
+      <ul>
+        <li><a href="https://www.zanglust.be/contact/">Contact en nieuwsbrief</a></li>
+        <li><a href="https://www.zanglust.be/kijk-en-luister/">Kijk en luister</a></li>
+        <li><a href="https://www.zanglust.be/cookieverklaring">Cookieverklaring</a></li>
+      </ul>
+      <p class="footer__legal">Ondernemingsnummer 0556 992 905</p>
+    </div>
+    <p class="footer__credits" data-credits>Foto: <a href="https://commons.wikimedia.org/wiki/File:York_Minster_Nave_2,_Nth_Yorkshire,_UK_-_Diliff.jpg">Diliff</a> (CC BY-SA 3.0, Wikimedia Commons)</p>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
