@@ -7,9 +7,9 @@
 <meta name="description" content="Vierstemmig koor en symfonisch orkest uit Tielt. Concerten, tickets en meedoen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
-<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip" href="#main">Naar de inhoud</a>
@@ -41,63 +41,79 @@
 <main id="main">
 
 <section class="hero" id="top">
-  <div class="container">
-    <div class="hero__head">
-      <h1>Honderd jaar samen muziek maken.</h1>
-      <div class="hero__aside">
-        <p class="lead">Vierstemmig koor en symfonisch orkest uit Tielt, sinds 1927.</p>
-        <div class="actions">
-          <a class="btn btn--primary" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets voor Sprong</a>
-          <a class="btn btn--secondary" href="#meedoen">Kom meezingen</a>
-        </div>
-      </div>
+  <figure class="hero__photo" data-slot="hero" data-alt="Koor en orkest Zanglust op het podium, in het licht, bij voorkeur een brede groepsfoto">
+    <img src="img/zaal.jpg" width="1920" height="1195" alt="" fetchpriority="high" style="object-position: 50% 62%">
+  </figure>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="container hero__content">
+    <p class="hero__date"><time datetime="2027-01-09">Zaterdag 9</time> en <time datetime="2027-01-10">zondag 10 januari 2027</time></p>
+    <h1>Sprong</h1>
+    <p class="lead">Het nieuwjaarsconcert waarmee Zanglust zijn honderdste jaar opent.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets voor Sprong</a>
+      <a class="btn btn--ghost" href="#programma">Het programma</a>
     </div>
-
-    <ol class="bill" id="concerten" aria-label="Concerten in 2027">
-      <li class="bill__lead">
-        <a href="#programma" class="bill__lead-link">
-          <span class="specimen" aria-hidden="true">
-            <span class="guide guide--cap"><small>hoofdletterhoogte</small></span>
-            <span class="guide guide--x"><small>x-hoogte</small></span>
-            <span class="guide guide--base"><small>basislijn</small></span>
-          </span>
-          <span class="bill__word">Sprong</span>
-        </a>
-        <div class="bill__meta">
-          <p class="bill__kind">Nieuwjaarsconcert, opening van het jubileumjaar</p>
-          <p class="bill__date"><time datetime="2027-01-09">zaterdag 9</time> en <time datetime="2027-01-10">zondag 10 januari 2027</time></p>
-        </div>
-      </li>
-      <li><time datetime="2027-05-08">8 mei 2027</time><span>Lentevoorstelling met Ballet Attitude</span></li>
-      <li><time datetime="2027-11-20">20 november 2027</time><span>Schwung, feestavond voor leden, oud-leden en sympathisanten</span></li>
-      <li><time datetime="2027-12-18">18 december 2027</time><span>Kerstconcert in Kanegem, met de Gezinsbond</span></li>
-    </ol>
   </div>
 </section>
 
 <section class="programme" id="programma">
-  <div class="container">
-    <div class="split-head">
+  <div class="container programme__grid">
+    <div class="programme__head">
       <h2>Op de lessenaar voor Sprong</h2>
       <p class="lead">Klassieke meesterwerken naast muziek uit film en musical, voor koor en orkest samen.</p>
+      <p class="programme__venue">Waar: <span class="fill" data-fill="venue">locatie volgt</span></p>
+      <a class="btn btn--ghost" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Kies je plaatsen</a>
     </div>
-    <ul class="rows">
+    <ul class="works">
       <li><h3>Antonín Dvořák</h3><p>Romantiek uit Bohemen, waar het orkest kan zingen.</p></li>
       <li><h3>Alexander Borodin</h3><p>Russische melodieën die blijven hangen na het slotakkoord.</p></li>
       <li><h3>Les Misérables</h3><p>In een eigen arrangement voor ons koor en orkest.</p></li>
       <li><h3>The Mission</h3><p>Ennio Morricone, eveneens opnieuw gearrangeerd.</p></li>
     </ul>
-    <div class="programme__foot">
-      <p>Waar: <span class="fill" data-fill="venue">locatie volgt</span></p>
-      <a class="btn btn--secondary" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Kies je plaatsen</a>
-    </div>
   </div>
 </section>
 
-<section class="history band-ink" id="geschiedenis">
+<section class="season" id="concerten">
   <div class="container">
-    <p class="statement">In 1927 begonnen als mannenkoor. In 1931 zongen de eerste vrouwen mee, in 1937 kwam het orkest erbij.</p>
-    <hr class="rule--double">
+    <div class="split-head">
+      <h2>Verder in het jubileumjaar</h2>
+      <a class="link" href="https://www.zanglust.be/kalender/">De volledige kalender</a>
+    </div>
+    <ol class="cards">
+      <li class="card">
+        <p class="card__date"><time datetime="2027-05-08">8 mei</time></p>
+        <h3>Lentevoorstelling</h3>
+        <p>Samen op het podium met Ballet Attitude.</p>
+      </li>
+      <li class="card">
+        <p class="card__date"><time datetime="2027-11-20">20 nov</time></p>
+        <h3>Schwung</h3>
+        <p>Feestavond voor alle leden, oud-leden en sympathisanten.</p>
+      </li>
+      <li class="card">
+        <p class="card__date"><time datetime="2027-12-18">18 dec</time></p>
+        <h3>Kerstconcert</h3>
+        <p>In Kanegem, in organisatie van de Gezinsbond.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="conductor">
+  <div class="container">
+    <figure class="quote">
+      <blockquote><p>“Muziek beoefenen is de allerbeste hobby die er bestaat en des te meer wanneer we dit samen kunnen doen.”</p></blockquote>
+      <figcaption>Joeri Van hove, dirigent van koor en orkest</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="history band" id="geschiedenis">
+  <div class="container history__grid">
+    <div>
+      <p class="statement">In 1927 begonnen als mannenkoor. In 1931 zongen de eerste vrouwen mee, in 1937 kwam het orkest erbij.</p>
+      <a class="link" href="https://www.zanglust.be/geschiedenis-zanglust/">Lees de hele geschiedenis</a>
+    </div>
     <table class="conductors">
       <caption class="visually-hidden">Vaste dirigenten van Zanglust</caption>
       <thead><tr><th scope="col">Dirigent</th><th scope="col">Aan de lessenaar</th></tr></thead>
@@ -108,44 +124,45 @@
         <tr><th scope="row">Joeri Van hove</th><td>vandaag</td></tr>
       </tbody>
     </table>
-    <a class="link-on-ink" href="https://www.zanglust.be/geschiedenis-zanglust/">Lees de hele geschiedenis</a>
   </div>
 </section>
 
 <section class="join" id="meedoen">
-  <div class="container">
-    <div class="split-head">
+  <div class="container join__grid">
+    <div class="join__text">
       <h2>Speel of zing mee</h2>
       <p class="lead">Zangers en strijkers, blazers en slagwerkers: kom eens meerepeteren. Het lidmaatschap is gratis.</p>
+      <dl class="schedule">
+        <div><dt>Dinsdag, 20u tot 22u</dt><dd>Koorrepetitie</dd></div>
+        <div><dt>Vrijdag, 20u tot 22u</dt><dd>Orkest en gezamenlijke repetitie</dd></div>
+        <div><dt>Waar</dt><dd>Groot doksaal van de O.L.V.-kerk, hoek Stationsstraat en Vredestraat</dd></div>
+      </dl>
+      <a class="btn btn--ghost" href="mailto:info@zanglust.be?subject=Ik%20wil%20eens%20meerepeteren">Meld je aan voor een repetitie</a>
     </div>
     <figure class="photo" data-slot="repetitie" data-alt="Koor en orkest tijdens een repetitie in het doksaal van de O.L.V.-kerk in Tielt">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg/1280px-York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg/960px-York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg/1280px-York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg/1920px-York_Minster_Nave_2%2C_Nth_Yorkshire%2C_UK_-_Diliff.jpg 1920w" sizes="(min-width: 90rem) 1312px, 100vw" width="10000" height="7059" alt="" loading="lazy" style="object-position: 50% 55%">
+      <img src="img/kerk.jpg" width="1280" height="904" alt="" loading="lazy" style="object-position: 50% 50%">
     </figure>
-    <dl class="schedule">
-      <div><dt>Dinsdag, 20u tot 22u</dt><dd>Koorrepetitie</dd></div>
-      <div><dt>Vrijdag, 20u tot 22u</dt><dd>Orkest en gezamenlijke repetitie</dd></div>
-      <div><dt>Waar</dt><dd>Groot doksaal van de O.L.V.-kerk, hoek Stationsstraat en Vredestraat</dd></div>
-    </dl>
-    <a class="btn btn--secondary" href="mailto:info@zanglust.be?subject=Ik%20wil%20eens%20meerepeteren">Meld je aan voor een repetitie</a>
   </div>
 </section>
 
 <section class="support" id="steun">
   <div class="container">
-    <div class="split-head">
-      <h2>Bouw mee aan het jubileumjaar</h2>
-      <p class="lead">Ondernemingen en sympathisanten maken de grote projecten van 2027 mogelijk.</p>
+    <div class="well support__well">
+      <div class="support__head">
+        <h2>Bouw mee aan het jubileumjaar</h2>
+        <p class="lead">Ondernemingen en sympathisanten maken de grote projecten van 2027 mogelijk.</p>
+        <a class="btn btn--ghost" href="https://www.zanglust.be/steun-zanglust/">Bekijk de sponsorpakketten</a>
+      </div>
+      <ul class="perks">
+        <li><h3>In het programmaboekje</h3><p>Je naam in onze boekjes en op deze website.</p></li>
+        <li><h3>Op onze kanalen</h3><p>Promotie via onze sociale media.</p></li>
+        <li><h3>In de zaal</h3><p>Zichtbaar in de sponsorcommunicatie tijdens de concerten.</p></li>
+      </ul>
     </div>
-    <ul class="cells">
-      <li><h3>In het programmaboekje</h3><p>Je naam in onze boekjes en op deze website.</p></li>
-      <li><h3>Op onze kanalen</h3><p>Promotie via onze sociale media.</p></li>
-      <li><h3>In de zaal</h3><p>Zichtbaar in de sponsorcommunicatie tijdens de concerten.</p></li>
-    </ul>
-    <a class="link" href="https://www.zanglust.be/steun-zanglust/">Bekijk de sponsorpakketten</a>
   </div>
 </section>
 
-<section class="members band-paper" id="leden">
+<section class="members" id="leden">
   <div class="container members__inner">
     <h2>Voor leden</h2>
     <ul class="members__links">
@@ -155,7 +172,7 @@
       <li><a href="https://www.zanglust.be/ledeninfo/">Ledenlijst</a></li>
       <li><a href="https://www.zanglust.be/ledeninfo/contactbestuur/">Vraag aan het bestuur</a></li>
     </ul>
-    <a class="btn btn--secondary" href="https://www.zanglust.be/wp-login.php">Inloggen</a>
+    <a class="btn btn--ghost" href="https://www.zanglust.be/wp-login.php">Inloggen</a>
   </div>
 </section>
 
@@ -163,8 +180,7 @@
 
 <footer class="footer">
   <div class="container">
-    <p class="footer__close">Tot in de zaal,</p>
-    <p class="footer__sign">Koor en orkest Zanglust</p>
+    <p class="footer__close">Tot in de zaal.</p>
     <div class="footer__cols">
       <address>Koninklijk Koor &amp; Orkest Zanglust vzw<br>Luxemburglaan 19, 8700 Tielt<br><a href="mailto:info@zanglust.be">info@zanglust.be</a></address>
       <ul>
@@ -174,7 +190,7 @@
       </ul>
       <p class="footer__legal">Ondernemingsnummer 0556 992 905</p>
     </div>
-    <p class="footer__credits" data-credits>Foto: <a href="https://commons.wikimedia.org/wiki/File:York_Minster_Nave_2,_Nth_Yorkshire,_UK_-_Diliff.jpg">Diliff</a> (CC BY-SA 3.0, Wikimedia Commons)</p>
+    <p class="footer__credits" data-credits>Foto’s: <a href="https://commons.wikimedia.org/wiki/File:Tianjin_Grand_Theater_Concert_Hall.jpg">北京驱动文化传媒有限公司</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:York_Minster_Nave_2,_Nth_Yorkshire,_UK_-_Diliff.jpg">Diliff</a> (CC BY-SA 3.0), Wikimedia Commons</p>
   </div>
 </footer>
 

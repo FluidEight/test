@@ -1,0 +1,34 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "poster-led programme",
+  "theme": "kiln",
+  "axes": "dark/high-contrast-serif/warm",
+  "hero": "Poster",
+  "nav": "edge-aligned",
+  "footer": "statement",
+  "imagery": "photographs, library 2, warm",
+  "photos": [
+   "Tianjin_Grand_Theater_Concert_Hall",
+   "York_Minster_Nave_2"
+  ],
+  "entry": "none",
+  "sections": [
+   "hero",
+   "rows",
+   "grid",
+   "statement",
+   "band+table",
+   "split",
+   "well",
+   "links",
+   "footer"
+  ],
+  "signature": "Sprong at poster size over the lit hall",
+  "waived": [],
+  "prompt": "Koor en symfonisch orkest Zanglust Tielt, honderd jaar",
+  "date": "2026-12-08"
+ }
+]
