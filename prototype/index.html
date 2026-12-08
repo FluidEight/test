@@ -23,6 +23,7 @@
       <a href="#geschiedenis">Honderd jaar</a>
       <a href="#steun">Steun</a>
       <a href="#leden">Leden</a>
+      <a href="#contact">Contact</a>
     </nav>
     <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
     <details class="nav__menu">
@@ -33,6 +34,7 @@
         <a href="#geschiedenis">Honderd jaar</a>
         <a href="#steun">Steun</a>
         <a href="#leden">Leden</a>
+        <a href="#contact">Contact</a>
       </nav>
     </details>
   </div>
@@ -81,16 +83,19 @@
     </div>
     <ol class="cards">
       <li class="card">
+        <figure class="card__photo" data-slot="lente" data-alt="Ballet Attitude en Zanglust samen op het podium tijdens de lentevoorstelling"><img src="img/ballet.jpg" width="1280" height="839" alt="" loading="lazy" style="object-position: 50% 40%"></figure>
         <p class="card__date"><time datetime="2027-05-08">8 mei</time></p>
         <h3>Lentevoorstelling</h3>
         <p>Samen op het podium met Ballet Attitude.</p>
       </li>
       <li class="card">
+        <figure class="card__photo" data-slot="schwung" data-alt="Leden en oud-leden op de feestavond Schwung"><img src="img/foyer.jpg" width="1280" height="960" alt="" loading="lazy" style="object-position: 50% 50%"></figure>
         <p class="card__date"><time datetime="2027-11-20">20 nov</time></p>
         <h3>Schwung</h3>
         <p>Feestavond voor alle leden, oud-leden en sympathisanten.</p>
       </li>
       <li class="card">
+        <figure class="card__photo" data-slot="kerst" data-alt="Het kerstconcert in de kerk van Kanegem"><img src="img/kaarsen.jpg" width="960" height="676" alt="" loading="lazy" style="object-position: 60% 45%"></figure>
         <p class="card__date"><time datetime="2027-12-18">18 dec</time></p>
         <h3>Kerstconcert</h3>
         <p>In Kanegem, in organisatie van de Gezinsbond.</p>
@@ -105,6 +110,21 @@
       <blockquote><p>“Muziek beoefenen is de allerbeste hobby die er bestaat en des te meer wanneer we dit samen kunnen doen.”</p></blockquote>
       <figcaption>Joeri Van hove, dirigent van koor en orkest</figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="gallery" id="beeld">
+  <div class="container">
+    <div class="split-head">
+      <h2>Zanglust in beeld</h2>
+      <a class="link" href="https://www.zanglust.be/kijk-en-luister/">Kijk en luister</a>
+    </div>
+    <div class="mosaic">
+      <figure class="mosaic__a" data-slot="beeld-1" data-alt="Koor en orkest in volle bezetting tijdens een concert, breed beeld"><img src="img/dans.jpg" width="1280" height="853" alt="" loading="lazy" style="object-position: 50% 45%"></figure>
+      <figure class="mosaic__b" data-slot="beeld-2" data-alt="Close-up van een muzikant van het orkest, bijvoorbeeld strijkers of blazers"><img src="img/piano.jpg" width="1280" height="1013" alt="" loading="lazy" style="object-position: 50% 60%"></figure>
+      <figure class="mosaic__c" data-slot="beeld-3" data-alt="Het koor zingend, van dichtbij"><img src="img/gewelf.jpg" width="1280" height="1279" alt="" loading="lazy" style="object-position: 50% 50%"></figure>
+      <figure class="mosaic__d" data-slot="beeld-4" data-alt="Het publiek of een sfeerbeeld na een concert"><img src="img/zaal.jpg" width="1920" height="1195" alt="" loading="lazy" style="object-position: 30% 85%"></figure>
+    </div>
   </div>
 </section>
 
@@ -162,6 +182,36 @@
   </div>
 </section>
 
+<section class="contact" id="contact">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <h2>Neem contact op</h2>
+      <p class="lead">Lid worden, samenwerken of een vraag over een concert? We antwoorden graag.</p>
+      <dl class="contacts">
+        <div><dt>Algemeen</dt><dd><a href="mailto:info@zanglust.be">info@zanglust.be</a></dd></div>
+        <div><dt>Dirigent</dt><dd><a href="mailto:dirigent@zanglust.be">dirigent@zanglust.be</a></dd></div>
+        <div><dt>Voorzitter, Merel Lefevere</dt><dd><a href="mailto:voorzitter@zanglust.be">voorzitter@zanglust.be</a></dd></div>
+        <div><dt>Secretaris, Karolien Delameilleure</dt><dd><a href="mailto:secretaris@zanglust.be">secretaris@zanglust.be</a></dd></div>
+      </dl>
+      <p class="socials"><a class="link" href="https://www.facebook.com/KKOZanglust">Facebook</a> <a class="link" href="https://www.instagram.com/kkozanglust">Instagram</a></p>
+    </div>
+    <form class="form well" data-endpoint="" novalidate>
+      <div class="field"><label for="c-name">Naam</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="c-email">E-mailadres</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="c-topic">Waarover gaat het?</label>
+        <select id="c-topic" name="topic">
+          <option>Lid worden of eens meerepeteren</option>
+          <option>Tickets en concerten</option>
+          <option>Sponsoring en samenwerking</option>
+          <option>Iets anders</option>
+        </select></div>
+      <div class="field"><label for="c-msg">Je bericht</label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
+      <button class="btn btn--ghost" type="submit">Verstuur je bericht</button>
+      <p class="form__help" id="c-help" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <section class="members" id="leden">
   <div class="container members__inner">
     <h2>Voor leden</h2>
@@ -190,11 +240,23 @@
       </ul>
       <p class="footer__legal">Ondernemingsnummer 0556 992 905</p>
     </div>
-    <p class="footer__credits" data-credits>Foto’s: <a href="https://commons.wikimedia.org/wiki/File:Tianjin_Grand_Theater_Concert_Hall.jpg">北京驱动文化传媒有限公司</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:York_Minster_Nave_2,_Nth_Yorkshire,_UK_-_Diliff.jpg">Diliff</a> (CC BY-SA 3.0), Wikimedia Commons</p>
+    <p class="footer__credits" data-credits>Foto’s, tijdelijk: <a href="https://commons.wikimedia.org/wiki/File:Don_Quijote_in_Teatro_Teresa_Carre%C3%B1o.jpg">Wilfredor</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Jinan_Grand_Theater-20150520-RM-170343.jpg">Ermell</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80_%D0%9C%D0%BE%D1%88%D1%82%D0%B0%D0%BD%D0%B8%D1%86%D0%B0-%D0%BA%D0%B0%D0%BF%D0%B5%D0%BB%D0%B0_%D0%B7%D0%B0_%D0%BF%D0%B0%D1%99%D0%B5%D1%9A%D0%B5_%D1%81%D0%B2%D0%B5%D1%9B%D0%B0_(Mo%C5%A1tanica_Monastery,_chapel_for_lighting_candles).jpg">Petar Milošević</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:783_3_(%2B_3)_dancers_performing_on_stage_V-P.jpg">Virtual-Pano</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Steinway_grand_piano_-_pedals.jpg">Fanoftheworld</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Canterbury_Cathedral_Tower_Ceiling.jpg">Michael D Beckwith</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Tianjin_Grand_Theater_Concert_Hall.jpg">北京驱动文化传媒有限公司</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:York_Minster_Nave_2,_Nth_Yorkshire,_UK_-_Diliff.jpg">Diliff</a> (CC BY-SA 3.0), Wikimedia Commons</p>
   </div>
 </footer>
 
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+document.querySelectorAll('form[data-endpoint]').forEach((form) => {
+  const help = form.querySelector('[aria-live]');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = [...form.querySelectorAll('input, textarea')].filter((f) => { const ok = f.checkValidity(); f.toggleAttribute('aria-invalid', !ok); if (!ok) f.setAttribute('aria-describedby', help.id); return !ok; });
+    if (bad.length) { help.textContent = 'Vul je naam, een geldig e-mailadres (naam@voorbeeld.be) en je bericht in.'; bad[0].focus(); return; }
+    if (!form.dataset.endpoint) { help.textContent = 'Er is niets verstuurd: dit formulier is nog niet gekoppeld. Mail ons intussen op info@zanglust.be.'; return; }
+    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
+      .then((r) => { help.textContent = r.ok ? 'Bedankt, je bericht is verstuurd. We antwoorden op ' + form.email.value.trim() + '.' : 'Dat lukte niet. Probeer het over een minuut opnieuw.'; })
+      .catch(() => { help.textContent = 'Dat lukte niet. Probeer het over een minuut opnieuw.'; });
+  });
+});</script>
 </body>
 </html>
