@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koninklijk Koor en Orkest Zanglust Tielt, honderd jaar in 2027</title>
+<meta name="claude:search" content="Ontwerpvoorstel voor een nieuwe website van een koor en symfonisch orkest uit Tielt dat honderd jaar bestaat. Je bladert door een homepage met een concertaffiche en pagina's over concerten, geschiedenis, dirigent, meedoen, steun met sponsortegels, archief en contact. Donkere concertzaal-stijl met crèmekleurige serifkoppen en goud accent; een prototype van een verenigingswebsite.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Vierstemmig koor en symfonisch orkest uit Tielt. Sprong, het nieuwjaarsconcert van 9 en 10 januari 2027 in CC Gildhof, opent het jubileumjaar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Poster-led programme (concert first, then season, voice, history, join, support) · genre: atmospheric · theme: Kiln (deal manual: board references Symfonieorkest Vlaanderen and Sonores, dark stage and warm photographs; dealt ribbon/terminal/lumen refused) · redesign: full · job: attend
+ * hero: Stage (Sprong left, the real poster right as the one bright object) · nav: edge-aligned bar, wordmark, seven links, gold tickets pill · footer: statement · imagery: photographs, the choir's own (low resolution for now) plus one library stand-in, warm · signature: the jubilee mark, 100 over a gold rule · kiln: accent moved from ember to the poster's gold, no heat ramp (nothing here is a temperature)
+ * pages: home, concerten, over, geschiedenis, dirigent, meedoen, steun, kijk-en-luister, contact, one shell from build.py
+ * axes: dark/high-contrast-serif/warm · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P, a dark hall is what every orchestra site does; the argument is the hundredth year, so the jubilee concert owns the first screen and the conductor's own sentence carries the voice */
+/* Hallmark · reworded "Honderd jaar samen muziek maken." to "Sprong" · the poster hero leads with the jubilee concert, as the board's reference sites do; the hundredth year stays in the lead */
+/* Hallmark · dismissed 68, 81 · the ten sponsor tiles are set in type on purpose: the names stand until the board sends the logo files, each tile is a slot for its own logo */
+/* Hallmark · dismissed 44c, 78, 79, 77 on subpages · concerten, over, geschiedenis, dirigent, meedoen, steun, kijk-en-luister and contact are reading pages under a short page head, not landing strips; side heads stay at 2xl so they read as labels beside the text */
+/* Hallmark · dismissed 49b · project titles in the archive are the real titles and may wrap on a 320px phone */
+/* Hallmark · dismissed 59 · eleven sections because the board asked for a contact block and room for photographs on top of the full homepage; the members links stay a short strip */
+:root {
+  color-scheme: dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(13% 0.012 40); --color-paper-2: oklch(17.5% 0.016 40); --color-paper-3: oklch(22% 0.018 40);
+  --color-ink: oklch(94% 0.02 80); --color-ink-2: oklch(84% 0.025 70); --color-muted: oklch(72% 0.03 60);
+  --color-rule: oklch(96% 0.01 80 / 0.12); --color-tile: oklch(96% 0.012 80); --color-tile-ink: oklch(13% 0.012 40);
+  --color-accent: oklch(74% 0.13 68); --color-accent-ink: oklch(14% 0.02 40); --color-focus: oklch(83% 0.12 78);
+  --heat-0: oklch(12% 0.012 40); --heat-1: oklch(22% 0.07 22); --heat-2: oklch(40% 0.16 27); --heat-3: oklch(60% 0.21 36);
+  --heat-4: oklch(76% 0.19 56); --heat-5: oklch(89% 0.14 78); --heat-6: oklch(98% 0.04 95);
+  --font-display: "Boska", "Iowan Old Style", Georgia, serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Geist Mono", ui-monospace, monospace;
+  --radius-card: 28px; --radius-well: 16px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 50px 90px -30px oklch(8% 0.01 40 / 0.5);
+  --tracking-display: -0.02em; --display-weight: 500;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 35%, transparent); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+.num, .figure, td.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-slot] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2, var(--color-paper)), var(--color-paper-3, var(--color-paper))); }
+[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+/* photographs: warm sepia=50 sat=-12 con=8 exp=-6 */
+[data-slot] > img { filter: sepia(0.5) saturate(0.88) contrast(1.08) brightness(0.94); }
+
+
+@font-face { font-family: "Boska"; src: url("fonts/boska-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+/* chrome */
+:root:has(.proto-banner) { --banner-h: 40px; }
+.proto-banner { margin: 0; max-width: none; padding: var(--space-xs) var(--gutter); background: var(--color-paper-3); color: var(--color-ink-2); font-size: var(--text-sm); text-align: center; }
+.proto-banner a { color: var(--color-ink); }
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav__inner { display: flex; align-items: center; gap: var(--space-xl); min-height: 72px; }
+.wordmark { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-xl); letter-spacing: var(--tracking-display); text-decoration: none; white-space: nowrap; }
+.nav__links { display: flex; gap: var(--space-lg); margin-inline: auto; }
+.nav__links a, .nav__menu a { font-size: var(--text-sm); font-weight: 500; text-decoration: none; white-space: nowrap; color: var(--color-ink-2); transition: color var(--dur-short) var(--ease-out); }
+.nav__links a:hover { color: var(--color-ink); }
+.nav__links a:active { opacity: 0.8; }
+.nav__links a:focus-visible, .wordmark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.nav__menu { display: none; }
+.nav__menu summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 500; list-style: none; }
+.nav__menu summary::-webkit-details-marker { display: none; }
+.nav__menu summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.nav__menu nav { position: absolute; left: 0; right: 0; top: 100%; display: grid; gap: var(--space-sm); padding: var(--space-lg) var(--gutter); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav__menu:not([open]) nav { display: none; }
+.nav__menu nav a { font-size: var(--text-md); padding-block: var(--space-xs); }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); font: 500 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-focus); }
+.btn--ghost { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-muted); }
+.btn--ghost:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.nav__cta { min-height: 44px; }
+.link { font-weight: 500; text-decoration-line: underline; text-decoration-color: var(--color-muted); text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.link:hover { text-decoration-color: var(--color-accent); }
+.link:active { opacity: 0.8; }
+.link:focus-visible, .members__links a:focus-visible, .footer a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.members__links a, .footer a { transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.members__links a:hover, .footer a:hover { text-decoration-color: var(--color-accent); }
+.members__links a:active, .footer a:active { opacity: 0.8; }
+
+/* type */
+h1, h2, h3 { font-weight: var(--display-weight); line-height: 1.04; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-xl); }
+.fill { padding: 0 0.25em; border: 1px dashed color-mix(in oklch, var(--color-muted) 70%, transparent); color: var(--color-muted); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* hero: stage, the real poster as the one bright object on the dark ground */
+.hero { display: grid; align-items: center; min-height: min(calc(100dvh - 72px - var(--banner-h, 0px)), 1008px); padding-block: var(--space-2xl); }
+.hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); align-items: center; }
+.hero__content { grid-column: 1 / 7; }
+.hero__when { display: grid; gap: var(--space-2xs); font-size: var(--text-lead); color: var(--color-ink-2); }
+.hero__when strong { font-weight: 500; color: var(--color-ink); }
+.hero h1 { font-size: clamp(4.5rem, 10vw, 9.5rem); line-height: 0.92; letter-spacing: -0.03em; max-width: none; margin-top: var(--space-md); }
+.hero .lead { margin-top: var(--space-lg); color: var(--color-ink); max-width: 36ch; }
+.hero__poster { grid-column: 7 / 13; justify-self: center; width: min(100%, calc((100dvh - 72px - 2 * var(--space-2xl)) * 1200 / 1690), 560px); aspect-ratio: 1200 / 1690; margin: 0; border-radius: var(--radius-well); box-shadow: var(--shadow-card); }
+figure[data-slot^="affiche"] > img { filter: none; }
+
+/* section rhythm */
+.programme { padding-block: var(--section-gap-l) var(--section-gap); }
+.season { padding-block: var(--section-gap-s) var(--section-gap); }
+.conductor { padding-block: var(--section-gap-s) var(--section-gap-l); }
+.history { padding-block: var(--section-gap-s); }
+.join { padding-block: var(--section-gap-l) var(--section-gap-s); }
+.support { padding-block: var(--section-gap-s) var(--section-gap); }
+.members { padding-block: var(--space-3xl); border-top: var(--rule-hair) solid var(--color-rule); }
+
+/* programme */
+.programme__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.programme__head { grid-column: 1 / 6; display: grid; gap: var(--space-lg); justify-items: start; position: sticky; top: calc(72px + var(--space-2xl)); }
+.programme__head .lead { color: var(--color-ink-2); }
+.programme__venue { color: var(--color-ink-2); }
+.works { grid-column: 7 / 13; list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.works li { padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.works h3 { font-size: var(--text-section); }
+.works p { margin-top: var(--space-xs); color: var(--color-ink-2); }
+.works .works__piece { margin-top: var(--space-2xs); color: var(--color-accent); }
+.programme__venue strong { font-weight: 500; color: var(--color-ink); }
+
+/* season cards */
+.split-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: auto; gap: var(--gap-columns); }
+.card { grid-column: span 5; }
+.card--lead { grid-column: 1 / 8; grid-row: 1 / 3; }
+.card { display: flex; flex-direction: column; gap: var(--space-sm); overflow: hidden; padding: 0 0 var(--space-xl); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-well); color: var(--color-ink); }
+.card > :not(.card__photo) { padding-inline: var(--space-xl); }
+.card__photo { aspect-ratio: 16 / 7; margin: 0 0 var(--space-md); }
+.card--lead .card__photo { aspect-ratio: auto; flex: 1; min-height: 360px; margin-bottom: var(--space-lg); }
+.card__date { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-2xl); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: lining-nums tabular-nums; padding-bottom: var(--space-sm); }
+.card h3 { font-size: var(--text-title); }
+.card--lead .card__date { font-size: var(--text-display-s); }
+.card--lead h3 { font-size: var(--text-2xl); }
+.card p:last-child { color: var(--color-ink-2); }
+
+/* conductor's voice */
+.quote { margin: 0; max-width: 1060px; }
+.quote blockquote { margin: 0; }
+.quote blockquote p { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-display-s); line-height: 1.1; letter-spacing: var(--tracking-display); text-indent: -0.4em; max-width: none; text-wrap: balance; }
+.quote figcaption { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
+
+/* one light warm treatment on every photograph, so the green church light and the stand-in sit with the gold poster */
+[data-slot] > img { filter: grayscale(0.3) sepia(0.3) saturate(0.85) contrast(1.05) brightness(0.92); }
+
+/* signature: the jubilee mark, used three times (hero, history, footer) */
+.jubilee { display: inline-flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+.jubilee__num { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-2xl); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: lining-nums; padding-bottom: var(--space-2xs); border-bottom: 2px solid var(--color-accent); }
+.jubilee__txt { font-size: var(--text-xs); line-height: 1.3; color: var(--color-ink-2); }
+.footer__top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+.footer__top .footer__close { margin-bottom: 0; }
+.footer__top .jubilee { margin-bottom: var(--space-sm); }
+
+/* gallery */
+.gallery { padding-block: var(--section-gap-s) var(--section-gap); }
+.mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 560px); gap: var(--gap-columns); }
+.mosaic figure { margin: 0; border-radius: min(2vw, var(--radius-card)); }
+.mosaic__a { grid-column: 1 / 8; }
+.mosaic__b { grid-column: 8 / 10; }
+.mosaic__c { grid-column: 10 / 13; }
+
+/* conductor portrait beside the quote */
+.conductor__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: center; }
+.conductor__grid .quote { grid-column: 1 / 9; }
+.conductor__photo { grid-column: 9 / 13; aspect-ratio: 3 / 2; margin: 0; border-radius: min(2vw, var(--radius-card)); }
+
+/* sponsors: light tiles so the logos, mostly on white, sit as they were drawn */
+.sponsors { padding-block: var(--section-gap-s); }
+.sponsors__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-md); }
+.sponsor { display: grid; place-items: center; aspect-ratio: 3 / 2; margin: 0; padding: var(--space-md); border-radius: var(--radius-well); background: var(--color-tile); color: var(--color-tile-ink); text-align: center; font-weight: 500; line-height: 1.25; }
+figure[data-slot].sponsor > img { object-fit: contain; padding: var(--space-md); filter: none; background: var(--color-tile); }
+.sponsors__note { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+
+/* contact */
+.contact { padding-block: var(--section-gap) var(--section-gap-s); }
+.contact__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); align-items: start; }
+.contact__info { grid-column: 1 / 6; display: grid; gap: var(--space-lg); justify-items: start; }
+.contact__info .lead { color: var(--color-ink-2); }
+.contacts { margin: 0; width: 100%; border-top: var(--rule-hair) solid var(--color-rule); }
+.contacts > div { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.contacts dt { font-size: var(--text-sm); color: var(--color-muted); }
+.contacts dd { margin: var(--space-3xs) 0 0; }
+.contacts a { font-weight: 500; text-decoration-color: var(--color-muted); text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.contacts a:hover { text-decoration-color: var(--color-accent); }
+.contacts a:active { opacity: 0.8; }
+.contacts a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.socials { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+.contact__info address { font-style: normal; }
+.form { grid-column: 7 / 13; display: grid; gap: var(--space-lg); padding: var(--space-xl); border-radius: var(--radius-card); justify-items: start; }
+.field { display: grid; gap: var(--space-xs); width: 100%; }
+.field label { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); }
+.field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-well); background: var(--color-paper); color: var(--color-ink); outline: 2px solid transparent; outline-offset: -3px; transition: border-color var(--dur-short) var(--ease-out); }
+.field textarea { resize: vertical; min-height: 140px; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--color-ink-2); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline-color: var(--color-focus); }
+.field [aria-invalid] { border-color: var(--color-error); }
+.field input:disabled, .field select:disabled, .field textarea:disabled { opacity: 0.55; cursor: not-allowed; }
+.form__help { min-height: 1lh; font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* history band */
+.band { background: var(--color-paper-2); color: var(--color-ink); }
+.history__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); align-items: start; }
+.history__grid > div { grid-column: 1 / 10; display: grid; gap: var(--space-xl); justify-items: start; }
+.statement { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-section); letter-spacing: var(--tracking-display); line-height: 1.12; text-wrap: balance; }
+.conductors { grid-column: 1 / 13; width: 100%; border-collapse: collapse; }
+.conductors th, .conductors td { padding-block: var(--space-md); text-align: left; border-bottom: var(--rule-hair) solid var(--color-rule); font-weight: 400; }
+.conductors thead th { font-size: var(--text-sm); color: var(--color-muted); font-weight: 500; white-space: nowrap; }
+.conductors tbody th { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-title); }
+.conductors td { font-size: var(--text-sm); color: var(--color-ink-2); white-space: nowrap; text-align: right; }
+.conductors thead th:last-child { text-align: right; }
+
+/* join */
+.join__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
+.join__text { display: grid; gap: var(--space-lg); justify-items: start; }
+.join__text .lead { color: var(--color-ink-2); }
+.photo { aspect-ratio: 4 / 3; min-height: 0; margin: 0; border-radius: min(2vw, var(--radius-card)); }
+.schedule { display: grid; gap: 0; margin: 0; width: 100%; border-top: var(--rule-hair) solid var(--color-rule); }
+.schedule > div { padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.schedule dt { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-title); line-height: 1.2; }
+.schedule dd { margin: var(--space-2xs) 0 0; color: var(--color-ink-2); }
+
+/* support */
+.well { background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
+.support__well { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); padding: var(--space-3xl) var(--space-2xl); }
+.support__head { grid-column: 1 / 7; display: grid; gap: var(--space-lg); justify-items: start; align-content: start; }
+.support__head .lead { color: var(--color-ink-2); }
+.perks { grid-column: 8 / 13; list-style: none; margin: 0; padding: 0; }
+.perks li { padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.perks li:first-child { padding-top: 0; }
+.perks h3 { font-size: var(--text-title); }
+.perks p { margin-top: var(--space-2xs); color: var(--color-ink-2); }
+
+/* members */
+.members__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.members h2 { grid-column: 1 / 5; font-size: var(--text-2xl); }
+.members__links { grid-column: 5 / 11; list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--gap-columns); }
+.members__links li { break-inside: avoid; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.members__links a { text-decoration: none; font-weight: 500; }
+.members .btn { grid-column: 11 / 13; justify-self: end; }
+
+/* footer: statement */
+.footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.footer__close { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-display); letter-spacing: -0.03em; line-height: 1; margin-bottom: var(--space-2xl); }
+.footer__cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
+.footer address { grid-column: 1 / 5; font-style: normal; }
+.footer ul { grid-column: 6 / 9; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+.footer__legal { grid-column: 10 / 13; color: var(--color-muted); }
+.footer__credits { margin-top: var(--space-xl); font-size: var(--text-xs); color: var(--color-muted); }
+
+/* subpages */
+.nav__links a[aria-current="page"], .nav__menu a[aria-current="page"] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.5em; text-decoration-thickness: 2px; }
+.page-head { padding-block: var(--space-3xl) var(--space-2xl); }
+.page-head__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: center; }
+.page-head__text { grid-column: 1 / 8; display: grid; gap: var(--space-lg); justify-items: start; }
+.page-head h1 { font-size: var(--text-display); max-width: 16ch; }
+.page-head .lead { color: var(--color-ink-2); }
+.page-head__photo { grid-column: 8 / 13; aspect-ratio: 4 / 3; margin: 0; border-radius: min(2vw, var(--radius-card)); }
+.page-head--wide .page-head__photo { grid-column: 1 / 13; aspect-ratio: auto; height: clamp(260px, 36dvh, 420px); order: 2; }
+.subnav { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.subnav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule); font-size: var(--text-sm); font-weight: 500; text-decoration: none; color: var(--color-ink-2); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.subnav a:hover { background: var(--color-paper-2); color: var(--color-ink); }
+.subnav a[aria-current="page"] { background: var(--color-paper-3); color: var(--color-ink); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-muted); }
+.section { padding-block: var(--section-gap-s); }
+.section--rule { border-top: var(--rule-hair) solid var(--color-rule); }
+.article { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); align-items: start; }
+.article__aside { grid-column: 1 / 5; display: grid; gap: var(--space-lg); justify-items: start; position: sticky; top: calc(72px + var(--space-xl)); }
+.article__aside h2 { font-size: var(--text-2xl); }
+.article__body { grid-column: 6 / 13; }
+.prose > * + * { margin-top: var(--space-md); }
+.prose > h2, .prose > h3 { margin-top: var(--space-2xl); }
+.prose > h2:first-child, .prose > h3:first-child { margin-top: 0; }
+.prose h2 { font-size: var(--text-2xl); }
+.prose p { max-width: 56ch; color: var(--color-ink-2); }
+.prose p strong { font-weight: 500; color: var(--color-ink); }
+.prose a { text-decoration-color: var(--color-muted); text-underline-offset: 0.2em; }
+.prose a:hover { text-decoration-color: var(--color-accent); }
+.rows { margin: 0; padding: 0; list-style: none; width: 100%; border-top: var(--rule-hair) solid var(--color-rule); }
+.rows > li, .rows > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2xs) var(--space-lg); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.rows dt, .rows .rows__main { font-weight: 500; color: var(--color-ink); }
+.rows dd { margin: 0; color: var(--color-ink-2); }
+.rows .rows__meta { color: var(--color-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+dl.rows { margin: 0; }
+.rows--display .rows__main { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-title); letter-spacing: var(--tracking-display); }
+.names { color: var(--color-ink-2); max-width: 64ch; }
+
+/* concerts list */
+.events { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.event { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); padding-block: var(--space-2xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.event__date { grid-column: 1 / 4; font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-display-s); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.event__date span { display: block; margin-top: var(--space-xs); font-family: var(--font-body); font-size: var(--text-md); letter-spacing: 0; color: var(--color-ink-2); }
+.event__body { grid-column: 4 / 9; display: grid; gap: var(--space-md); justify-items: start; align-content: start; }
+.event__body h2 { font-size: var(--text-section); }
+.event__body .rows { margin-block: var(--space-xs); }
+.event__body p { color: var(--color-ink-2); }
+.event__photo { grid-column: 9 / 13; aspect-ratio: 4 / 3; margin: 0; border-radius: min(2vw, var(--radius-card)); }
+.event__photo--poster { aspect-ratio: 1200 / 1690; width: 100%; max-width: 320px; justify-self: end; border-radius: var(--radius-well); }
+
+/* tiers for private donors */
+.tiers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.tier { display: grid; gap: var(--space-sm); align-content: start; padding: var(--space-xl); border-radius: var(--radius-well); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); color: var(--color-ink); }
+.tier__sum { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-display-s); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; }
+.tier p { color: var(--color-ink-2); }
+.tier--lead { border-color: color-mix(in oklch, var(--color-accent) 60%, transparent); }
+.iban { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--color-ink); white-space: nowrap; }
+
+/* archive of past projects */
+.archive { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.archive li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-lg); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.archive time { color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+.archive a { font-weight: 500; text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
+.archive a:hover { color: var(--color-accent); }
+.archive a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.archive__year { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-2xl); padding-top: var(--space-xl); padding-bottom: var(--space-sm); }
+.archive li.archive__year { display: block; }
+
+/* responsive */
+@media (max-width: 75rem) {
+  .nav__links { display: none; }
+  .nav__menu { display: block; }
+  .nav__cta { margin-left: auto; }
+  .nav__inner { gap: var(--space-md); }
+}
+@media (max-width: 60rem) {
+  .nav__links { display: none; }
+  .nav__menu { display: block; }
+  .nav__cta { margin-left: auto; }
+  .nav__inner { gap: var(--space-md); }
+  .programme__grid, .history__grid, .members__inner, .footer__cols, .support__well { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
+  .programme__head, .works, .history__grid > div, .conductors, .members h2, .members__links, .members .btn, .footer address, .footer ul, .footer__legal, .support__head, .perks { grid-column: 1 / -1; }
+  .programme__head { position: static; }
+  .members .btn { justify-self: start; }
+  .join__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .photo { aspect-ratio: 4 / 3; min-height: 0; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card, .card--lead { grid-column: 1 / -1; grid-row: auto; }
+  .card--lead .card__photo { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+  .contact__info, .form { grid-column: 1 / -1; }
+  .form { padding: var(--space-lg); }
+  .card { min-height: 0; }
+  .quote blockquote p { text-indent: 0; }
+  .support__well { padding: var(--space-xl) var(--space-lg); }
+  .hero__grid, .conductor__grid, .page-head__grid, .article, .event { grid-template-columns: minmax(0, 1fr); }
+  .hero__content, .hero__poster, .conductor__grid .quote, .conductor__photo, .page-head__text, .page-head__photo, .page-head--wide .page-head__photo, .article__aside, .article__body, .event__date, .event__body, .event__photo { grid-column: 1 / -1; }
+  .hero { min-height: 0; padding-block: var(--space-2xl) var(--space-3xl); }
+  .hero__poster { justify-self: start; width: min(100%, 420px); }
+  .conductor__photo { max-width: 420px; }
+  .article__aside { position: static; }
+  .page-head--wide .page-head__photo { height: auto; aspect-ratio: 16 / 9; }
+  .event__photo--poster { justify-self: start; }
+  .mosaic { grid-template-rows: none; grid-auto-rows: 260px; }
+  .mosaic__a { grid-column: 1 / -1; }
+  .mosaic__b, .mosaic__c { grid-column: span 6; grid-row: auto; }
+  .sponsors__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tiers { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .nav__cta { padding-inline: var(--space-md); }
+  .members__links { columns: 1; }
+  .sponsors__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .link, .subnav a, .archive a, .nav__links a, .members__links a, .footer a, .contacts a, .field input, .field select, .field textarea { transition: none; }
+}
+
+/* Hallmark · variant layer "schwung": one colour field per page head, cut as a disc behind the poster, with a thin orbit line swinging around it on the home page only, taken from the brush arc on the Sprong poster; the history band carries the same colour full width. Each palette below only sets tokens. */
+.hero, .page-head { position: relative; isolation: isolate; overflow: clip; }
+.hero::before, .page-head::before { content: ""; position: absolute; z-index: -1; top: 50%; right: -24%; width: 78%; aspect-ratio: 1; border-radius: 50%; background: var(--field); transform: translateY(-50%); }
+.hero::after { content: ""; position: absolute; z-index: -1; top: 50%; right: -36%; width: 100%; aspect-ratio: 100 / 74; border-radius: 50%; border: 3px solid var(--sweep); transform: translateY(-50%) rotate(-16deg); }
+.page-head::before { width: 44%; right: -14%; }
+.page-head__photo, .hero__poster { position: relative; }
+.page-head--wide::before { top: 30%; }
+.band { background: var(--band-bg); --color-ink: var(--band-ink); --color-ink-2: var(--band-ink-2); --color-muted: var(--band-ink-2); --color-rule: var(--band-rule); --color-accent: var(--band-mark); color: var(--color-ink); }
+.footer { border-top: 6px solid var(--field); }
+.jubilee__num { border-bottom-color: var(--mark, var(--color-accent)); }
+@media (max-width: 60rem) {
+  .hero::before { top: auto; bottom: -12%; right: -40%; width: 130%; transform: none; }
+  .hero::after { top: auto; bottom: -22%; right: -70%; width: 170%; aspect-ratio: 170 / 120; transform: rotate(-16deg); }
+  .page-head::before { width: 80%; right: -40%; top: 0; transform: none; }
+}
+
+/* the Lessenaar figure (Hairline): its strokes come from the palette, the bright edge in the mark colour */
+.lessenaar { margin: 0; display: grid; gap: var(--space-sm); }
+.lessenaar__plate { position: relative; }
+.lessenaar__read { position: absolute; top: var(--space-sm); right: 0; font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--color-muted); }
+.lessenaar figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+[data-hairline] {
+  --hairline-plate: var(--color-paper); --hairline-hi: var(--mark, var(--color-accent));
+  --hairline-edge: color-mix(in oklch, var(--color-ink) 62%, var(--color-paper)); --hairline-mid: color-mix(in oklch, var(--color-ink) 36%, var(--color-paper)); --hairline-lo: color-mix(in oklch, var(--color-ink) 20%, var(--color-paper));
+  --hairline-stroke: 1.1;
+}
+
+/* palette Smaragd: deep emerald (well clear of lime green and cyan), brass gold from the poster */
+:root {
+  --color-paper: oklch(17% 0.022 165); --color-paper-2: oklch(21.5% 0.028 165); --color-paper-3: oklch(26% 0.034 165);
+  --color-ink: oklch(95% 0.02 95); --color-ink-2: oklch(86% 0.025 100); --color-muted: oklch(75% 0.03 120);
+  --color-rule: oklch(96% 0.01 95 / 0.13); --color-tile: oklch(96% 0.012 90);
+  --color-accent: oklch(80% 0.13 82); --color-accent-ink: oklch(18% 0.03 165); --color-focus: oklch(88% 0.11 88);
+  --field: oklch(44% 0.105 160); --sweep: oklch(80% 0.13 82);
+  --band-bg: oklch(40% 0.095 160); --band-ink: oklch(97% 0.015 95); --band-ink-2: oklch(90% 0.03 120); --band-rule: oklch(97% 0.015 95 / 0.22); --band-mark: oklch(85% 0.12 85);
+}
+
+</style>
+</head>
+<body>
+<p class="proto-banner">Ontwerpvoorstel voor de nieuwe website van Zanglust, december 2026, kleurvariant Smaragd. Dit is niet de officiële site: concerten, tickets en info staan op <a href="https://www.zanglust.be/">zanglust.be</a>.</p>
+<a class="skip" href="#index--main-index">Naar de inhoud</a>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="wordmark" href="#index" aria-label="Zanglust, naar de start">Zanglust</a>
+    <nav class="nav__links" aria-label="Hoofdmenu">
+        <a href="#concerten">Concerten</a>
+        <a href="#over">Over Zanglust</a>
+        <a href="#meedoen">Meedoen</a>
+        <a href="#steun">Steun</a>
+        <a href="#kijk-en-luister">Kijk en luister</a>
+        <a href="#contact">Contact</a>
+        <a href="#index--leden">Leden</a>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
+    <details class="nav__menu">
+      <summary>Menu</summary>
+      <nav aria-label="Menu op kleine schermen">
+        <a href="#concerten">Concerten</a>
+        <a href="#over">Over Zanglust</a>
+        <a href="#meedoen">Meedoen</a>
+        <a href="#steun">Steun</a>
+        <a href="#kijk-en-luister">Kijk en luister</a>
+        <a href="#contact">Contact</a>
+        <a href="#index--leden">Leden</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<div data-page="index" data-title="Koninklijk Koor en Orkest Zanglust Tielt, honderd jaar in 2027" data-nav-href="">
+<main id="main-index">
+<!-- nav: -->
+<section class="hero" id="top">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="jubilee"><span class="jubilee__num">100</span><span class="jubilee__txt">jaar Zanglust<br>1927 tot 2027</span></p>
+      <p class="hero__when"><span><strong><time datetime="2027-01-09T20:00">Zaterdag 9 januari, 20u</time></strong> en <strong><time datetime="2027-01-10T16:00">zondag 10 januari, 16u</time></strong></span><span>CC Gildhof, Tielt</span></p>
+      <h1>Sprong</h1>
+      <p class="lead">Het nieuwjaarsconcert waarmee Zanglust zijn honderdste jaar opent.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets voor Sprong</a>
+        <a class="btn btn--ghost" href="#index--programma">Het programma</a>
+      </div>
+    </div>
+    <figure class="hero__poster" data-slot="affiche" data-alt="Affiche van Sprong, het nieuwjaarsconcert van 9 en 10 januari 2027 in CC Gildhof Tielt">
+      <img src="img/zanglust/affiche-sprong.jpg" width="1200" height="1690" alt="Affiche van Sprong: nieuwjaarsconcert 2027, 100 jaar Zanglust, met onder andere Dvořák, The Mission en Les Misérables, za 9 januari om 20u en zo 10 januari om 16u in CC Gildhof Tielt" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<section class="programme" id="programma">
+  <div class="container programme__grid">
+    <div class="programme__head">
+      <h2>Op de lessenaar voor Sprong</h2>
+      <p class="lead">Klassieke meesterwerken naast muziek uit film en musical, voor koor en orkest samen.</p>
+      <p class="programme__venue"><strong>CC Gildhof, Tielt</strong><br>Zaterdag 9 januari om 20u en zondag 10 januari om 16u<br>Tickets en info: <a href="tel:+3251699234">051 69 92 34</a></p>
+      <a class="btn btn--ghost" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Kies je plaatsen</a>
+    </div>
+    <ul class="works">
+      <li><h3>Antonín Dvořák</h3><p class="works__piece">Uit de nieuwe Wereld</p><p>Romantiek uit Bohemen, waar het orkest kan zingen.</p></li>
+      <li><h3>Alexander Borodin</h3><p>Russische melodieën die blijven hangen na het slotakkoord.</p></li>
+      <li><h3>Les Misérables</h3><p>In een eigen arrangement voor ons koor en orkest.</p></li>
+      <li><h3>The Mission</h3><p>Ennio Morricone, eveneens opnieuw gearrangeerd.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="season" id="concerten">
+  <div class="container">
+    <div class="split-head">
+      <h2>Verder in het jubileumjaar</h2>
+      <a class="link" href="#concerten">Alle concerten</a>
+    </div>
+    <ol class="cards">
+      <li class="card card--lead">
+        <figure class="card__photo" data-slot="lente" data-alt="Ballet Attitude en Zanglust samen op het podium tijdens de lentevoorstelling"><img src="img/ballet.jpg" width="1280" height="690" alt="" loading="lazy" style="object-position: 50% 40%"></figure>
+        <p class="card__date"><time datetime="2027-05-08">8 mei</time></p>
+        <h3>Lentevoorstelling</h3>
+        <p>Samen op het podium met Ballet Attitude.</p>
+      </li>
+      <li class="card">
+        <figure class="card__photo" data-slot="schwung" data-alt="Het koor van Zanglust zingend in de kerk"><img src="img/zanglust/koor.jpg" width="286" height="179" alt="" loading="lazy" style="object-position: 50% 35%"></figure>
+        <p class="card__date"><time datetime="2027-11-20">20 november</time></p>
+        <h3>Schwung</h3>
+        <p>Feestavond voor alle leden, oud-leden en sympathisanten.</p>
+      </li>
+      <li class="card">
+        <figure class="card__photo" data-slot="kerst" data-alt="Harp en strijkers van het orkest van Zanglust"><img src="img/zanglust/harp.jpg" width="341" height="190" alt="" loading="lazy" style="object-position: 60% 45%"></figure>
+        <p class="card__date"><time datetime="2027-12-18">18 december</time></p>
+        <h3>Kerstconcert Komst</h3>
+        <p>In de Sint-Bavokerk van Kanegem, als afsluiter van het jubileumjaar.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="conductor">
+  <div class="container conductor__grid">
+    <figure class="quote">
+      <blockquote><p>“Muziek beoefenen is de allerbeste hobby die er bestaat en des te meer wanneer we dit samen kunnen doen.”</p></blockquote>
+      <figcaption><a class="link" href="#dirigent">Joeri Van hove</a>, dirigent van koor en orkest</figcaption>
+    </figure>
+    <figure class="conductor__photo" data-slot="dirigent" data-alt="Dirigent Joeri Van hove aan het werk">
+      <img src="img/zanglust/dirigent.jpg" width="358" height="190" alt="Joeri Van hove dirigeert, in een blauw pak" loading="lazy" style="object-position: 35% 30%">
+    </figure>
+  </div>
+</section>
+
+<section class="gallery" id="beeld">
+  <div class="container">
+    <div class="split-head">
+      <h2>Zanglust in beeld</h2>
+      <a class="link" href="#kijk-en-luister">Kijk en luister</a>
+    </div>
+    <div class="mosaic">
+      <figure class="mosaic__a" data-slot="beeld-1" data-alt="Koor en orkest in volle bezetting in de kerk, met de dirigent in het midden"><img src="img/zanglust/ensemble.jpg" width="726" height="317" alt="Koor en orkest van Zanglust in volle bezetting in de kerk" loading="lazy" style="object-position: 50% 50%"></figure>
+      <figure class="mosaic__b" data-slot="beeld-2" data-alt="De blazers van het orkest, met trombones en fagot"><img src="img/zanglust/blazers.jpg" width="245" height="536" alt="Blazers van het orkest met trombones en fagot" loading="lazy" style="object-position: 50% 40%"></figure>
+      <figure class="mosaic__c" data-slot="beeld-3" data-alt="Een hoornist van het orkest, van dichtbij"><img src="img/zanglust/hoorn.jpg" width="258" height="536" alt="Een hoornist van het orkest, van dichtbij" loading="lazy" style="object-position: 50% 50%"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="history band" id="geschiedenis">
+  <div class="container history__grid">
+    <div>
+      <p class="jubilee"><span class="jubilee__num">100</span><span class="jubilee__txt">jaar Zanglust<br>1927 tot 2027</span></p>
+      <p class="statement">In 1927 begonnen als mannenkoor. In 1931 zongen de eerste vrouwen mee, in 1937 kwam het orkest erbij.</p>
+      <a class="link" href="#geschiedenis">Lees de hele geschiedenis</a>
+    </div>
+    <table class="conductors">
+      <caption class="visually-hidden">Vaste dirigenten van Zanglust</caption>
+      <thead><tr><th scope="col">Dirigent</th><th scope="col">Aan de lessenaar</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Valeer Vermeersch</th><td class="num">1929 tot 1952</td></tr>
+        <tr><th scope="row">Marcel Van Quickelberghe</th><td class="num">1952 tot 1987</td></tr>
+        <tr><th scope="row">Bart Snauwaert</th><td class="num">1987 tot 2024</td></tr>
+        <tr><th scope="row">Joeri Van hove</th><td>sinds april 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="join" id="meedoen">
+  <div class="container join__grid">
+    <div class="join__text">
+      <h2>Speel of zing mee</h2>
+      <p class="lead">Zangers en strijkers, blazers en slagwerkers: kom eens meerepeteren. Het lidmaatschap is gratis.</p>
+      <dl class="schedule">
+        <div><dt>Dinsdag, 20u tot 22u</dt><dd>Koorrepetitie</dd></div>
+        <div><dt>Vrijdag, 20u tot 22u</dt><dd>Orkest en gezamenlijke repetitie</dd></div>
+        <div><dt>Waar</dt><dd>Groot doksaal van de O.L.V.-kerk, hoek Stationsstraat en Vredestraat</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn btn--ghost" href="mailto:info@zanglust.be?subject=Ik%20wil%20eens%20meerepeteren">Meld je aan voor een repetitie</a>
+        <a class="link" href="#meedoen">Zo werkt het</a>
+      </div>
+    </div>
+    <figure class="lessenaar">
+      <div class="lessenaar__plate">
+        <span class="lessenaar__read" id="lessenaar-read" aria-hidden="true">rest</span>
+        <div id="lessenaar-stage"></div>
+      </div>
+      <figcaption>Ga met je muis of vinger over de lessenaar en blader door de partituur</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="support" id="steun">
+  <div class="container">
+    <div class="well support__well">
+      <div class="support__head">
+        <h2>Bouw mee aan het jubileumjaar</h2>
+        <p class="lead">Ondernemingen en sympathisanten maken de grote projecten van 2027 mogelijk.</p>
+        <a class="btn btn--ghost" href="#steun">Bekijk de sponsorpakketten</a>
+      </div>
+      <ul class="perks">
+        <li><h3>In het programmaboekje</h3><p>Je naam in onze boekjes en op deze website.</p></li>
+        <li><h3>Op onze kanalen</h3><p>Promotie via onze sociale media.</p></li>
+        <li><h3>In de zaal</h3><p>Zichtbaar in de sponsorcommunicatie tijdens de concerten.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sponsors" id="sponsors">
+  <div class="container">
+    <div class="split-head">
+      <h2>Met de steun van</h2>
+      <a class="link" href="#steun--sponsor-worden">Sponsor worden</a>
+    </div>
+    <ul class="sponsors__grid">
+      <li><figure class="sponsor" data-slot="sponsor-vulkoprin" data-alt="Logo van Vulkoprin">Vulkoprin</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-temmerman" data-alt="Logo van Temmerman">Temmerman</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-versele-bosbouw" data-alt="Logo van Versele Bosbouw">Versele Bosbouw</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-houten-terrassen" data-alt="Logo van Houten Terrassen">Houten Terrassen</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-arbotiek" data-alt="Logo van Arbotiek">Arbotiek</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-proatwork" data-alt="Logo van ProAtWork">ProAtWork</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-meibloem" data-alt="Logo van Meibloem">Meibloem</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-lafaut-immogroep" data-alt="Logo van Lafaut Immogroep">Lafaut Immogroep</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-me-to-you" data-alt="Logo van Me To You">Me To You</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-paul-eelbode" data-alt="Logo van Paul Eelbode">Paul Eelbode</figure></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <h2>Neem contact op</h2>
+      <p class="lead">Lid worden, samenwerken of een vraag over een concert? We antwoorden graag.</p>
+      <dl class="contacts">
+        <div><dt>Algemeen</dt><dd><a href="mailto:info@zanglust.be">info@zanglust.be</a></dd></div>
+        <div><dt>Tickets en info</dt><dd><a href="tel:+3251699234">051 69 92 34</a></dd></div>
+        <div><dt>Dirigent</dt><dd><a href="mailto:dirigent@zanglust.be">dirigent@zanglust.be</a></dd></div>
+        <div><dt>Voorzitter, Merel Lefevere</dt><dd><a href="mailto:voorzitter@zanglust.be">voorzitter@zanglust.be</a></dd></div>
+      </dl>
+      <p class="socials"><a class="link" href="https://www.facebook.com/KKOZanglust">Facebook</a> <a class="link" href="https://www.instagram.com/kkozanglust">Instagram</a> <a class="link" href="#contact">Alle contacten</a></p>
+    </div>
+    <form class="form well" data-endpoint="" novalidate>
+      <div class="field"><label for="c-name">Naam</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="c-email">E-mailadres</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="c-topic">Waarover gaat het?</label>
+        <select id="c-topic" name="topic">
+          <option>Lid worden of eens meerepeteren</option>
+          <option>Tickets en concerten</option>
+          <option>Sponsoring en samenwerking</option>
+          <option>Iets anders</option>
+        </select></div>
+      <div class="field"><label for="c-msg">Je bericht</label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
+      <button class="btn btn--ghost" type="submit">Verstuur je bericht</button>
+      <p class="form__help" id="c-help" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="members" id="leden">
+  <div class="container members__inner">
+    <h2>Voor leden</h2>
+    <ul class="members__links">
+      <li><a href="https://www.zanglust.be/ledeninfo/afwezigheid-melden/">Afwezigheid melden</a></li>
+      <li><a href="https://www.zanglust.be/ledeninfo/partituren/">Partituren</a></li>
+      <li><a href="https://www.zanglust.be/ledeninfo/documenten/">Documenten</a></li>
+      <li><a href="https://www.zanglust.be/ledeninfo/">Ledenlijst</a></li>
+      <li><a href="https://www.zanglust.be/ledeninfo/contactbestuur/">Vraag aan het bestuur</a></li>
+    </ul>
+    <a class="btn btn--ghost" href="https://www.zanglust.be/wp-login.php">Inloggen</a>
+  </div>
+</section>
+</main>
+</div>
+<div data-page="concerten" data-title="Concerten in het jubileumjaar 2027, Zanglust Tielt" data-nav-href="#concerten">
+<main id="main-concerten">
+<section class="page-head">
+  <div class="container page-head__grid">
+    <div class="page-head__text">
+      <p class="jubilee"><span class="jubilee__num">100</span><span class="jubilee__txt">jaar Zanglust<br>1927 tot 2027</span></p>
+      <h1>Concerten in 2027</h1>
+      <p class="lead">Vier afspraken in het jaar dat Zanglust honderd wordt, van het nieuwjaarsconcert in januari tot een kerstconcert in Kanegem.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <ol class="events">
+      <li class="event" id="sprong">
+        <p class="event__date"><time datetime="2027-01-09">9 en 10 januari</time><span>Zaterdag 20u, zondag 16u</span></p>
+        <div class="event__body">
+          <h2>Sprong</h2>
+          <dl class="rows">
+            <div><dt>Waar</dt><dd>CC Gildhof, Tielt</dd></div>
+            <div><dt>Wie</dt><dd>Koor en orkest, onder leiding van Joeri Van hove</dd></div>
+            <div><dt>Tickets en info</dt><dd><a href="tel:+3251699234">051 69 92 34</a></dd></div>
+          </dl>
+          <p>Het nieuwjaarsconcert waarmee we ons honderdste jaar openen. Klassieke meesterwerken van Dvořák en Borodin naast originele arrangementen uit Les Misérables en The Mission, met warme koorklanken en het volle orkest.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets voor Sprong</a>
+            <a class="link" href="#index--programma">Het programma</a>
+          </div>
+        </div>
+        <figure class="event__photo event__photo--poster" data-slot="affiche-concerten" data-alt="Affiche van Sprong">
+          <img src="img/zanglust/affiche-sprong.jpg" width="1200" height="1690" alt="Affiche van Sprong, nieuwjaarsconcert 2027 in CC Gildhof Tielt" loading="lazy">
+        </figure>
+      </li>
+      <li class="event" id="lente">
+        <p class="event__date"><time datetime="2027-05-08">8 mei</time><span>Zaterdag 14u en 20u</span></p>
+        <div class="event__body">
+          <h2>Lentevoorstelling met Ballet Attitude</h2>
+          <dl class="rows">
+            <div><dt>Waar</dt><dd>Europahal, grote zaal</dd></div>
+            <div><dt>Wie</dt><dd>Koor en orkest, met Ballet Attitude</dd></div>
+          </dl>
+          <p>Centraal staat Calling All Dawns van Christopher Tin: een meeslepend werk waarin koor, symfonisch orkest en talen van over de hele wereld samenkomen in een verhaal over dag en nacht, leven, loslaten en opnieuw beginnen. Ballet Attitude geeft de muziek letterlijk beweging.</p>
+        </div>
+        <figure class="event__photo" data-slot="lente-concerten" data-alt="Ballet Attitude en Zanglust samen op het podium">
+          <img src="img/ballet.jpg" width="1280" height="690" alt="" loading="lazy" style="object-position: 50% 40%">
+        </figure>
+      </li>
+      <li class="event" id="schwung">
+        <p class="event__date"><time datetime="2027-11-20">20 november</time><span>Zaterdag 18u</span></p>
+        <div class="event__body">
+          <h2>Schwung</h2>
+          <dl class="rows">
+            <div><dt>Waar</dt><dd>Europahal, grote zaal</dd></div>
+            <div><dt>Wie</dt><dd>Leden, oud-leden, sympathisanten en publiek</dd></div>
+          </dl>
+          <p>Een feestelijke avond vol muziek, ontmoeting en herinneringen. We kijken terug op een eeuw Zanglust, maar vooral vooruit: naar nieuwe ideeën, nieuwe muziek en een sprankelende toekomst. Geen klassieke terugblik, wel een feest met live muziek, verhalen en ruimte om samen te klinken.</p>
+        </div>
+        <figure class="event__photo" data-slot="schwung-concerten" data-alt="Het koor van Zanglust zingend">
+          <img src="img/zanglust/koor.jpg" width="286" height="179" alt="" loading="lazy" style="object-position: 50% 35%">
+        </figure>
+      </li>
+      <li class="event" id="komst">
+        <p class="event__date"><time datetime="2027-12-18">18 december</time><span>Zaterdag 20u</span></p>
+        <div class="event__body">
+          <h2>Kerstconcert Komst</h2>
+          <dl class="rows">
+            <div><dt>Waar</dt><dd>Sint-Bavokerk, Kanegem</dd></div>
+            <div><dt>Wie</dt><dd>Koor en orkest</dd></div>
+          </dl>
+          <p>We sluiten ons jubileumjaar af met een sfeervol kerstconcert in Kanegem. Muziek die vertraagt, verbindt en ruimte maakt voor dat bijzondere moment aan het einde van het jaar.</p>
+        </div>
+        <figure class="event__photo" data-slot="komst-concerten" data-alt="Harp en strijkers van het orkest">
+          <img src="img/zanglust/harp.jpg" width="341" height="190" alt="" loading="lazy" style="object-position: 60% 45%">
+        </figure>
+      </li>
+    </ol>
+    <p class="sponsors__note">Eerdere concerten vind je bij <a class="link" href="#kijk-en-luister">Kijk en luister</a>.</p>
+  </div>
+</section>
+</main>
+</div>
+<div data-page="contact" data-title="Contact, Koninklijk Koor en Orkest Zanglust Tielt" data-nav-href="#contact">
+<main id="main-contact">
+<section class="page-head">
+  <div class="container page-head__grid">
+    <div class="page-head__text">
+      <h1>Neem contact op</h1>
+      <p class="lead">Lid worden, samenwerken, een vraag over een concert of een opmerking over de website? We antwoorden graag.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <dl class="contacts">
+        <div><dt>Algemeen</dt><dd><a href="mailto:info@zanglust.be">info@zanglust.be</a></dd></div>
+        <div><dt>Tickets en info</dt><dd><a href="tel:+3251699234">051 69 92 34</a></dd></div>
+        <div><dt>Dirigent</dt><dd><a href="mailto:dirigent@zanglust.be">dirigent@zanglust.be</a></dd></div>
+        <div><dt>Sponsoring</dt><dd><a href="mailto:sponsoring@zanglust.be">sponsoring@zanglust.be</a></dd></div>
+        <div><dt>Voorzitter, Merel Lefevere</dt><dd><a href="mailto:voorzitter@zanglust.be">voorzitter@zanglust.be</a></dd></div>
+        <div><dt>Secretaris, Karolien Delameilleure</dt><dd><a href="mailto:secretaris@zanglust.be">secretaris@zanglust.be</a></dd></div>
+        <div><dt>Penningmeester, Steven De Vrieze</dt><dd><a href="mailto:penningmeester@zanglust.be">penningmeester@zanglust.be</a></dd></div>
+      </dl>
+      <p class="socials"><a class="link" href="https://www.facebook.com/KKOZanglust">Facebook</a> <a class="link" href="https://www.instagram.com/kkozanglust">Instagram</a> <a class="link" href="https://www.zanglust.be/contact/">Inschrijven op de nieuwsbrief</a></p>
+      <address class="names">Koninklijk Koor &amp; Orkest Zanglust vzw<br>Luxemburglaan 19, 8700 Tielt</address>
+    </div>
+    <form class="form well" data-endpoint="" novalidate>
+      <div class="field"><label for="k-name">Naam</label><input id="k-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="k-email">E-mailadres</label><input id="k-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="k-topic">Waarover gaat het?</label>
+        <select id="k-topic" name="topic">
+          <option>Lid worden of eens meerepeteren</option>
+          <option>Tickets en concerten</option>
+          <option>Sponsoring en samenwerking</option>
+          <option>Iets anders</option>
+        </select></div>
+      <div class="field"><label for="k-msg">Je bericht</label><textarea id="k-msg" name="message" rows="5" required></textarea></div>
+      <button class="btn btn--ghost" type="submit">Verstuur je bericht</button>
+      <p class="form__help" id="k-help" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+</div>
+<div data-page="dirigent" data-title="Joeri Van hove, dirigent van koor en orkest Zanglust" data-nav-href="#over">
+<main id="main-dirigent">
+<section class="page-head">
+  <div class="container page-head__grid">
+    <div class="page-head__text">
+      <nav class="subnav" aria-label="Over Zanglust">
+        <a href="#over">Zanglust vandaag</a>
+        <a href="#geschiedenis">Geschiedenis</a>
+        <a href="#dirigent" aria-current="page">Dirigent</a>
+      </nav>
+      <h1>Joeri Van hove</h1>
+      <p class="lead">Sinds april 2026 de vaste dirigent van ons koor en ons orkest.</p>
+    </div>
+    <figure class="page-head__photo" data-slot="dirigent-portret" data-alt="Joeri Van hove dirigeert">
+      <img src="img/zanglust/dirigent.jpg" width="358" height="190" alt="Joeri Van hove dirigeert, in een blauw pak" style="object-position: 35% 30%">
+    </figure>
+  </div>
+</section>
+
+<section class="section section--rule">
+  <div class="container article">
+    <div class="article__aside">
+      <h2>Over Joeri</h2>
+      <a class="link" href="mailto:dirigent@zanglust.be">dirigent@zanglust.be</a>
+    </div>
+    <div class="article__body prose">
+      <p>Joeri Van hove (46) komt uit Gent en is van opleiding trompettist. De voorbije jaren bouwde hij een stevige reputatie op als dirigent. Hij studeerde orkestdirectie bij onder anderen Dirk Brossé en is vaste dirigent van het Sonores Symfonisch Orkest Gent.</p>
+      <p>Hij deed ervaring op als gastdirigent bij onder meer het Gents Universitair Symfonisch Orkest, het Festival Symphony Orchestra en Brassband Zeeland. Daarnaast leidt hij zijn eigen jeugdorkest Gejo.</p>
+      <p>Naast het dirigeren geeft hij les trompet en kamermuziek aan de Muziekacademie Gent en de Musica Mundi School in Waterloo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="conductor">
+  <div class="container">
+    <figure class="quote">
+      <blockquote><p>“Ik ben bijzonder dankbaar en trots dat ik dirigent mag worden van zowel het koor als het orkest van Zanglust. Deze kans betekent veel voor mij. Muziek beoefenen is de allerbeste hobby die er bestaat en des te meer wanneer we dit samen kunnen doen.”</p></blockquote>
+      <figcaption>Joeri Van hove</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+</div>
+<div data-page="geschiedenis" data-title="Honderd jaar geschiedenis, Koninklijk Koor en Orkest Zanglust" data-nav-href="#over">
+<main id="main-geschiedenis">
+<section class="page-head">
+  <div class="container page-head__grid">
+    <div class="page-head__text">
+      <nav class="subnav" aria-label="Over Zanglust">
+        <a href="#over">Zanglust vandaag</a>
+        <a href="#geschiedenis" aria-current="page">Geschiedenis</a>
+        <a href="#dirigent">Dirigent</a>
+      </nav>
+      <p class="jubilee"><span class="jubilee__num">100</span><span class="jubilee__txt">jaar Zanglust<br>1927 tot 2027</span></p>
+      <h1>Honderd jaar Zanglust</h1>
+      <p class="lead">In 1927 begonnen als mannenkoor. In 1931 zongen de eerste vrouwen mee, in 1937 kwam het orkest erbij.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule">
+  <div class="container article">
+    <div class="article__aside">
+      <h2>Ontstaan en ontwikkeling</h2>
+    </div>
+    <div class="article__body prose">
+      <p>Het Koninklijk Koor &amp; Orkest Zanglust ontstond in 1927 als mannenkoor onder leiding van <strong>Stan De Preitere</strong>. In 1929 gaf hij het dirigeerstokje door aan <strong>Valeer Vermeersch</strong>, die de stichter van de vereniging mag genoemd worden.</p>
+      <p>In 1931, revolutionair voor die tijd, kwamen de eerste vrouwelijke leden het gezelschap vervoegen. In 1937 werd voor het eerst opgetreden met begeleiding van een orkest: de definitieve start van het Koninklijk Koor &amp; Orkest Zanglust Tielt.</p>
+      <p>Tot 1952 stond Zanglust onder leiding van Valeer Vermeersch. Van 1952 tot 1987 nam wijlen <strong>Marcel Van Quickelberghe</strong> het dirigeerstokje over. Vanaf 1987 leidde <strong>Bart Snauwaert</strong> koor en orkest, 37 jaar lang, tot aan zijn vroegtijdig overlijden in februari 2024.</p>
+      <p>Tussen juni 2023 en juni 2024 leidde <strong>Leen Van Hee</strong> koor en orkest. Van augustus 2024 tot oktober 2025 stond Zanglust onder leiding van <strong>Dirk Boehme</strong>. Van januari tot maart 2026 namen interim-dirigenten <strong>Marc Tassaert</strong> en <strong>Niels De Potter</strong> de voorbereiding van het concert Primavera op zich. Sinds april 2026 is <strong>Joeri Van hove</strong> onze vaste koor- en orkestdirigent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band section">
+  <div class="container article">
+    <div class="article__aside">
+      <h2>Aan de lessenaar</h2>
+    </div>
+    <div class="article__body">
+      <ul class="rows rows--display">
+        <li><span class="rows__main">Stan De Preitere</span><span class="rows__meta">1927 tot 1929</span></li>
+        <li><span class="rows__main">Valeer Vermeersch</span><span class="rows__meta">1929 tot 1952</span></li>
+        <li><span class="rows__main">Marcel Van Quickelberghe</span><span class="rows__meta">1952 tot 1987</span></li>
+        <li><span class="rows__main">Bart Snauwaert</span><span class="rows__meta">1987 tot 2024</span></li>
+        <li><span class="rows__main">Leen Van Hee</span><span class="rows__meta">juni 2023 tot juni 2024</span></li>
+        <li><span class="rows__main">Dirk Boehme</span><span class="rows__meta">augustus 2024 tot oktober 2025</span></li>
+        <li><span class="rows__main">Marc Tassaert en Niels De Potter</span><span class="rows__meta">interim, januari tot maart 2026</span></li>
+        <li><span class="rows__main">Joeri Van hove</span><span class="rows__meta">sinds april 2026</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container article">
+    <div class="article__aside">
+      <h2>Gastdirigenten</h2>
+    </div>
+    <div class="article__body prose">
+      <p>Bij gelegenheid werd de vereniging ook geleid door dirigenten op uitnodiging: Steven Vande Moortele (2001 tot 2007), Hannes Vanlancker (2007 tot 2012) en Leen Van Hee (2012 tot 2024), en door gastdirigenten Griet De Meyer, Mark Joly, Jan Lefever, Herman Struelens en Sabine Haenebalcke.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule">
+  <div class="container article">
+    <div class="article__aside">
+      <h2>Het bestuur door de jaren</h2>
+    </div>
+    <div class="article__body prose">
+      <p>Van het ontstaan tot 2014 was Zanglust een feitelijke vereniging. Daarna werd ze de vzw Koninklijk Koor en Orkest Zanglust. In die periode werd Zanglust na elkaar voorgezeten door Remi Hoste, Alfons Desmet, Jos Boone, Henry Loosveldt, Leon Van Luchene, opnieuw Henry Loosveldt, Eric Van Luchene, Daniël Vander Meulen, Jan De Poortere en Els Maes, die op 28 juli 2013 na een slepende ziekte overleed.</p>
+      <p>Op 27 december 2013 nam Philippe Vindevogel de taak van voorzitter op zich. Sinds eind 2025 draagt <strong>Merel Lefevere</strong> de fakkel als voorzitter.</p>
+      <p><a href="#over--bestuur">Het huidige bestuur</a></p>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<div data-page="kijk-en-luister" data-title="Kijk en luister, concerten en projecten van Zanglust" data-nav-href="#kijk-en-luister">
+<main id="main-kijk-en-luister">
+<section class="page-head">
+  <div class="container page-head__grid">
+    <div class="page-head__text">
+      <h1>Kijk en luister</h1>
+      <p class="lead">Beelden en fragmenten van wat we de voorbije jaren samen op de planken zetten.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="container">
+    <div class="mosaic">
+      <figure class="mosaic__a" data-slot="kijk-1" data-alt="Koor en orkest in volle bezetting"><img src="img/zanglust/ensemble.jpg" width="726" height="317" alt="Koor en orkest van Zanglust in volle bezetting in de kerk" loading="lazy"></figure>
+      <figure class="mosaic__b" data-slot="kijk-2" data-alt="Blazers van het orkest"><img src="img/zanglust/blazers.jpg" width="245" height="536" alt="Blazers van het orkest" loading="lazy" style="object-position: 50% 40%"></figure>
+      <figure class="mosaic__c" data-slot="kijk-3" data-alt="Een hoornist van het orkest"><img src="img/zanglust/hoorn.jpg" width="258" height="536" alt="Een hoornist van het orkest" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container article">
+    <div class="article__aside">
+      <h2>Projecten</h2>
+      <p class="names">Elke titel opent de pagina met foto’s of video op zanglust.be.</p>
+    </div>
+    <div class="article__body">
+      <ul class="archive">
+        <li class="archive__year">2026</li>
+        <li><time datetime="2026-06-06">6 juni</time><a href="https://www.zanglust.be/kijk-en-luister/primavera/">Primavera</a></li>
+        <li class="archive__year">2025</li>
+        <li><time datetime="2025-10-25">25 oktober</time><a href="https://www.zanglust.be/kijk-en-luister/montage-film-mzo-verenigingen-tielt/">Met Zachte Ogen</a></li>
+        <li><time datetime="2025-06-22">22 juni</time><a href="https://www.zanglust.be/kijk-en-luister/operamis-22-juni-2025-o-l-v-kerk-tielt/">Operamis Tielt</a></li>
+        <li><time datetime="2025-02-28">28 februari</time><a href="https://www.zanglust.be/kijk-en-luister/rhapsody-of-life-worlds-beyond-zanglust-sample/">Rhapsody of Life, Worlds Beyond en Zanglust</a></li>
+        <li><time datetime="2025-01-04">4 januari</time><a href="https://www.zanglust.be/kijk-en-luister/prosit-neujahr-nieuwjaarsconcert-2025/">Prosit Neujahr, nieuwjaarsconcert</a></li>
+        <li class="archive__year">2024</li>
+        <li><time datetime="2024-11-17">17 november</time><a href="https://www.zanglust.be/kijk-en-luister/ceciliafeest-2024-black-white/">Ceciliafeest, Black &amp; White</a></li>
+        <li><time datetime="2024-02-14">14 februari</time><a href="https://www.zanglust.be/kijk-en-luister/herinneringen-aan-bart/">Herinneringen aan Bart</a></li>
+        <li class="archive__year">2023</li>
+        <li><time datetime="2023-11-04">4 november</time><a href="https://www.zanglust.be/kijk-en-luister/soliste-lara-cannaert-stabat-mter-4-november-2023-olv-kerk/">Stabat Mater, met soliste Lara Cannaert</a></li>
+        <li><time datetime="2023-04-03">3 april</time><a href="https://www.zanglust.be/kijk-en-luister/passieconcert-come-to-the-cross-sint-jozef-brugge/">Passieconcert Come to the Cross</a></li>
+        <li class="archive__year">2022</li>
+        <li><time datetime="2022-11-05">5 november</time><a href="https://www.zanglust.be/kijk-en-luister/ceciliafeest-5-november-2022/">Ceciliafeest, Toetanchamon, De Schat van de Farao</a></li>
+        <li><time datetime="2022-10-14">14 tot 16 oktober</time><a href="https://www.zanglust.be/compostela-de-musical/">Naar Compostela, de musical</a></li>
+        <li><time datetime="2022-06-18">18 juni</time><a href="https://www.zanglust.be/kijk-en-luister/fragment-concert-zonnewende-18-juni-2022/">Zonnewende</a></li>
+        <li class="archive__year">2021</li>
+        <li><time datetime="2021-11-06">6 november</time><a href="https://www.zanglust.be/kijk-en-luister/fiesta-cecilia-6-november-2021/">Fiesta Cecilia</a></li>
+        <li><time datetime="2021-11-06">6 november</time><a href="https://www.zanglust.be/kijk-en-luister/vioolet-op-het-cecilia-feest-6-november-2022/">UltraVioolet op het Ceciliafeest</a></li>
+        <li><time datetime="2021-10-10">10 oktober</time><a href="https://www.zanglust.be/kijk-en-luister/koorwandelingen-izegem-10-oktober-2021/">Koorwandelingen Izegem</a></li>
+        <li class="archive__year">Eerder</li>
+        <li><time datetime="2016-01-10">januari 2016</time><a href="https://www.zanglust.be/kijk-en-luister/in-de-marge-van-het-nieuwjaarsconcert-2016/">In de marge van het nieuwjaarsconcert</a></li>
+        <li><time datetime="2014-11-29">november 2014</time><a href="https://www.zanglust.be/kijk-en-luister/vredesconcert/">Vredesconcert</a></li>
+        <li><time datetime="2014-06-20">juni 2014</time><a href="https://www.zanglust.be/kijk-en-luister/mis-van-gomes/">Mis van Gomes</a></li>
+        <li><time datetime="2014-06-11">juni 2014</time><a href="https://www.zanglust.be/kijk-en-luister/herinnering-aan-maddy/">Herinnering aan Maddy</a></li>
+        <li><time datetime="2014-01-04">januari 2014</time><a href="https://www.zanglust.be/kijk-en-luister/nieuwjaars-fiesta/">Nieuwjaars Fiesta</a></li>
+        <li><time datetime="2013-09-08">september 2013</time><a href="https://www.zanglust.be/kijk-en-luister/aperitiefconcert-tielt-zomert/">Aperitiefconcert</a></li>
+        <li><time datetime="2013-09-06">september 2013</time><a href="https://www.zanglust.be/kijk-en-luister/herinnering-aan-els/">Herinnering aan Els</a></li>
+        <li><time datetime="2013-05-04">mei 2013</time><a href="https://www.zanglust.be/kijk-en-luister/time-is-music/">Time is Music</a></li>
+        <li><time datetime="2012-11-30">november 2012</time><a href="https://www.zanglust.be/kijk-en-luister/requiem-faure/">Requiem Fauré</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<div data-page="meedoen" data-title="Speel of zing mee met Zanglust Tielt" data-nav-href="#meedoen">
+<main id="main-meedoen">
+<section class="page-head page-head--wide">
+  <div class="container page-head__grid">
+    <div class="page-head__text">
+      <h1>Samen muziek maken, met goesting</h1>
+      <p class="lead">Zing je graag? Speel je een strijk-, blaas- of slagwerkinstrument? Kom eens meerepeteren. Het lidmaatschap is gratis.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="mailto:info@zanglust.be?subject=Ik%20wil%20eens%20meerepeteren">Meld je aan voor een repetitie</a>
+      </div>
+    </div>
+    <figure class="page-head__photo" data-slot="meedoen" data-alt="Strijkers en contrabas van het orkest van Zanglust">
+      <img src="img/zanglust/orkest-strijkers.jpg" width="662" height="341" alt="Cellisten en contrabassisten van het orkest" style="object-position: 60% 50%">
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container article">
+    <div class="article__aside">
+      <h2>Wanneer en waar</h2>
+      <dl class="schedule">
+        <div><dt>Dinsdag, 20u tot 22u</dt><dd>Koorrepetitie</dd></div>
+        <div><dt>Vrijdag, 20u tot 22u</dt><dd>Orkest en gezamenlijke repetitie</dd></div>
+        <div><dt>Waar</dt><dd>Het gerestaureerde grote doksaal van de O.L.V.-kerk in Tielt, hoek Stationsstraat en Vredestraat</dd></div>
+      </dl>
+    </div>
+    <div class="article__body prose">
+      <p>Zanglust is een koor én een symfonisch orkest, waar tijdloze klassiekers en nieuwe muzikale ideeën samenkomen. Je proeft er de kracht van grote melodieën, de energie van samenspel en het plezier van samen musiceren: met ambitie, maar altijd in een warme en gedragen sfeer.</p>
+      <p>Zanglust is een plek waar je kan groeien als muzikant, nieuwe uitdagingen aangaat en tegelijk deel wordt van een hechte muziekfamilie.</p>
+      <h2>Zo werkt het</h2>
+      <dl class="rows">
+        <div><dt>Eens proberen</dt><dd>Stuur een mailtje naar <a href="mailto:info@zanglust.be">info@zanglust.be</a> en kom de sfeer opsnuiven tijdens een repetitie.</dd></div>
+        <div><dt>Lidmaatschap</dt><dd>Volledig gratis, voor koor en orkest.</dd></div>
+        <div><dt>Verzekering</dt><dd>Voorzien voor alle leden.</dd></div>
+        <div><dt>Zelf te voorzien</dt><dd>Je uniform, je instrument en een zorgvuldig beheerde concertmap.</dd></div>
+      </dl>
+      <p>Zanglust verwerkt een aantal persoonsgegevens van zijn leden en volgt daarbij de GDPR. Welke gegevens we opvragen en wat we ermee doen, lees je in onze <a href="https://zanglust.be/wp-content/uploads/2026/10/Zanglust-Privacyverklaring-V2.0-2027-10-27.pdf">privacyverklaring</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<div data-page="over" data-title="Zanglust vandaag, koor en symfonisch orkest uit Tielt" data-nav-href="#over">
+<main id="main-over">
+<section class="page-head page-head--wide">
+  <div class="container page-head__grid">
+    <div class="page-head__text">
+      <nav class="subnav" aria-label="Over Zanglust">
+        <a href="#over" aria-current="page">Zanglust vandaag</a>
+        <a href="#geschiedenis">Geschiedenis</a>
+        <a href="#dirigent">Dirigent</a>
+      </nav>
+      <h1>Een koor en een orkest, samen</h1>
+      <p class="lead">Al bijna honderd jaar brengen we zangers en muzikanten samen rond ambitieuze projecten, met plezier en engagement.</p>
+    </div>
+    <figure class="page-head__photo" data-slot="over" data-alt="Koor en orkest van Zanglust in volle bezetting">
+      <img src="img/zanglust/ensemble.jpg" width="726" height="317" alt="Koor en orkest van Zanglust in volle bezetting in de kerk" style="object-position: 50% 55%">
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container article">
+    <div class="article__aside">
+      <h2>Kom luisteren. Kom meespelen.</h2>
+      <a class="btn btn--ghost" href="#meedoen">Speel of zing mee</a>
+    </div>
+    <div class="article__body prose">
+      <p>Zanglust is een unieke vereniging: we bestaan uit een <strong>vierstemmig koor én een symfonisch orkest</strong>.</p>
+      <p>Muzikaal bewegen we ons tussen klassiek repertoire en hedendaagse projecten. Zanglust bracht de voorbije jaren onder meer Stabat Mater en The Armed Man van Karl Jenkins, we speelden samen met de rock- en metalband Worlds Beyond, verzorgen stadsopdrachten en brengen om de twee jaar een nieuwjaarsconcert. We kiezen bewust voor afwisseling en een breed repertoire.</p>
+      <p>Zanglust bestaat uit geëngageerde amateurs. Mensen met verschillende achtergronden en niveaus, maar met dezelfde drive: samen muziek maken, een gezonde inzet en blijven bijleren. Je komt voor de muziek, je blijft voor het samenspel en de goesting om te blijven groeien.</p>
+      <p>Ook naast de muziek is Zanglust een warme vereniging. Nieuwe leden worden actief verwelkomd en engagement wordt gedeeld via werkgroepen. Daarnaast is er ruimte voor ontmoeting en plezier, onder meer op de nieuwjaarsreceptie, het zomerfeest en onze Zanglustreis.</p>
+      <p>Met het oog op 2027, ons honderdjarig bestaan, bouwen we vandaag aan de toekomst: muzikaal ambitieus, gedragen door onze leden en helder georganiseerd.</p>
+
+      <h2 id="bestuur">Het bestuur</h2>
+      <p>De algemene vergadering van Zanglust telt 36 leden. Het bestuur bestaat uit:</p>
+      <dl class="rows">
+        <div><dt>Merel Lefevere</dt><dd>Voorzitter, <a href="mailto:voorzitter@zanglust.be">voorzitter@zanglust.be</a></dd></div>
+        <div><dt>Karolien Delameilleure</dt><dd>Secretaris, <a href="mailto:secretaris@zanglust.be">secretaris@zanglust.be</a></dd></div>
+        <div><dt>Steven De Vrieze</dt><dd>Penningmeester, <a href="mailto:penningmeester@zanglust.be">penningmeester@zanglust.be</a></dd></div>
+        <div><dt>Beatrijs Van Eyck</dt><dd>Artistieke coördinatie</dd></div>
+        <div><dt>Ann Michiels</dt><dd>Communicatie</dd></div>
+        <div><dt>Koen De Wit</dt><dd>Logistieke coördinatie</dd></div>
+        <div><dt>Joke Dhuyvettere</dt><dd>Ledenbinding en niet-muzikale activiteiten</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<div data-page="steun" data-title="Steun Zanglust in het jubileumjaar 2027" data-nav-href="#steun">
+<main id="main-steun">
+<section class="page-head">
+  <div class="container page-head__grid">
+    <div class="page-head__text">
+      <p class="jubilee"><span class="jubilee__num">100</span><span class="jubilee__txt">jaar Zanglust<br>1927 tot 2027</span></p>
+      <h1>Bouw mee aan het jubileumjaar</h1>
+      <p class="lead">In 2027 vieren we honderd jaar Zanglust met grote muzikale projecten en feestelijke evenementen. Daarvoor zoeken we ondernemingen en sympathisanten die mee willen investeren in lokaal cultureel engagement.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" id="sponsor-worden">
+  <div class="container article">
+    <div class="article__aside">
+      <h2>Voor ondernemingen</h2>
+      <p class="names">Pakketten vanaf €100, voor kleine lokale zaken en grotere partners.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://zanglust.sharepoint.com/:b:/g/IQDr9mp3H9ehTJ5MwmErzkilAd5I7GQvkNroJYt1-pTtf1Q?e=J4pno3">Download de sponsorbrochure</a>
+      </div>
+      <a class="link" href="mailto:sponsoring@zanglust.be">sponsoring@zanglust.be</a>
+    </div>
+    <div class="article__body prose">
+      <p>Koninklijk Koor en Orkest Zanglust brengt al bijna honderd jaar zangers, muzikanten en publiek samen in en rond Tielt. Met ons vierstemmig koor én symfonisch orkest zijn we een bijzondere speler in het Vlaamse amateurmuzieklandschap. Jaarlijks bereiken we honderden bezoekers.</p>
+      <p>Als sponsor maakt u niet alleen onze projecten mogelijk. U verbindt uw onderneming ook met creativiteit, kwaliteit en lokaal engagement, en u komt in contact met andere ondernemers, partners en beleidsmakers uit Tielt en de ruime regio.</p>
+      <h2>Wat u ervoor terugkrijgt</h2>
+      <p>Afhankelijk van het pakket onder meer:</p>
+      <ul class="rows">
+        <li><span class="rows__main">Zichtbaarheid in onze programmaboekjes en op onze website</span></li>
+        <li><span class="rows__main">Promotie via onze sociale media</span></li>
+        <li><span class="rows__main">Aanwezigheid in de sponsorcommunicatie tijdens onze concerten</span></li>
+        <li><span class="rows__main">Gereserveerde concerttickets</span></li>
+        <li><span class="rows__main">Bij de uitgebreidere formules: zichtbaarheid op affiches, flyers en toegangstickets</span></li>
+      </ul>
+      <p>Niet elke steun hoeft financieel te zijn. Drukwerk, bloemen en decoratie, transport, catering of andere materiële steun is voor onze werking even waardevol. We bekijken graag samen welke vorm van samenwerking voor u en voor Zanglust het best past.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="particulier">
+  <div class="container">
+    <div class="split-head">
+      <h2>Steun ons als particulier</h2>
+    </div>
+    <ul class="tiers">
+      <li class="tier"><p class="tier__sum">€25</p><p>Je helpt rechtstreeks mee om onze concerten en projecten mogelijk te maken.</p></li>
+      <li class="tier"><p class="tier__sum">€50</p><p>1 gratis concertticket per werkjaar en een gratis drankje.</p></li>
+      <li class="tier tier--lead"><p class="tier__sum">€100</p><p>2 gratis concerttickets per werkjaar en een gratis drankje. Als je wil, vermelden we je als vriend van Zanglust op de website en in het programmaboekje.</p></li>
+    </ul>
+    <p class="sponsors__note">Schrijf je gift over op <span class="iban">BE96 2850 3921 4705</span> van Zanglust Tielt en vermeld je e-mailadres, zodat we je kunnen contacteren voor de concerttickets.</p>
+  </div>
+</section>
+
+<section class="sponsors" id="sponsors">
+  <div class="container">
+    <div class="split-head">
+      <h2>Zij steunen Zanglust al</h2>
+    </div>
+    <ul class="sponsors__grid">
+      <li><figure class="sponsor" data-slot="sponsor-vulkoprin" data-alt="Logo van Vulkoprin">Vulkoprin</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-temmerman" data-alt="Logo van Temmerman">Temmerman</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-versele-bosbouw" data-alt="Logo van Versele Bosbouw">Versele Bosbouw</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-houten-terrassen" data-alt="Logo van Houten Terrassen">Houten Terrassen</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-arbotiek" data-alt="Logo van Arbotiek">Arbotiek</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-proatwork" data-alt="Logo van ProAtWork">ProAtWork</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-meibloem" data-alt="Logo van Meibloem">Meibloem</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-lafaut-immogroep" data-alt="Logo van Lafaut Immogroep">Lafaut Immogroep</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-me-to-you" data-alt="Logo van Me To You">Me To You</figure></li>
+      <li><figure class="sponsor" data-slot="sponsor-paul-eelbode" data-alt="Logo van Paul Eelbode">Paul Eelbode</figure></li>
+    </ul>
+  </div>
+</section>
+</main>
+</div>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <p class="footer__close">Tot in de zaal.</p>
+      <p class="jubilee"><span class="jubilee__num">100</span><span class="jubilee__txt">jaar Zanglust<br>1927 tot 2027</span></p>
+    </div>
+    <div class="footer__cols">
+      <address>Koninklijk Koor &amp; Orkest Zanglust vzw<br>Luxemburglaan 19, 8700 Tielt<br><a href="mailto:info@zanglust.be">info@zanglust.be</a><br>Tickets en info: <a href="tel:+3251699234">051 69 92 34</a></address>
+      <ul>
+        <li><a href="#concerten">Concerten</a></li>
+        <li><a href="#geschiedenis">Honderd jaar geschiedenis</a></li>
+        <li><a href="#steun">Steun Zanglust</a></li>
+        <li><a href="#kijk-en-luister">Kijk en luister</a></li>
+        <li><a href="#contact">Contact en nieuwsbrief</a></li>
+        <li><a href="https://zanglust.be/wp-content/uploads/2026/10/Zanglust-Privacyverklaring-V2.0-2027-10-27.pdf">Privacyverklaring</a></li>
+        <li><a href="https://www.zanglust.be/cookieverklaring">Cookieverklaring</a></li>
+      </ul>
+      <p class="footer__legal">Ondernemingsnummer 0556 992 905</p>
+    </div>
+    <p class="footer__credits" data-credits>Foto’s: Zanglust, <span class="fill" data-fill="fotograaf">naam fotograaf volgt</span>. Affiche Sprong: Zanglust. Tijdelijk beeld bij de lentevoorstelling: <a href="https://commons.wikimedia.org/wiki/File:Don_Quijote_in_Teatro_Teresa_Carre%C3%B1o.jpg">Wilfredor</a> (CC0), Wikimedia Commons.</p>
+  </div>
+</footer>
+
+<script>(() => {
+  const pages = [...document.querySelectorAll('[data-page]')];
+  const show = () => {
+    const [name, frag] = decodeURIComponent(location.hash.slice(1)).split('--');
+    const page = pages.find((p) => p.dataset.page === name) || pages[0];
+    pages.forEach((p) => { p.hidden = p !== page; });
+    document.querySelectorAll('.nav a').forEach((a) => { if (page.dataset.navHref && a.getAttribute('href') === page.dataset.navHref) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    const menu = document.querySelector('.nav__menu'); if (menu) menu.open = false;
+    document.title = page.dataset.title;
+    const target = frag && page.querySelector('#' + CSS.escape(frag));
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+  };
+  addEventListener('hashchange', show);
+  show();
+})();</script>
+
+<script>
+/* hairline kernel sha256:346b48bdef2cdfafd5343eba01494255cf75f9c078e6fcd1aafc62bab62980a1 */
+/*
+ * HL: everything a figure may call. Read this index; the code under it is the
+ * package's src/core, unchanged, and a figure should not need to read it.
+ *
+ * Every figure is drawn in a 400 × 320 viewBox. World space is x/y on the
+ * ground and z up. Plates are filled with the ground colour and painted back
+ * to front, so a nearer one covers a farther one: append in that order. At
+ * the default camera, Cam(45, 0.5, S), +x runs down to the right and +y down
+ * to the left, so the corner with the largest x and y is nearest the viewer:
+ * append by ascending x + y, from the far corner (smallest x and y) to it.
+ *
+ * Camera
+ *   Cam(azDeg, k, S)                       a camera: azimuth in degrees, k = sin(elevation) (0.5 is the 2:1 view), S = scale
+ *   fit(C, points, cx, cy)                 centres the box of [x, y, z] points on (cx, cy); call it once, before proj
+ *                                          it only centres, it never scales: choose S by trying values, with the most extreme pose in points.
+ *                                          The six figures use S 1.42 to 2.12; the boxes they fit come out 230 to 310 wide and 180 to 245 tall
+ *   proj(C)                                returns P(x, y, z), which gives [sx, sy]
+ *   unproj(C, sx, sy, z)                   the world [x, y] under a screen point, on the plane at height z
+ *   facing(C)                              returns front(sample): whether a ring sample faces the camera
+ * Rounded solids
+ *   rrect(u0, v0, u1, v1, r, n)            a rounded rectangle, as a ring of samples {u, v, nu, nv}
+ *   circ(R, n)                             a circle, as a ring
+ *   rings(x0, y0, x1, y1, r, b)            [ring, inner]: a rounded footprint and its crease ring, inset by b
+ *                                          r, the corner radius, is cut to half the shorter side. b, the crease's inset in world units
+ *                                          (0.6 to 2.2 in the figures), must stay under half the shorter side or the crease turns inside out
+ *   prism(P, front, ring, inner, z0, z1)   {sil, crease}: a solid standing from z0 to z1, as two path strings
+ *   ringAt(P, ring, z)                     the ring's points, projected at height z
+ *   run(ring, keep)                        the one cyclic run of samples that pass keep
+ *   hull(points)                           the convex hull of screen points
+ *   extremes(P, ring)                      [left, right, nearest] samples: where dashed drops fall from
+ *   fillet(points, radii, n)               rounds every vertex of a closed polygon; returns the new points
+ *                                          radii is an array, one radius per vertex, each cut to half its shorter edge; a single number gives NaN.
+ *                                          n is the steps round each corner, default 4: each vertex becomes n + 1 points
+ *   ghost(P, front, ring, z0, depth)       a reflection's path {d, y0, y1}; reflect() draws it for you
+ * Paths and numbers
+ *   poly(points)                           a closed path string
+ *   open(points)                           an open polyline string
+ *   seg(a, b)                              one segment between two screen points [sx, sy], as its own subpath; project world points with P first
+ *   clamp(v, a, b)
+ *   lerp(a, b, t)
+ *   rad(deg)
+ *   r2(n)                                  two decimals
+ * The continuous clock: one spring per moving number
+ *   spring(x, opts)                        at rest on x; write .t to retarget; opts {k, c, m, eps}, default k 100, c 18, m 1
+ *   stepS(sp, dt)                          advances by dt seconds; returns whether it is still moving
+ * The discrete clock: a 700ms tween on (.32, .72, 0, 1)
+ *   tween(v, dur)                          at rest on v; dur defaults to 700 (ms)
+ *   tset(tw, to, now, delay)               retargets from where it is, after delay ms: the stagger
+ *                                          the same target again does nothing, so calling it on every pointer move is safe
+ *   tval(tw, now)                          its value at now
+ *   tdone(tw, now)                         whether it has landed
+ *   bezier(x1, y1, x2, y2)                 a CSS cubic-bezier, as a function of progress
+ *   EASE_LIFT                              the lift curve itself
+ *   reducedMotion()                        true when the reader asked for less motion; springs and tweens already land at once
+ *   setReducedMotion(on)                   the loop's business, not a figure's
+ * Drawing
+ *   mk(tag, attrs, parent)                 one svg element: the only way a figure makes a node
+ *   solid(parent)                          {g, sil, cr}: a group holding a silhouette path and a crease path
+ *   put(solid, paths)                      writes prism()'s {sil, crease} into solid()'s {sil, cr}: sil into sil, crease into cr
+ *   flatDot(parent, C, r, cls)             a dot lying on the ground plane; cls is "dot", "dot m" or "dot off"
+ *   place(el, point)                       moves a dot or a circle to [sx, sy]
+ *   reflect(svg, parent, P, front, ring, z0, depth)   a fading mirror under a solid
+ *   fade(svg, y0, y1, a0)                  a vertical fade, as a mask; returns the value for a mask attribute
+ * Life
+ *   register(stage, tick)                  joins the one frame loop; tick(dt in seconds, now in ms) returns true to ask for another frame; gives {wake, unregister}
+ *   pointer(stage, handlers)               {move(point), down(point), leave()}, points in viewBox units; returns its disposer
+ *   disposer()                             {add, on, dispose}: collects tear-down, so destroy is bag.dispose
+ * The bench's business, not a figure's
+ *   css(lightDark)
+ *   inject(root)
+ *   tour(stage, stops, onStop)             an unseen pointer that walks the stops, [x, y] in viewBox units or null to leave, and gives way to a real one; onStop(i) on each arrival; returns {stop}
+ *   LAP                                    the default stops: a diamond around the centre, then a leave
+ *
+ * Classes, on path, polygon, ellipse and line. They are the whole palette; a
+ * figure sets no colour, width or fill of its own.
+ *     (none)   filled with the ground colour, medium stroke
+ *     sil      the silhouette's stroke        hi    the bright stroke: the only highlight
+ *     lo       the dim stroke                 nf    no fill        fo   fill only, no stroke
+ *     dash     a dashed guide
+ *     dot      a bright dot                   dot m   a medium dot     dot off   a dim dot
+ */
+var HL = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // packages/hairline/src/core/kernel.ts
+  var kernel_exports = {};
+  __export(kernel_exports, {
+    Cam: () => Cam,
+    EASE_LIFT: () => EASE_LIFT,
+    LAP: () => LAP,
+    bezier: () => bezier,
+    circ: () => circ,
+    clamp: () => clamp,
+    css: () => css,
+    disposer: () => disposer,
+    extremes: () => extremes,
+    facing: () => facing,
+    fade: () => fade,
+    fillet: () => fillet,
+    fit: () => fit,
+    flatDot: () => flatDot,
+    ghost: () => ghost,
+    hull: () => hull,
+    inject: () => inject,
+    lerp: () => lerp,
+    mk: () => mk,
+    open: () => open,
+    place: () => place,
+    pointer: () => pointer,
+    poly: () => poly,
+    prism: () => prism,
+    proj: () => proj,
+    put: () => put,
+    r2: () => r2,
+    rad: () => rad,
+    reducedMotion: () => reducedMotion,
+    reflect: () => reflect,
+    register: () => register,
+    ringAt: () => ringAt,
+    rings: () => rings,
+    rrect: () => rrect,
+    run: () => run,
+    seg: () => seg,
+    setReducedMotion: () => setReducedMotion,
+    solid: () => solid,
+    spring: () => spring,
+    stepS: () => stepS,
+    tdone: () => tdone,
+    tour: () => tour,
+    tset: () => tset,
+    tval: () => tval,
+    tween: () => tween,
+    unproj: () => unproj
+  });
+
+  // packages/hairline/src/core/iso.ts
+  var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  var lerp = (a, b, t) => a + (b - a) * t;
+  var rad = (d) => d * Math.PI / 180;
+  var r2 = (n) => Math.round(n * 100) / 100;
+  var poly = (pts) => "M" + pts.map((p) => r2(p[0]) + " " + r2(p[1])).join("L") + "Z";
+  var seg = (a, b) => `M${r2(a[0])} ${r2(a[1])}L${r2(b[0])} ${r2(b[1])}`;
+  var open = (pts) => pts.length < 2 ? "" : "M" + pts.map((p) => r2(p[0]) + " " + r2(p[1])).join("L");
+  var Cam = (azDeg, k, S) => ({ az: rad(azDeg), k, S, ox: 0, oy: 0 });
+  function proj(C) {
+    const c = Math.cos(C.az), s = Math.sin(C.az), zf = Math.sqrt(1 - C.k * C.k);
+    return (x, y, z) => {
+      const X = x * c - y * s, Y = x * s + y * c;
+      return [C.ox + C.S * X, C.oy + C.S * (Y * C.k - z * zf)];
+    };
+  }
+  function unproj(C, sx, sy, z) {
+    const c = Math.cos(C.az), s = Math.sin(C.az), zf = Math.sqrt(1 - C.k * C.k);
+    const X = (sx - C.ox) / C.S, Y = ((sy - C.oy) / C.S + z * zf) / C.k;
+    return [X * c + Y * s, -X * s + Y * c];
+  }
+  function fit(C, pts, cx, cy) {
+    C.ox = 0;
+    C.oy = 0;
+    const P = proj(C);
+    let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+    for (const p of pts) {
+      const q = P(p[0], p[1], p[2]);
+      a = Math.min(a, q[0]);
+      b = Math.max(b, q[0]);
+      c = Math.min(c, q[1]);
+      d = Math.max(d, q[1]);
+    }
+    C.ox = cx - (a + b) / 2;
+    C.oy = cy - (c + d) / 2;
+  }
+  function rrect(u0, v0, u1, v1, r, n = 4) {
+    r = Math.max(0, Math.min(r, (u1 - u0) / 2, (v1 - v0) / 2));
+    const out = [];
+    for (const [cu, cv, a0] of [[u1 - r, v1 - r, 0], [u0 + r, v1 - r, 90], [u0 + r, v0 + r, 180], [u1 - r, v0 + r, 270]])
+      for (let k = 0; k <= n; k++) {
+        const a = rad(a0 + 90 * k / n), ca = Math.cos(a), sa = Math.sin(a);
+        out.push({ u: cu + r * ca, v: cv + r * sa, nu: ca, nv: sa });
+      }
+    return out;
+  }
+  function circ(R, n = 96) {
+    const out = [];
+    for (let k = 0; k < n; k++) {
+      const a = k / n * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      out.push({ u: R * ca, v: R * sa, nu: ca, nv: sa });
+    }
+    return out;
+  }
+  function hull(input) {
+    const pts = input.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const x = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const p of pts) {
+      while (lo.length > 1 && x(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop();
+      lo.push(p);
+    }
+    for (let i = pts.length - 1; i >= 0; i--) {
+      const p = pts[i];
+      while (up.length > 1 && x(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop();
+      up.push(p);
+    }
+    lo.pop();
+    up.pop();
+    return lo.concat(up);
+  }
+  var ringAt = (P, ring, z) => ring.map((q) => P(q.u, q.v, z));
+  var facing = (C) => {
+    const s = Math.sin(C.az), c = Math.cos(C.az);
+    return (q) => q.nu * s + q.nv * c >= -1e-6;
+  };
+  function run(ring, keep) {
+    const n = ring.length;
+    let s = -1;
+    for (let i = 0; i < n; i++) if (keep(ring[i]) && !keep(ring[(i + n - 1) % n])) {
+      s = i;
+      break;
+    }
+    if (s < 0) return keep(ring[0]) ? ring.slice() : [];
+    const out = [];
+    for (let k = 0; k < n && keep(ring[(s + k) % n]); k++) out.push(ring[(s + k) % n]);
+    return out;
+  }
+  function prism(P, front, ring, inner, z0, z1) {
+    return {
+      sil: poly(hull(ringAt(P, ring, z1).concat(ringAt(P, ring, z0)))),
+      crease: inner ? open(ringAt(P, run(inner, front), z1)) : ""
+    };
+  }
+  var rings = (x0, y0, x1, y1, r, b) => [
+    rrect(x0, y0, x1, y1, r),
+    rrect(x0 + b, y0 + b, x1 - b, y1 - b, Math.max(0.3, r - b))
+  ];
+  function extremes(P, ring) {
+    const pr = ring.map((q) => P(q.u, q.v, 0));
+    let a = 0, b = 0, c = 0;
+    pr.forEach((p, k) => {
+      if (p[0] < pr[a][0]) a = k;
+      if (p[0] > pr[b][0]) b = k;
+      if (p[1] > pr[c][1]) c = k;
+    });
+    return [ring[a], ring[b], ring[c]];
+  }
+  function fillet(pts, rs, n = 4) {
+    const m = pts.length, out = [];
+    for (let i = 0; i < m; i++) {
+      const a = pts[(i + m - 1) % m], p = pts[i], b = pts[(i + 1) % m];
+      const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+      const t = Math.min(rs[i], la / 2, lb / 2);
+      const p1 = [p[0] + (a[0] - p[0]) / la * t, p[1] + (a[1] - p[1]) / la * t];
+      const p2 = [p[0] + (b[0] - p[0]) / lb * t, p[1] + (b[1] - p[1]) / lb * t];
+      for (let k = 0; k <= n; k++) {
+        const s = k / n, w = 1 - s;
+        out.push([w * w * p1[0] + 2 * w * s * p[0] + s * s * p2[0], w * w * p1[1] + 2 * w * s * p[1] + s * s * p2[1]]);
+      }
+    }
+    return out;
+  }
+  function ghost(P, front, ring, z0, depth) {
+    const f = run(ring, front), lowP = ringAt(P, f, z0 - depth);
+    return {
+      d: open(lowP) + [f[0], f[f.length - 1]].map((q) => seg(P(q.u, q.v, z0), P(q.u, q.v, z0 - depth))).join(""),
+      y0: Math.min(...ringAt(P, f, z0).map((p) => p[1])),
+      y1: Math.max(...lowP.map((p) => p[1])) + 2
+    };
+  }
+
+  // packages/hairline/src/core/motion.ts
+  var reduced = false;
+  var setReducedMotion = (on) => {
+    reduced = on;
+  };
+  var reducedMotion = () => reduced;
+  function spring(x, o = {}) {
+    return { x, v: 0, t: x, k: o.k ?? 100, c: o.c ?? 18, m: o.m ?? 1, eps: o.eps ?? 0.01 };
+  }
+  function stepS(sp, dt) {
+    if (reduced) {
+      sp.x = sp.t;
+      sp.v = 0;
+      return false;
+    }
+    const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      const a = (-sp.k * (sp.x - sp.t) - sp.c * sp.v) / sp.m;
+      sp.v += a * h;
+      sp.x += sp.v * h;
+    }
+    if (Math.abs(sp.x - sp.t) < sp.eps && Math.abs(sp.v) < sp.eps * 10) {
+      sp.x = sp.t;
+      sp.v = 0;
+      return false;
+    }
+    return true;
+  }
+  function bezier(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const X = (u) => ((ax * u + bx) * u + cx) * u;
+    const Y = (u) => ((ay * u + by) * u + cy) * u;
+    const dX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+    return (t) => {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 8; i++) {
+        const e = X(u) - t;
+        if (Math.abs(e) < 1e-5) break;
+        const d = dX(u);
+        if (Math.abs(d) < 1e-6) break;
+        u -= e / d;
+      }
+      if (!(u >= 0 && u <= 1) || Math.abs(X(u) - t) > 1e-4) {
+        let lo = 0, hi = 1;
+        u = t;
+        for (let i = 0; i < 24; i++) {
+          if (X(u) < t) lo = u;
+          else hi = u;
+          u = (lo + hi) / 2;
+        }
+      }
+      return Y(u);
+    };
+  }
+  var EASE_LIFT = bezier(0.32, 0.72, 0, 1);
+  var tween = (v, dur = 700) => ({ from: v, to: v, t0: -1e9, dur });
+  var tval = (tw, now) => {
+    const p = clamp((now - tw.t0) / tw.dur, 0, 1);
+    return tw.from + (tw.to - tw.from) * (reduced ? 1 : EASE_LIFT(p));
+  };
+  var tset = (tw, to, now, delay) => {
+    if (tw.to === to) return;
+    tw.from = tval(tw, now);
+    tw.to = to;
+    tw.t0 = now + delay;
+  };
+  var tdone = (tw, now) => reduced || now >= tw.t0 + tw.dur;
+
+  // packages/hairline/src/core/stage.ts
+  var NS = "http://www.w3.org/2000/svg";
+  function mk(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const k in attrs) e.setAttribute(k, String(attrs[k]));
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function solid(parent) {
+    const g = mk("g", {}, parent);
+    return { g, sil: mk("path", { class: "sil" }, g), cr: mk("path", { class: "nf lo" }, g) };
+  }
+  var put = (el, s) => {
+    el.sil.setAttribute("d", s.sil);
+    el.cr.setAttribute("d", s.crease);
+  };
+  var flatDot = (parent, C, r, cls) => mk("ellipse", { rx: r2(r * C.S), ry: r2(r * C.S * C.k), class: cls }, parent);
+  var place = (el, q) => {
+    el.setAttribute("cx", String(r2(q[0])));
+    el.setAttribute("cy", String(r2(q[1])));
+  };
+  var fid = 0;
+  function fade(svg, y0, y1, a0 = 0.7) {
+    const id = "hl-fd" + ++fid, defs = mk("defs", {}, svg);
+    const lg = mk("linearGradient", { id: id + "g", gradientUnits: "userSpaceOnUse", x1: 0, y1: r2(y0), x2: 0, y2: r2(y1) }, defs);
+    mk("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": a0 }, lg);
+    mk("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }, lg);
+    const m = mk("mask", { id, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 400, height: 320 }, defs);
+    mk("rect", { x: 0, y: 0, width: 400, height: 320, fill: `url(#${id}g)` }, m);
+    return `url(#${id})`;
+  }
+  function reflect(svg, parent, P, front, ring, z0, depth) {
+    const r = ghost(P, front, ring, z0, depth);
+    const gh = mk("g", { class: "ghost", mask: fade(svg, r.y0, r.y1) }, parent);
+    mk("path", { d: r.d }, gh);
+  }
+  var boards = [];
+  var byStage = /* @__PURE__ */ new Map();
+  var raf = 0;
+  var last = 0;
+  var io = null;
+  var rm = null;
+  function frame() {
+    const now = performance.now();
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1e3));
+    last = now;
+    let any = false;
+    for (const b of boards.slice()) if (b.vis && b.awake) {
+      try {
+        b.awake = !!b.tick(dt, now);
+      } catch (err) {
+        b.awake = false;
+        setTimeout(() => {
+          throw err;
+        });
+      }
+      any = any || b.awake;
+    }
+    raf = any ? requestAnimationFrame(frame) : 0;
+  }
+  function wake(b) {
+    b.awake = true;
+    if (!raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+  }
+  var onMotion = () => {
+    setReducedMotion(!!rm?.matches);
+    boards.forEach(wake);
+  };
+  function start() {
+    if (io) return;
+    io = new IntersectionObserver((es) => {
+      for (const e of es) {
+        const set = byStage.get(e.target);
+        if (!set) continue;
+        for (const b of set) {
+          b.vis = e.isIntersecting;
+          if (b.vis) wake(b);
+        }
+      }
+    }, { rootMargin: "80px" });
+    rm = matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(rm.matches);
+    rm.addEventListener("change", onMotion);
+  }
+  function stop() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    io?.disconnect();
+    io = null;
+    rm?.removeEventListener("change", onMotion);
+    rm = null;
+  }
+  function register(stage, tick) {
+    start();
+    const b = { stage, tick, vis: false, awake: true };
+    boards.push(b);
+    const peers = byStage.get(stage);
+    if (peers) {
+      for (const p of peers) b.vis = p.vis;
+      peers.add(b);
+      if (b.vis) wake(b);
+    } else {
+      byStage.set(stage, /* @__PURE__ */ new Set([b]));
+      io.observe(stage);
+    }
+    tick(0, performance.now());
+    let gone = false;
+    return {
+      wake: () => {
+        if (!gone) wake(b);
+      },
+      unregister: () => {
+        if (gone) return;
+        gone = true;
+        boards = boards.filter((x) => x !== b);
+        const set = byStage.get(stage);
+        if (set) {
+          set.delete(b);
+          if (!set.size) {
+            byStage.delete(stage);
+            io?.unobserve(stage);
+          }
+        }
+        if (!boards.length) stop();
+      }
+    };
+  }
+  var handlers = /* @__PURE__ */ new WeakMap();
+  var touring = /* @__PURE__ */ new WeakMap();
+  function pointer(stage, on) {
+    handlers.set(stage, on);
+    let tm = 0;
+    const pt = (e) => {
+      const r = stage.getBoundingClientRect();
+      return [(e.clientX - r.left) / r.width * 400, (e.clientY - r.top) / r.height * 320];
+    };
+    const move = (e) => {
+      clearTimeout(tm);
+      touring.get(stage)?.hold();
+      on.move(pt(e), e);
+    };
+    const down = (e) => {
+      clearTimeout(tm);
+      touring.get(stage)?.hold();
+      if (e.pointerType !== "mouse") stage.releasePointerCapture?.(e.pointerId);
+      if (on.down) on.down(pt(e), e);
+      else on.move(pt(e), e);
+    };
+    const leave = (e) => {
+      clearTimeout(tm);
+      tm = window.setTimeout(() => {
+        on.leave(e);
+        touring.get(stage)?.release();
+      }, e.pointerType === "mouse" ? 0 : 1400);
+    };
+    stage.addEventListener("pointermove", move);
+    stage.addEventListener("pointerdown", down);
+    stage.addEventListener("pointerleave", leave);
+    return () => {
+      clearTimeout(tm);
+      if (handlers.get(stage) === on) handlers.delete(stage);
+      stage.removeEventListener("pointermove", move);
+      stage.removeEventListener("pointerdown", down);
+      stage.removeEventListener("pointerleave", leave);
+    };
+  }
+  var LAP = [[128, 150], [200, 118], [272, 150], [200, 206], null];
+  var TRAVEL = 900;
+  var DWELL = 1200;
+  var REST = 1800;
+  var RESUME = 1200;
+  var STAGGER = 450;
+  var GHOST = { pointerType: "ghost" };
+  var started = 0;
+  function entry([x, y]) {
+    const dx = x - 200, dy = y - 160;
+    if (!dx && !dy) return [200, 320];
+    const k = Math.min(dx ? (dx > 0 ? 200 : -200) / dx : Infinity, dy ? (dy > 0 ? 160 : -160) / dy : Infinity);
+    return [200 + dx * k, 160 + dy * k];
+  }
+  function tour(stage, stops, onStop) {
+    let i = 0;
+    let wait = RESUME + STAGGER * (started++ % 4);
+    let t = -1;
+    let at = null;
+    let origin = [200, 320];
+    let hand = false, keys = stage.contains(stage.ownerDocument.activeElement);
+    let gone = false;
+    const leave = () => {
+      at = null;
+      t = -1;
+      handlers.get(stage)?.leave(GHOST);
+    };
+    const tick = (dt) => {
+      if (hand || keys || !stops.length) return false;
+      if (reducedMotion()) {
+        if (at) leave();
+        return false;
+      }
+      if (wait > 0) {
+        wait -= dt * 1e3;
+        return true;
+      }
+      const stop2 = stops[i];
+      if (stop2 === null) {
+        if (at) leave();
+        onStop?.(i);
+        i = (i + 1) % stops.length;
+        wait = REST;
+        return true;
+      }
+      const h = handlers.get(stage);
+      if (!h) return true;
+      if (t < 0) {
+        origin = at ?? entry(stop2);
+        t = 0;
+      }
+      t = Math.min(TRAVEL, t + dt * 1e3);
+      const k = EASE_LIFT(t / TRAVEL);
+      at = [origin[0] + (stop2[0] - origin[0]) * k, origin[1] + (stop2[1] - origin[1]) * k];
+      h.move(at, GHOST);
+      if (t < TRAVEL) return true;
+      onStop?.(i);
+      i = (i + 1) % stops.length;
+      t = -1;
+      wait = DWELL;
+      return true;
+    };
+    const take = () => {
+      at = null;
+      t = -1;
+    };
+    const give = () => {
+      if (hand || keys) return;
+      i = 0;
+      t = -1;
+      wait = RESUME;
+      board.wake();
+    };
+    const me = {
+      hold: () => {
+        hand = true;
+        take();
+      },
+      release: () => {
+        if (!hand) return;
+        hand = false;
+        give();
+      }
+    };
+    const focusIn = () => {
+      keys = true;
+      take();
+    };
+    const focusOut = (e) => {
+      if (keys && !stage.contains(e.relatedTarget)) {
+        keys = false;
+        give();
+      }
+    };
+    stage.addEventListener("focusin", focusIn);
+    stage.addEventListener("focusout", focusOut);
+    touring.set(stage, me);
+    const board = register(stage, tick);
+    return {
+      stop: () => {
+        if (gone) return;
+        gone = true;
+        board.unregister();
+        stage.removeEventListener("focusin", focusIn);
+        stage.removeEventListener("focusout", focusOut);
+        if (touring.get(stage) === me) touring.delete(stage);
+        if (at) leave();
+      }
+    };
+  }
+  function disposer() {
+    let fns = [];
+    return {
+      add: (fn) => {
+        fns.push(fn);
+      },
+      on: (target, type, fn, opts) => {
+        const h = fn;
+        target.addEventListener(type, h, opts);
+        fns.push(() => target.removeEventListener(type, h, opts));
+      },
+      dispose: () => {
+        const run2 = fns;
+        fns = [];
+        for (let i = run2.length - 1; i >= 0; i--) run2[i]();
+      }
+    };
+  }
+
+  // packages/hairline/src/core/styles.ts
+  var LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4" };
+  var DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d" };
+  var KEYS = ["plate", "hi", "edge", "mid", "lo"];
+  var vars = (p) => KEYS.map((k) => `--hl-${k}:var(--hairline-${k},${p[k]});`).join("");
+  var EASE = "cubic-bezier(0.5,0,0.1,1)";
+  var SVG = ":where([data-hairline]>svg)";
+  function css(lightDark) {
+    const both = Object.fromEntries(KEYS.map((k) => [k, `light-dark(${LIGHT[k]},${DARK[k]})`]));
+    return [
+      // the box, and the palette: light unless something below says otherwise
+      `:where([data-hairline]){display:block;position:relative;aspect-ratio:5/4;touch-action:pan-y;user-select:none;-webkit-user-select:none;--hl-sw:var(--hairline-stroke,0.9);${vars(LIGHT)}}`,
+      // the page's color-scheme
+      lightDark ? `:where([data-hairline]){${vars(both)}}` : "",
+      // an ancestor that says dark
+      `:where(.dark,[data-theme="dark"]) :where([data-hairline]){${vars(DARK)}}`,
+      // the figure's own theme option
+      `:where([data-hairline][data-hairline-theme="light"]){${vars(LIGHT)}}`,
+      `:where([data-hairline][data-hairline-theme="dark"]){${vars(DARK)}}`,
+      `:where([data-hairline]:focus-visible){outline:1.5px solid var(--hl-hi);outline-offset:2px}`,
+      `${SVG}{position:absolute;inset:0;width:100%;height:100%;display:block}`,
+      // Riffle's live region: read, not seen
+      `:where([data-hairline]>[data-hairline-live]){position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`,
+      // the drawing: plates are filled with the plate colour and painted back to front
+      `${SVG} :where(path,polygon,ellipse,line){fill:var(--hl-plate);stroke:var(--hl-mid);stroke-width:var(--hl-sw);vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;transition:stroke 260ms ${EASE}}`,
+      `${SVG} :where(.nf){fill:none}`,
+      `${SVG} :where(.fo){stroke:none}`,
+      `${SVG} :where(.sil){stroke:var(--hl-edge)}`,
+      `${SVG} :where(.hi){stroke:var(--hl-hi)}`,
+      `${SVG} :where(.lo){stroke:var(--hl-lo)}`,
+      `${SVG} :where(.dash){stroke-dasharray:1 3}`,
+      `${SVG} :where(.dot){stroke:none;fill:var(--hl-hi);transition:fill 260ms ${EASE}}`,
+      `${SVG} :where(.dot.m){fill:var(--hl-edge)}`,
+      `${SVG} :where(.dot.off){fill:var(--hl-lo)}`,
+      `${SVG} :where(.ghost path){fill:none;stroke:var(--hl-mid)}`
+    ].join("");
+  }
+  var done = /* @__PURE__ */ new WeakSet();
+  function inject(root) {
+    if (done.has(root)) return;
+    done.add(root);
+    const doc = root.nodeType === 9 ? root : root.ownerDocument;
+    const win = doc.defaultView;
+    const text = css(!!win?.CSS?.supports?.("color", "light-dark(#000,#fff)"));
+    if (win && "adoptedStyleSheets" in root) {
+      try {
+        const sheet = new win.CSSStyleSheet();
+        sheet.replaceSync(text);
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+        return;
+      } catch {
+      }
+    }
+    const style = doc.createElement("style");
+    style.setAttribute("data-hairline-style", "");
+    style.textContent = text;
+    (root.nodeType === 9 ? doc.head ?? doc.documentElement : root).appendChild(style);
+  }
+  return __toCommonJS(kernel_exports);
+})();
+/* /hairline kernel */
+
+window.hairline = (figure) => {
+  const stage = document.getElementById('lessenaar-stage'), out = document.getElementById('lessenaar-read');
+  if (!stage) return;
+  HL.inject(document);
+  stage.setAttribute('data-hairline', figure.name);
+  stage.setAttribute('role', 'img');
+  stage.setAttribute('aria-label', 'Een muzieklessenaar met een open partituur. Beweeg erover en de bladzijden slaan om.');
+  const svg = HL.mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stage);
+  const read = { set textContent(v) { out.textContent = v == null || v === 'rest' ? '' : String(v); }, get textContent() { return out.textContent; } };
+  figure.mount({ stage, svg, read }, figure.range[1]);
+};
+/**
+ * Lessenaar: an orchestra music stand with an open score. Moving the pointer
+ * across the desk turns the pages, right to left, one leaf per step of the
+ * hand, staggered outwards from the leaf that changes. At rest one leaf hangs
+ * mid-turn. The slider is the stagger, in ms.
+ *
+ * The pattern: discrete items (which leaf is turned), tweens on the 700ms
+ * curve, and a hit test against the desk's resting plane, which never moves.
+ */
+const {
+  Cam, circ, clamp, facing, fillet, fit, hull, open, poly, prism, proj, put, rad, ringAt, rrect, seg, solid,
+  tdone, tset, tval, tween, disposer, mk, pointer, register,
+} = HL;
+
+const N = 8, DW = 150, DH = 104, T = 24, Z0 = 92, PW = 64, PH = 90, PV = 8, W0 = 1.4;
+const REST_A = 3, MID = 98, STEP = 1.6, LIP = 7, LIPH = 4, TH = 1.8;
+const sT = Math.sin(rad(T)), cT = Math.cos(rad(T));
+
+/** Desk-local (u along the desk, v up the desk, w out of its face) to world. */
+const L = (u, v, w) => [u, -v * sT + w * cT, Z0 + v * cT + w * sT];
+/** A leaf's angle about the spine: flat right at 0, flat left at 180, stacked so the top leaf lies highest. */
+const right = (i) => 2 + (N - 1 - i) * STEP, left = (i) => 178 - i * STEP;
+const restAngle = (i) => (i < REST_A ? left(i) : i === REST_A ? MID : right(i));
+const OUTLINE = fillet([[0, 0], [PW, 0], [PW, PH], [0, PH]], [0.6, 2.6, 2.6, 0.6]);
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  let stag = value;
+
+  const C = Cam(45, 0.5, 1.34);
+  const yc = -30 * sT - 3 * cT;
+  fit(C, [
+    L(-DW / 2, 0, 0), L(DW / 2, 0, 0), L(-DW / 2, DH, 0), L(DW / 2, DH, 0), L(0, PV + PH, PW),
+    L(DW / 2, 0, LIP), [42, yc, 0], [-21, yc + 36, 0], [-21, yc - 36, 0],
+  ], 200, 160);
+  const P = proj(C), front = facing(C), D = (u, v, w) => P(...L(u, v, w));
+  const g = mk("g", {}, svg);
+
+  // the tripod: three legs from a hub, then the column up to the back of the desk
+  const hub = [0, yc, 16];
+  const legs = [0, 120, 240].map((a) => seg(P(...hub), P(42 * Math.cos(rad(a)), yc + 42 * Math.sin(rad(a)), 0))).join("");
+  mk("path", { d: legs, class: "nf sil" }, g);
+  const ring = circ(2.6, 14).map((q) => ({ ...q, v: q.v + yc })), inner = circ(1.6, 14).map((q) => ({ ...q, v: q.v + yc }));
+  put(solid(g), prism(P, front, ring, inner, 14, L(0, 30, -TH)[2]));
+  const hubRing = circ(5, 14).map((q) => ({ ...q, v: q.v + yc })), hubIn = circ(4, 14).map((q) => ({ ...q, v: q.v + yc }));
+  put(solid(g), prism(P, front, hubRing, hubIn, 12, 19));
+
+  // the desk: a tilted plate with its thickness as a second outline
+  const desk = rrect(-DW / 2, 0, DW / 2, DH, 4, 6);
+  mk("path", { d: poly(desk.map((q) => D(q.u, q.v, -TH))), class: "lo" }, g);
+  mk("path", { d: poly(desk.map((q) => D(q.u, q.v, 0))), class: "sil" }, g);
+  mk("path", { d: poly(rrect(-DW / 2 + 3, 3, DW / 2 - 3, DH - 3, 2, 6).map((q) => D(q.u, q.v, 0))), class: "nf lo" }, g);
+
+  // the leaves, each its own group so the paint order can follow the turn
+  const pages = mk("g", {}, g);
+  const leaves = [], layers = [];
+  for (let i = 0; i < N; i++) {
+    const grp = mk("g", {}, pages);
+    const face = mk("path", { class: "sil" }, grp), staves = mk("path", { class: "nf lo" }, grp);
+    leaves.push({ grp, face, staves, a: tween(restAngle(i)), last: NaN, h: 0 });
+    layers.push(leaves[i]);
+  }
+
+  // the lip the score stands on, in front of the leaves' feet
+  const lipRing = rrect(-DW / 2, 0, DW / 2, LIP, 2.4, 6);
+  const lipAt = (v) => lipRing.map((q) => D(q.u, v, q.v));
+  // it sorts with the leaves: above the ones lying flat, below a leaf that stands up
+  const lipG = solid(pages);
+  layers.push({ grp: lipG.g, h: 16 });
+  put(lipG, { sil: poly(hull(lipAt(0).concat(lipAt(LIPH)))), crease: open(rrect(-DW / 2 + 1.2, 1.2, DW / 2 - 1.2, LIP - 1.2, 1.4, 6).map((q) => D(q.u, LIPH, q.v))) });
+
+  /** Leaf i at angle phi: its outline and its two staves, five lines each. */
+  function draw(i, phi) {
+    const c = Math.cos(rad(phi)), s = Math.sin(rad(phi)), w = (x, v) => D(x * c, PV + v, W0 + x * s);
+    const lf = leaves[i];
+    lf.face.setAttribute("d", poly(OUTLINE.map(([x, v]) => w(x, v))));
+    let d = "";
+    for (const top of [PH - 14, PH - 40, PH - 66]) for (let k = 0; k < 5; k++) d += seg(w(7, top - k * 3.4), w(PW - 6, top - k * 3.4));
+    lf.staves.setAttribute("d", d);
+    lf.h = Math.min(phi, 180 - phi);
+  }
+
+  /** Paint order: the leaf standing highest off the desk goes last, the lip among them. Groups move; nothing is redrawn. */
+  function order() {
+    const sorted = layers.slice().sort((p, q) => p.h - q.h);
+    sorted.forEach((lf, k) => { if (pages.children[k] !== lf.grp) pages.appendChild(lf.grp); });
+  }
+
+  const B = register(stage, (_dt, now) => {
+    let moving = false;
+    leaves.forEach((lf, i) => {
+      const phi = tval(lf.a, now);
+      if (phi !== lf.last) { draw(i, phi); lf.last = phi; }
+      if (!tdone(lf.a, now)) moving = true;
+    });
+    order();
+    return moving;
+  });
+  bag.add(B.unregister);
+
+  // hit: the pointer in the desk's resting plane, as (u, v); the desk never moves
+  const o = D(0, 0, 0), eu = D(1, 0, 0), ev = D(0, 1, 0);
+  const ex = [eu[0] - o[0], eu[1] - o[1]], ey = [ev[0] - o[0], ev[1] - o[1]], det = ex[0] * ey[1] - ex[1] * ey[0];
+  function hit([x, y]) {
+    const qx = x - o[0], qy = y - o[1];
+    const u = (qx * ey[1] - qy * ey[0]) / det, v = (ex[0] * qy - ex[1] * qx) / det;
+    if (Math.abs(u) > DW / 2 + 10 || v < -12 || v > DH + 12) return -1;
+    return clamp(Math.round(((PW - clamp(u, -PW, PW)) / (2 * PW)) * N), 0, N);
+  }
+
+  let act = -2;
+  /** Turns the first a leaves (a = -1 returns to rest). The bright edge is the leaf last turned. */
+  function setTurned(a) {
+    if (a === act) return;
+    const now = performance.now(), from = a < 0 ? REST_A : a;
+    act = a;
+    leaves.forEach((lf, i) => {
+      tset(lf.a, a < 0 ? restAngle(i) : i < a ? left(i) : right(i), now, Math.abs(i - from) * stag);
+      lf.face.classList.toggle("hi", a < 0 ? i === REST_A : i === Math.max(a - 1, 0));
+    });
+    read.textContent = a < 0 ? "rest" : a === 0 ? "p 1" : `p ${2 * a}·${2 * a + 1}`;
+    B.wake();
+  }
+
+  setTurned(-1);
+  bag.add(pointer(stage, { move: (p) => setTurned(hit(p)), leave: () => setTurned(-1) }));
+  bag.add(() => svg.replaceChildren());
+
+  return {
+    set: (v) => { stag = v; },
+    destroy: bag.dispose,
+  };
+}
+
+hairline({
+  name: "lessenaar",
+  means: "A music stand with an open score: sweep across the desk and the pages turn after your hand, one leaf at a time.",
+  rules: [1, 2, 5, 6],
+  range: [0, 45, 90],
+  tour: [[248, 146], [180, 111], [146, 94], null],
+  mount,
+});
+
+</script>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+document.querySelectorAll('form[data-endpoint]').forEach((form) => {
+  const help = form.querySelector('[aria-live]');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = [...form.querySelectorAll('input, textarea')].filter((f) => { const ok = f.checkValidity(); f.toggleAttribute('aria-invalid', !ok); if (!ok) f.setAttribute('aria-describedby', help.id); return !ok; });
+    if (bad.length) { help.textContent = 'Vul je naam, een geldig e-mailadres (naam@voorbeeld.be) en je bericht in.'; bad[0].focus(); return; }
+    if (!form.dataset.endpoint) { help.textContent = 'Er is niets verstuurd: dit formulier is nog niet gekoppeld. Mail ons intussen op info@zanglust.be.'; return; }
+    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
+      .then((r) => { help.textContent = r.ok ? 'Bedankt, je bericht is verstuurd. We antwoorden op ' + form.email.value.trim() + '.' : 'Dat lukte niet. Probeer het over een minuut opnieuw.'; })
+      .catch(() => { help.textContent = 'Dat lukte niet. Probeer het over een minuut opnieuw.'; });
+  });
+});</script>
+</body>
+</html>

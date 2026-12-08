@@ -128,6 +128,8 @@ ROUTER = """
     const [name, frag] = decodeURIComponent(location.hash.slice(1)).split('--');
     const page = pages.find((p) => p.dataset.page === name) || pages[0];
     pages.forEach((p) => { p.hidden = p !== page; });
+    document.querySelectorAll('.nav a').forEach((a) => { if (page.dataset.navHref && a.getAttribute('href') === page.dataset.navHref) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    const menu = document.querySelector('.nav__menu'); if (menu) menu.open = false;
     document.title = page.dataset.title;
     const target = frag && page.querySelector('#' + CSS.escape(frag));
     if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
@@ -267,37 +269,99 @@ def main():
     # single file: shared shell once, each page's nav and main in its own block
     blocks = []
     for name, meta, body in pages:
-        inner = nav(meta.get("nav", "").strip()) + f'\n<main id="main-{name}">\n' + body.strip() + "\n</main>\n"
+        inner = f'\n<main id="main-{name}">\n' + body.strip() + "\n</main>\n"
         inner = bundle_links(inner, name)
         title = meta["title"].replace('"', "&quot;")
-        blocks.append(f'<div data-page="{name}" data-title="{title}">{inner}</div>')
+        active = meta.get("nav", "").strip()
+        nav_href = next((bundle_links(f'href="{h}"', name)[6:-1] for k, h, _ in NAV if k == active), "")
+        blocks.append(f'<div data-page="{name}" data-title="{title}" data-nav-href="{nav_href}">{inner}</div>')
+    for key, label in VARIANTS:
+        write_variant(pages, blocks, key, label)
+    print("built", ", ".join(p[0] for p in pages), "zanglust-prototype.html, artifact/ and varianten/")
+
+
+VARIANTS = [
+    (None, None),
+    ("smaragd", "Smaragd"),
+    ("vermiljoen", "Vermiljoen"),
+    ("moerbei", "Moerbei"),
+]
+
+
+LESSENAAR = """<figure class="lessenaar">
+      <div class="lessenaar__plate">
+        <span class="lessenaar__read" id="lessenaar-read" aria-hidden="true">rest</span>
+        <div id="lessenaar-stage"></div>
+      </div>
+      <figcaption>Ga met je muis of vinger over de lessenaar en blader door de partituur</figcaption>
+    </figure>"""
+
+# the page side of a Hairline figure: what bench.html does, without the bench's controls
+HAIRLINE_MOUNT = """window.hairline = (figure) => {
+  const stage = document.getElementById('lessenaar-stage'), out = document.getElementById('lessenaar-read');
+  if (!stage) return;
+  HL.inject(document);
+  stage.setAttribute('data-hairline', figure.name);
+  stage.setAttribute('role', 'img');
+  stage.setAttribute('aria-label', 'Een muzieklessenaar met een open partituur. Beweeg erover en de bladzijden slaan om.');
+  const svg = HL.mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stage);
+  const read = { set textContent(v) { out.textContent = v == null || v === 'rest' ? '' : String(v); }, get textContent() { return out.textContent; } };
+  figure.mount({ stage, svg, read }, figure.range[1]);
+};
+"""
+
+
+def hairline_script():
+    skill = ROOT.parent / ".claude" / "skills" / "hairline-create"
+    kernel = (skill / "kernel.js").read_text(encoding="utf-8")
+    figure = (ROOT / "hairline" / "lessenaar.js").read_text(encoding="utf-8")
+    return "\n<script>\n" + kernel + "\n" + HAIRLINE_MOUNT + figure + "\n</script>\n"
+
+
+def write_variant(pages, blocks, key, label):
     home = pages[0][1]
+    if key:
+        # the variants carry the Lessenaar figure where the base shows the strings photograph
+        blocks = [re.sub(r'<figure class="photo" data-slot="repetitie".*?</figure>', LESSENAAR, b, count=1, flags=re.S) for b in blocks]
+    css = inline_css()
+    banner = BANNER
+    if key:
+        css += "\n" + (ROOT / "themes" / "schwung.css").read_text(encoding="utf-8")
+        css += "\n" + (ROOT / "themes" / f"{key}.css").read_text(encoding="utf-8")
+        banner = BANNER.replace("december 2026.", f"december 2026, kleurvariant {label}.")
     single = (
         HEAD.format(title=home["title"], desc=home["desc"])
-        .replace('<link rel="stylesheet" href="site.css">', "<style>\n" + inline_css() + "\n</style>")
+        .replace('<link rel="stylesheet" href="site.css">', "<style>\n" + css + "\n</style>")
         .replace('href="#main"', 'href="#index--main-index"')
-        .replace("<body>\n", "<body>\n" + BANNER)
+        .replace("<body>\n", "<body>\n" + banner)
+        + bundle_links(nav(""), "index")
         + "\n".join(blocks)
         + bundle_links(FOOTER, "index")
         + ROUTER
+        + (hairline_script() if key else "")
         + SCRIPT
     )
-    (ROOT / "zanglust-prototype.html").write_text(inline_images(single), encoding="utf-8")
+    if key:
+        (ROOT / "varianten").mkdir(exist_ok=True)
+        single_path = ROOT / "varianten" / f"zanglust-{key}.html"
+        out = ROOT / "varianten" / key
+    else:
+        single_path = ROOT / "zanglust-prototype.html"
+        out = ROOT / "artifact"
+    single_path.write_text(inline_images(single), encoding="utf-8")
 
     # artifact: Fontshare is not reachable from a claude.ai page, so Boska ships as a file
-    out = ROOT / "artifact"
     (out / "img" / "zanglust").mkdir(parents=True, exist_ok=True)
     (out / "fonts").mkdir(exist_ok=True)
     art = single.replace(
         '<link href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" rel="stylesheet">\n', ""
-    ).replace("<style>\n", "<style>\n" + BOSKA, 1).replace(
+    ).replace("/* chrome */", BOSKA + "/* chrome */", 1).replace(
         "</title>\n", "</title>\n" + SEARCH + '<meta name="robots" content="noindex">\n', 1
     )
     (out / "index.html").write_text(art, encoding="utf-8")
     for rel in sorted(set(re.findall(r'src="(img/[a-z0-9/-]+\.jpg)"', art))):
         (out / rel).write_bytes((ROOT / rel).read_bytes())
     (out / "fonts" / "boska-500.woff2").write_bytes((ROOT / "fonts" / "boska-500.woff2").read_bytes())
-    print("built", ", ".join(p[0] for p in pages), "zanglust-prototype.html and artifact/")
 
 
 if __name__ == "__main__":

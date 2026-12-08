@@ -12,6 +12,7 @@
 @import url("./base.css");
 
 /* chrome */
+:root:has(.proto-banner) { --banner-h: 40px; }
 .proto-banner { margin: 0; max-width: none; padding: var(--space-xs) var(--gutter); background: var(--color-paper-3); color: var(--color-ink-2); font-size: var(--text-sm); text-align: center; }
 .proto-banner a { color: var(--color-ink); }
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
@@ -56,7 +57,7 @@ h1, h2, h3 { font-weight: var(--display-weight); line-height: 1.04; }
 .fill { padding: 0 0.25em; border: 1px dashed color-mix(in oklch, var(--color-muted) 70%, transparent); color: var(--color-muted); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* hero: stage, the real poster as the one bright object on the dark ground */
-.hero { display: grid; align-items: center; min-height: min(calc(100dvh - 72px), 1008px); padding-block: var(--space-2xl); }
+.hero { display: grid; align-items: center; min-height: min(calc(100dvh - 72px - var(--banner-h, 0px)), 1008px); padding-block: var(--space-2xl); }
 .hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); align-items: center; }
 .hero__content { grid-column: 1 / 7; }
 .hero__when { display: grid; gap: var(--space-2xs); font-size: var(--text-lead); color: var(--color-ink-2); }
@@ -135,7 +136,7 @@ figure[data-slot^="affiche"] > img { filter: none; }
 /* sponsors: light tiles so the logos, mostly on white, sit as they were drawn */
 .sponsors { padding-block: var(--section-gap-s); }
 .sponsors__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-md); }
-.sponsor { display: grid; place-items: center; aspect-ratio: 3 / 2; margin: 0; padding: var(--space-md); border-radius: var(--radius-well); background: var(--color-tile); color: var(--color-paper); text-align: center; font-weight: 500; line-height: 1.25; }
+.sponsor { display: grid; place-items: center; aspect-ratio: 3 / 2; margin: 0; padding: var(--space-md); border-radius: var(--radius-well); background: var(--color-tile); color: var(--color-tile-ink); text-align: center; font-weight: 500; line-height: 1.25; }
 figure[data-slot].sponsor > img { object-fit: contain; padding: var(--space-md); filter: none; background: var(--color-tile); }
 .sponsors__note { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
 

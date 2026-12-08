@@ -1,0 +1,9 @@
+/* palette Moerbei: deep raspberry field on an aubergine ground, warm peach for actions and the swing line */
+:root {
+  --color-paper: oklch(17% 0.03 350); --color-paper-2: oklch(21.5% 0.04 350); --color-paper-3: oklch(26% 0.046 350);
+  --color-ink: oklch(95.5% 0.015 60); --color-ink-2: oklch(87% 0.025 40); --color-muted: oklch(75% 0.035 20);
+  --color-rule: oklch(96% 0.01 60 / 0.13); --color-tile: oklch(96.5% 0.012 60);
+  --color-accent: oklch(82% 0.1 52); --color-accent-ink: oklch(20% 0.04 350); --color-focus: oklch(89% 0.08 62);
+  --field: oklch(50% 0.18 358); --sweep: oklch(82% 0.1 52);
+  --band-bg: oklch(44% 0.165 358); --band-ink: oklch(97% 0.012 60); --band-ink-2: oklch(91% 0.03 30); --band-rule: oklch(97% 0.012 60 / 0.24); --band-mark: oklch(86% 0.1 55);
+}

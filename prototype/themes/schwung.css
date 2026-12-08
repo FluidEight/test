@@ -1,0 +1,26 @@
+/* Hallmark · variant layer "schwung": one colour field per page head, cut as a disc behind the poster, with a thin orbit line swinging around it on the home page only, taken from the brush arc on the Sprong poster; the history band carries the same colour full width. Each palette below only sets tokens. */
+.hero, .page-head { position: relative; isolation: isolate; overflow: clip; }
+.hero::before, .page-head::before { content: ""; position: absolute; z-index: -1; top: 50%; right: -24%; width: 78%; aspect-ratio: 1; border-radius: 50%; background: var(--field); transform: translateY(-50%); }
+.hero::after { content: ""; position: absolute; z-index: -1; top: 50%; right: -36%; width: 100%; aspect-ratio: 100 / 74; border-radius: 50%; border: 3px solid var(--sweep); transform: translateY(-50%) rotate(-16deg); }
+.page-head::before { width: 44%; right: -14%; }
+.page-head__photo, .hero__poster { position: relative; }
+.page-head--wide::before { top: 30%; }
+.band { background: var(--band-bg); --color-ink: var(--band-ink); --color-ink-2: var(--band-ink-2); --color-muted: var(--band-ink-2); --color-rule: var(--band-rule); --color-accent: var(--band-mark); color: var(--color-ink); }
+.footer { border-top: 6px solid var(--field); }
+.jubilee__num { border-bottom-color: var(--mark, var(--color-accent)); }
+@media (max-width: 60rem) {
+  .hero::before { top: auto; bottom: -12%; right: -40%; width: 130%; transform: none; }
+  .hero::after { top: auto; bottom: -22%; right: -70%; width: 170%; aspect-ratio: 170 / 120; transform: rotate(-16deg); }
+  .page-head::before { width: 80%; right: -40%; top: 0; transform: none; }
+}
+
+/* the Lessenaar figure (Hairline): its strokes come from the palette, the bright edge in the mark colour */
+.lessenaar { margin: 0; display: grid; gap: var(--space-sm); }
+.lessenaar__plate { position: relative; }
+.lessenaar__read { position: absolute; top: var(--space-sm); right: 0; font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--color-muted); }
+.lessenaar figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+[data-hairline] {
+  --hairline-plate: var(--color-paper); --hairline-hi: var(--mark, var(--color-accent));
+  --hairline-edge: color-mix(in oklch, var(--color-ink) 62%, var(--color-paper)); --hairline-mid: color-mix(in oklch, var(--color-ink) 36%, var(--color-paper)); --hairline-lo: color-mix(in oklch, var(--color-ink) 20%, var(--color-paper));
+  --hairline-stroke: 1.1;
+}

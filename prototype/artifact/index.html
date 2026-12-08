@@ -11,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
 <style>
-@font-face { font-family: "Boska"; src: url("fonts/boska-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 /* Hallmark · shape: Poster-led programme (concert first, then season, voice, history, join, support) · genre: atmospheric · theme: Kiln (deal manual: board references Symfonieorkest Vlaanderen and Sonores, dark stage and warm photographs; dealt ribbon/terminal/lumen refused) · redesign: full · job: attend
  * hero: Stage (Sprong left, the real poster right as the one bright object) · nav: edge-aligned bar, wordmark, seven links, gold tickets pill · footer: statement · imagery: photographs, the choir's own (low resolution for now) plus one library stand-in, warm · signature: the jubilee mark, 100 over a gold rule · kiln: accent moved from ember to the poster's gold, no heat ramp (nothing here is a temperature)
  * pages: home, concerten, over, geschiedenis, dirigent, meedoen, steun, kijk-en-luister, contact, one shell from build.py
@@ -35,7 +34,7 @@
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
   --color-paper: oklch(13% 0.012 40); --color-paper-2: oklch(17.5% 0.016 40); --color-paper-3: oklch(22% 0.018 40);
   --color-ink: oklch(94% 0.02 80); --color-ink-2: oklch(84% 0.025 70); --color-muted: oklch(72% 0.03 60);
-  --color-rule: oklch(96% 0.01 80 / 0.12); --color-tile: oklch(96% 0.012 80);
+  --color-rule: oklch(96% 0.01 80 / 0.12); --color-tile: oklch(96% 0.012 80); --color-tile-ink: oklch(13% 0.012 40);
   --color-accent: oklch(74% 0.13 68); --color-accent-ink: oklch(14% 0.02 40); --color-focus: oklch(83% 0.12 78);
   --heat-0: oklch(12% 0.012 40); --heat-1: oklch(22% 0.07 22); --heat-2: oklch(40% 0.16 27); --heat-3: oklch(60% 0.21 36);
   --heat-4: oklch(76% 0.19 56); --heat-5: oklch(89% 0.14 78); --heat-6: oklch(98% 0.04 95);
@@ -75,7 +74,9 @@ button, input, select, textarea { font: inherit; }
 [data-slot] > img { filter: sepia(0.5) saturate(0.88) contrast(1.08) brightness(0.94); }
 
 
+@font-face { font-family: "Boska"; src: url("fonts/boska-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 /* chrome */
+:root:has(.proto-banner) { --banner-h: 40px; }
 .proto-banner { margin: 0; max-width: none; padding: var(--space-xs) var(--gutter); background: var(--color-paper-3); color: var(--color-ink-2); font-size: var(--text-sm); text-align: center; }
 .proto-banner a { color: var(--color-ink); }
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
@@ -120,7 +121,7 @@ h1, h2, h3 { font-weight: var(--display-weight); line-height: 1.04; }
 .fill { padding: 0 0.25em; border: 1px dashed color-mix(in oklch, var(--color-muted) 70%, transparent); color: var(--color-muted); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* hero: stage, the real poster as the one bright object on the dark ground */
-.hero { display: grid; align-items: center; min-height: min(calc(100dvh - 72px), 1008px); padding-block: var(--space-2xl); }
+.hero { display: grid; align-items: center; min-height: min(calc(100dvh - 72px - var(--banner-h, 0px)), 1008px); padding-block: var(--space-2xl); }
 .hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); align-items: center; }
 .hero__content { grid-column: 1 / 7; }
 .hero__when { display: grid; gap: var(--space-2xs); font-size: var(--text-lead); color: var(--color-ink-2); }
@@ -199,7 +200,7 @@ figure[data-slot^="affiche"] > img { filter: none; }
 /* sponsors: light tiles so the logos, mostly on white, sit as they were drawn */
 .sponsors { padding-block: var(--section-gap-s); }
 .sponsors__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-md); }
-.sponsor { display: grid; place-items: center; aspect-ratio: 3 / 2; margin: 0; padding: var(--space-md); border-radius: var(--radius-well); background: var(--color-tile); color: var(--color-paper); text-align: center; font-weight: 500; line-height: 1.25; }
+.sponsor { display: grid; place-items: center; aspect-ratio: 3 / 2; margin: 0; padding: var(--space-md); border-radius: var(--radius-well); background: var(--color-tile); color: var(--color-tile-ink); text-align: center; font-weight: 500; line-height: 1.25; }
 figure[data-slot].sponsor > img { object-fit: contain; padding: var(--space-md); filter: none; background: var(--color-tile); }
 .sponsors__note { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
 
@@ -400,7 +401,7 @@ dl.rows { margin: 0; }
 <body>
 <p class="proto-banner">Ontwerpvoorstel voor de nieuwe website van Zanglust, december 2026. Dit is niet de officiële site: concerten, tickets en info staan op <a href="https://www.zanglust.be/">zanglust.be</a>.</p>
 <a class="skip" href="#index--main-index">Naar de inhoud</a>
-<div data-page="index" data-title="Koninklijk Koor en Orkest Zanglust Tielt, honderd jaar in 2027">
+
 <header class="nav">
   <div class="container nav__inner">
     <a class="wordmark" href="#index" aria-label="Zanglust, naar de start">Zanglust</a>
@@ -428,7 +429,7 @@ dl.rows { margin: 0; }
     </details>
   </div>
 </header>
-
+<div data-page="index" data-title="Koninklijk Koor en Orkest Zanglust Tielt, honderd jaar in 2027" data-nav-href="">
 <main id="main-index">
 <!-- nav: -->
 <section class="hero" id="top">
@@ -645,35 +646,7 @@ dl.rows { margin: 0; }
 </section>
 </main>
 </div>
-<div data-page="concerten" data-title="Concerten in het jubileumjaar 2027, Zanglust Tielt">
-<header class="nav">
-  <div class="container nav__inner">
-    <a class="wordmark" href="#index" aria-label="Zanglust, naar de start">Zanglust</a>
-    <nav class="nav__links" aria-label="Hoofdmenu">
-        <a href="#concerten" aria-current="page">Concerten</a>
-        <a href="#over">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-    </nav>
-    <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
-    <details class="nav__menu">
-      <summary>Menu</summary>
-      <nav aria-label="Menu op kleine schermen">
-        <a href="#concerten" aria-current="page">Concerten</a>
-        <a href="#over">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-      </nav>
-    </details>
-  </div>
-</header>
-
+<div data-page="concerten" data-title="Concerten in het jubileumjaar 2027, Zanglust Tielt" data-nav-href="#concerten">
 <main id="main-concerten">
 <section class="page-head">
   <div class="container page-head__grid">
@@ -755,35 +728,7 @@ dl.rows { margin: 0; }
 </section>
 </main>
 </div>
-<div data-page="contact" data-title="Contact, Koninklijk Koor en Orkest Zanglust Tielt">
-<header class="nav">
-  <div class="container nav__inner">
-    <a class="wordmark" href="#index" aria-label="Zanglust, naar de start">Zanglust</a>
-    <nav class="nav__links" aria-label="Hoofdmenu">
-        <a href="#concerten">Concerten</a>
-        <a href="#over">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact" aria-current="page">Contact</a>
-        <a href="#index--leden">Leden</a>
-    </nav>
-    <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
-    <details class="nav__menu">
-      <summary>Menu</summary>
-      <nav aria-label="Menu op kleine schermen">
-        <a href="#concerten">Concerten</a>
-        <a href="#over">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact" aria-current="page">Contact</a>
-        <a href="#index--leden">Leden</a>
-      </nav>
-    </details>
-  </div>
-</header>
-
+<div data-page="contact" data-title="Contact, Koninklijk Koor en Orkest Zanglust Tielt" data-nav-href="#contact">
 <main id="main-contact">
 <section class="page-head">
   <div class="container page-head__grid">
@@ -827,35 +772,7 @@ dl.rows { margin: 0; }
 </section>
 </main>
 </div>
-<div data-page="dirigent" data-title="Joeri Van hove, dirigent van koor en orkest Zanglust">
-<header class="nav">
-  <div class="container nav__inner">
-    <a class="wordmark" href="#index" aria-label="Zanglust, naar de start">Zanglust</a>
-    <nav class="nav__links" aria-label="Hoofdmenu">
-        <a href="#concerten">Concerten</a>
-        <a href="#over" aria-current="page">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-    </nav>
-    <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
-    <details class="nav__menu">
-      <summary>Menu</summary>
-      <nav aria-label="Menu op kleine schermen">
-        <a href="#concerten">Concerten</a>
-        <a href="#over" aria-current="page">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-      </nav>
-    </details>
-  </div>
-</header>
-
+<div data-page="dirigent" data-title="Joeri Van hove, dirigent van koor en orkest Zanglust" data-nav-href="#over">
 <main id="main-dirigent">
 <section class="page-head">
   <div class="container page-head__grid">
@@ -898,35 +815,7 @@ dl.rows { margin: 0; }
 </section>
 </main>
 </div>
-<div data-page="geschiedenis" data-title="Honderd jaar geschiedenis, Koninklijk Koor en Orkest Zanglust">
-<header class="nav">
-  <div class="container nav__inner">
-    <a class="wordmark" href="#index" aria-label="Zanglust, naar de start">Zanglust</a>
-    <nav class="nav__links" aria-label="Hoofdmenu">
-        <a href="#concerten">Concerten</a>
-        <a href="#over" aria-current="page">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-    </nav>
-    <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
-    <details class="nav__menu">
-      <summary>Menu</summary>
-      <nav aria-label="Menu op kleine schermen">
-        <a href="#concerten">Concerten</a>
-        <a href="#over" aria-current="page">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-      </nav>
-    </details>
-  </div>
-</header>
-
+<div data-page="geschiedenis" data-title="Honderd jaar geschiedenis, Koninklijk Koor en Orkest Zanglust" data-nav-href="#over">
 <main id="main-geschiedenis">
 <section class="page-head">
   <div class="container page-head__grid">
@@ -1002,35 +891,7 @@ dl.rows { margin: 0; }
 </section>
 </main>
 </div>
-<div data-page="kijk-en-luister" data-title="Kijk en luister, concerten en projecten van Zanglust">
-<header class="nav">
-  <div class="container nav__inner">
-    <a class="wordmark" href="#index" aria-label="Zanglust, naar de start">Zanglust</a>
-    <nav class="nav__links" aria-label="Hoofdmenu">
-        <a href="#concerten">Concerten</a>
-        <a href="#over">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister" aria-current="page">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-    </nav>
-    <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
-    <details class="nav__menu">
-      <summary>Menu</summary>
-      <nav aria-label="Menu op kleine schermen">
-        <a href="#concerten">Concerten</a>
-        <a href="#over">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister" aria-current="page">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-      </nav>
-    </details>
-  </div>
-</header>
-
+<div data-page="kijk-en-luister" data-title="Kijk en luister, concerten en projecten van Zanglust" data-nav-href="#kijk-en-luister">
 <main id="main-kijk-en-luister">
 <section class="page-head">
   <div class="container page-head__grid">
@@ -1096,35 +957,7 @@ dl.rows { margin: 0; }
 </section>
 </main>
 </div>
-<div data-page="meedoen" data-title="Speel of zing mee met Zanglust Tielt">
-<header class="nav">
-  <div class="container nav__inner">
-    <a class="wordmark" href="#index" aria-label="Zanglust, naar de start">Zanglust</a>
-    <nav class="nav__links" aria-label="Hoofdmenu">
-        <a href="#concerten">Concerten</a>
-        <a href="#over">Over Zanglust</a>
-        <a href="#meedoen" aria-current="page">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-    </nav>
-    <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
-    <details class="nav__menu">
-      <summary>Menu</summary>
-      <nav aria-label="Menu op kleine schermen">
-        <a href="#concerten">Concerten</a>
-        <a href="#over">Over Zanglust</a>
-        <a href="#meedoen" aria-current="page">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-      </nav>
-    </details>
-  </div>
-</header>
-
+<div data-page="meedoen" data-title="Speel of zing mee met Zanglust Tielt" data-nav-href="#meedoen">
 <main id="main-meedoen">
 <section class="page-head page-head--wide">
   <div class="container page-head__grid">
@@ -1167,35 +1000,7 @@ dl.rows { margin: 0; }
 </section>
 </main>
 </div>
-<div data-page="over" data-title="Zanglust vandaag, koor en symfonisch orkest uit Tielt">
-<header class="nav">
-  <div class="container nav__inner">
-    <a class="wordmark" href="#index" aria-label="Zanglust, naar de start">Zanglust</a>
-    <nav class="nav__links" aria-label="Hoofdmenu">
-        <a href="#concerten">Concerten</a>
-        <a href="#over" aria-current="page">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-    </nav>
-    <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
-    <details class="nav__menu">
-      <summary>Menu</summary>
-      <nav aria-label="Menu op kleine schermen">
-        <a href="#concerten">Concerten</a>
-        <a href="#over" aria-current="page">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-      </nav>
-    </details>
-  </div>
-</header>
-
+<div data-page="over" data-title="Zanglust vandaag, koor en symfonisch orkest uit Tielt" data-nav-href="#over">
 <main id="main-over">
 <section class="page-head page-head--wide">
   <div class="container page-head__grid">
@@ -1243,35 +1048,7 @@ dl.rows { margin: 0; }
 </section>
 </main>
 </div>
-<div data-page="steun" data-title="Steun Zanglust in het jubileumjaar 2027">
-<header class="nav">
-  <div class="container nav__inner">
-    <a class="wordmark" href="#index" aria-label="Zanglust, naar de start">Zanglust</a>
-    <nav class="nav__links" aria-label="Hoofdmenu">
-        <a href="#concerten">Concerten</a>
-        <a href="#over">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun" aria-current="page">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-    </nav>
-    <a class="btn btn--primary nav__cta" href="https://shop.stamhoofd.be/sprong-nieuwjaarsconcert">Tickets</a>
-    <details class="nav__menu">
-      <summary>Menu</summary>
-      <nav aria-label="Menu op kleine schermen">
-        <a href="#concerten">Concerten</a>
-        <a href="#over">Over Zanglust</a>
-        <a href="#meedoen">Meedoen</a>
-        <a href="#steun" aria-current="page">Steun</a>
-        <a href="#kijk-en-luister">Kijk en luister</a>
-        <a href="#contact">Contact</a>
-        <a href="#index--leden">Leden</a>
-      </nav>
-    </details>
-  </div>
-</header>
-
+<div data-page="steun" data-title="Steun Zanglust in het jubileumjaar 2027" data-nav-href="#steun">
 <main id="main-steun">
 <section class="page-head">
   <div class="container page-head__grid">
@@ -1374,6 +1151,8 @@ dl.rows { margin: 0; }
     const [name, frag] = decodeURIComponent(location.hash.slice(1)).split('--');
     const page = pages.find((p) => p.dataset.page === name) || pages[0];
     pages.forEach((p) => { p.hidden = p !== page; });
+    document.querySelectorAll('.nav a').forEach((a) => { if (page.dataset.navHref && a.getAttribute('href') === page.dataset.navHref) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    const menu = document.querySelector('.nav__menu'); if (menu) menu.open = false;
     document.title = page.dataset.title;
     const target = frag && page.querySelector('#' + CSS.escape(frag));
     if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
