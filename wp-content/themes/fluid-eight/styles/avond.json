@@ -1,0 +1,125 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"title": "Avond",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "paper",
+					"color": "#2A1730",
+					"name": "Aubergine"
+				},
+				{
+					"slug": "wash",
+					"color": "#3A2242",
+					"name": "Aubergine licht"
+				},
+				{
+					"slug": "ink",
+					"color": "#F6EFE8",
+					"name": "Krijt"
+				},
+				{
+					"slug": "muted",
+					"color": "#CDBACB",
+					"name": "Gedempt"
+				},
+				{
+					"slug": "line",
+					"color": "#5C4163",
+					"name": "Lijn"
+				},
+				{
+					"slug": "accent",
+					"color": "#8FCBF2",
+					"name": "Hemelsblauw"
+				},
+				{
+					"slug": "highlight",
+					"color": "#F7B2CB",
+					"name": "Roze"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "kop",
+					"name": "Gloock",
+					"fontFamily": "Gloock, Georgia, serif",
+					"fontFace": [
+						{
+							"fontFamily": "Gloock",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/gloock-latin-400-normal.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "tekst",
+					"name": "Schibsted Grotesk",
+					"fontFamily": "\"Schibsted Grotesk\", system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Schibsted Grotesk",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/schibsted-grotesk-latin-400-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Schibsted Grotesk",
+							"fontWeight": "400",
+							"fontStyle": "italic",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/schibsted-grotesk-latin-400-italic.woff2"
+							]
+						},
+						{
+							"fontFamily": "Schibsted Grotesk",
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/schibsted-grotesk-latin-700-normal.woff2"
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"letterSpacing": "-0.01em"
+				}
+			},
+			"link": {
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--highlight)"
+					}
+				}
+			},
+			"button": {
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--highlight)",
+						"text": "var(--wp--preset--color--paper)"
+					}
+				}
+			}
+		},
+		"css": "footer.has-ink-background-color { background: #1C0F21 !important; color: var(--wp--preset--color--ink) !important; } footer.has-ink-background-color a { color: var(--wp--preset--color--ink) !important; } .wp-block-post-content > section:first-child h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); line-height: 1; } .wp-block-site-title a { color: var(--wp--preset--color--ink); }"
+	}
+}

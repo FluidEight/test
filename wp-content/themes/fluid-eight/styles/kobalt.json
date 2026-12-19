@@ -1,0 +1,128 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"title": "Kobalt",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "paper",
+					"color": "#FFFFFF",
+					"name": "Papier"
+				},
+				{
+					"slug": "wash",
+					"color": "#FFE6EC",
+					"name": "Lichtroze vlak"
+				},
+				{
+					"slug": "ink",
+					"color": "#10162F",
+					"name": "Inkt"
+				},
+				{
+					"slug": "muted",
+					"color": "#4A5070",
+					"name": "Gedempt"
+				},
+				{
+					"slug": "line",
+					"color": "#E3C9D1",
+					"name": "Lijn"
+				},
+				{
+					"slug": "accent",
+					"color": "#2234C9",
+					"name": "Kobalt"
+				},
+				{
+					"slug": "highlight",
+					"color": "#FFB3C7",
+					"name": "Roze"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "kop",
+					"name": "Schibsted Grotesk zwaar",
+					"fontFamily": "\"Schibsted Grotesk\", system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Schibsted Grotesk",
+							"fontWeight": "800",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/schibsted-grotesk-latin-800-normal.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "tekst",
+					"name": "Schibsted Grotesk",
+					"fontFamily": "\"Schibsted Grotesk\", system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Schibsted Grotesk",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/schibsted-grotesk-latin-400-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Schibsted Grotesk",
+							"fontWeight": "400",
+							"fontStyle": "italic",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/schibsted-grotesk-latin-400-italic.woff2"
+							]
+						},
+						{
+							"fontFamily": "Schibsted Grotesk",
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/schibsted-grotesk-latin-700-normal.woff2"
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontWeight": "800",
+					"letterSpacing": "-0.025em",
+					"lineHeight": "1.05"
+				}
+			},
+			"h1": {
+				"typography": {
+					"lineHeight": "0.98"
+				}
+			},
+			"button": {
+				"border": {
+					"radius": "999px"
+				},
+				"spacing": {
+					"padding": {
+						"left": "1.6rem",
+						"right": "1.6rem"
+					}
+				}
+			}
+		},
+		"css": ".wp-block-post-content > section:first-child, .wp-block-post-content > section:last-child { background: var(--wp--preset--color--accent) !important; color: #fff; } .wp-block-post-content > section:is(:first-child, :last-child) :is(h1, h2, a:not(.wp-element-button)) { color: #fff; } .wp-block-post-content > section:is(:first-child, :last-child) .wp-element-button { background: #fff; color: var(--wp--preset--color--accent); } .wp-block-post-content > section:is(:first-child, :last-child) .wp-element-button:hover { background: var(--wp--preset--color--highlight); color: var(--wp--preset--color--ink); } .wp-block-post-content > section:is(:first-child, :last-child) :focus-visible { outline-color: var(--wp--preset--color--highlight); } .wp-block-post-content > section:first-child h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); } .is-style-stappen > li::before { font-weight: 800; } .lus__kruis { fill: var(--wp--preset--color--highlight); } .logo__naam { font-weight: 800; letter-spacing: -0.02em; }"
+	}
+}

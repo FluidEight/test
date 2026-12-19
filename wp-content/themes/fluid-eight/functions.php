@@ -43,3 +43,10 @@ add_action( 'init', function () {
 
 	register_block_pattern_category( 'fluid-eight', array( 'label' => 'Fluid Eight' ) );
 } );
+
+// Favicon: de acht. Stel je later een eigen site-icoon in (Instellingen → Algemeen), dan wint dat.
+add_action( 'wp_head', function () {
+	if ( ! has_site_icon() ) {
+		printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( get_theme_file_uri( 'assets/favicon.svg' ) ) );
+	}
+} );
