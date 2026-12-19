@@ -21,7 +21,7 @@ add_action( 'wp_enqueue_scripts', function () {
 // Lettertypes voorladen: voorkomt dat de kop eerst in Georgia verschijnt en dan verspringt.
 add_action( 'wp_head', function () {
 	$base = get_theme_file_uri( 'assets/fonts/' );
-	foreach ( array( 'young-serif-latin-400-normal.woff2', 'schibsted-grotesk-latin-400-normal.woff2' ) as $font ) {
+	foreach ( array( 'manrope-latin-500-normal.woff2' ) as $font ) {
 		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $base . $font ) );
 	}
 }, 1 );

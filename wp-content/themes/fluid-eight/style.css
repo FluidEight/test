@@ -180,7 +180,8 @@ Text Domain: fluid-eight
 }
 
 @media (max-width: 781px) {
-	.dienst { gap: 0.25rem; }
+	.dienst { gap: 0.6rem; }
+	.wp-block-image.size-medium img { max-width: 18rem; }
 	.lus__label { font-size: 24px; }
 	.lus__deel { font-size: 26px; }
 }
@@ -240,3 +241,6 @@ Text Domain: fluid-eight
 @keyframes logo-teken { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes logo-ronde { from { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } to { offset-distance: 100%; opacity: 1; } }
 @keyframes logo-ronde-hover { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+/* Geen witte strook tussen header, inhoud en footer. */
+.wp-site-blocks > * + * { margin-block-start: 0; }

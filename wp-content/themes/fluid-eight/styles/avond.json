@@ -101,7 +101,9 @@
 		"elements": {
 			"heading": {
 				"typography": {
-					"letterSpacing": "-0.01em"
+					"letterSpacing": "-0.01em",
+					"fontWeight": "400",
+					"lineHeight": "1.15"
 				}
 			},
 			"link": {
@@ -117,9 +119,22 @@
 						"background": "var(--wp--preset--color--highlight)",
 						"text": "var(--wp--preset--color--paper)"
 					}
+				},
+				"color": {
+					"background": "var(--wp--preset--color--accent)",
+					"text": "var(--wp--preset--color--paper)"
+				},
+				"typography": {
+					"fontWeight": "700"
+				},
+				"border": {
+					"radius": "4px"
 				}
 			}
 		},
-		"css": "footer.has-ink-background-color { background: #1C0F21 !important; color: var(--wp--preset--color--ink) !important; } footer.has-ink-background-color a { color: var(--wp--preset--color--ink) !important; } .wp-block-post-content > section:first-child h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); line-height: 1; } .wp-block-site-title a { color: var(--wp--preset--color--ink); }"
+		"css": "footer.has-ink-background-color { background: #1C0F21 !important; color: var(--wp--preset--color--ink) !important; } footer.has-ink-background-color a { color: var(--wp--preset--color--ink) !important; } .wp-block-post-content > section:first-child h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); line-height: 1; } .wp-block-site-title a { color: var(--wp--preset--color--ink); }",
+		"typography": {
+			"fontWeight": "400"
+		}
 	}
 }

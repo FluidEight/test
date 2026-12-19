@@ -120,9 +120,25 @@
 						"left": "1.6rem",
 						"right": "1.6rem"
 					}
+				},
+				"color": {
+					"background": "var(--wp--preset--color--accent)",
+					"text": "var(--wp--preset--color--paper)"
+				},
+				"typography": {
+					"fontWeight": "700"
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--ink)",
+						"text": "var(--wp--preset--color--paper)"
+					}
 				}
 			}
 		},
-		"css": ".wp-block-post-content > section:first-child, .wp-block-post-content > section:last-child { background: var(--wp--preset--color--accent) !important; color: #fff; } .wp-block-post-content > section:is(:first-child, :last-child) :is(h1, h2, a:not(.wp-element-button)) { color: #fff; } .wp-block-post-content > section:is(:first-child, :last-child) .wp-element-button { background: #fff; color: var(--wp--preset--color--accent); } .wp-block-post-content > section:is(:first-child, :last-child) .wp-element-button:hover { background: var(--wp--preset--color--highlight); color: var(--wp--preset--color--ink); } .wp-block-post-content > section:is(:first-child, :last-child) :focus-visible { outline-color: var(--wp--preset--color--highlight); } .wp-block-post-content > section:first-child h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); } .is-style-stappen > li::before { font-weight: 800; } .lus__kruis { fill: var(--wp--preset--color--highlight); } .logo__naam { font-weight: 800; letter-spacing: -0.02em; }"
+		"css": ".wp-block-post-content > section:first-child, .wp-block-post-content > section:last-child { background: var(--wp--preset--color--accent) !important; color: #fff; } .wp-block-post-content > section:is(:first-child, :last-child) :is(h1, h2, a:not(.wp-element-button)) { color: #fff; } .wp-block-post-content > section:is(:first-child, :last-child) .wp-element-button { background: #fff; color: var(--wp--preset--color--accent); } .wp-block-post-content > section:is(:first-child, :last-child) .wp-element-button:hover { background: var(--wp--preset--color--highlight); color: var(--wp--preset--color--ink); } .wp-block-post-content > section:is(:first-child, :last-child) :focus-visible { outline-color: var(--wp--preset--color--highlight); } .wp-block-post-content > section:first-child h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); } .is-style-stappen > li::before { font-weight: 800; } .lus__kruis { fill: var(--wp--preset--color--highlight); } .logo__naam { font-weight: 800; letter-spacing: -0.02em; }",
+		"typography": {
+			"fontWeight": "400"
+		}
 	}
 }

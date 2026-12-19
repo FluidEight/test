@@ -43,18 +43,28 @@ Neem een lichte formulierplugin, bijvoorbeeld WPForms Lite of Contact Form 7, en
 - **Telefoon en e-mail staan meteen in de hero.** Veel zaakvoerders bellen liever dan een formulier in te vullen.
 - **De lus (de acht).** Het enige grafische element met karakter: strategie en uitvoering als één doorlopende cyclus, wat ook de naam verklaart. De lus tekent zichzelf één keer als je ernaartoe scrolt. Wie "beperk beweging" heeft aangezet in het besturingssysteem, ziet ze stil.
 - **Bewust vermeden**, omdat het templategevoel geeft: dienstenkaartjes met icoontjes, testimonial-carrousels, labels in hoofdletters boven elke kop, gradients, fade-in op elke sectie.
-- **Toegankelijkheid:** contrast volgens WCAG AA, zichtbare focusrand (blauw, in de footer oker), FAQ met native `<details>` (werkt zonder JavaScript), en geen tekst in afbeeldingen.
+- **Toegankelijkheid:** contrast volgens WCAG AA, zichtbare focusrand, FAQ met native `<details>` (werkt zonder JavaScript), en geen tekst in afbeeldingen.
 - **Snelheid en privacy:** fonts staan in het thema zelf, dus er gaat geen verkeer naar Google. Geen jQuery en geen sliders.
 
-## Typografie en kleur
+## Stijl
+
+Standaard gebruikt het thema **Studio**, geïnspireerd op de beeldtaal van iO Digital: één geometrische letter (Manrope) in medium gewicht, zandroze vlakken met witte kaarten, zwarte pilknoppen en elektrisch blauw als accent.
 
 | Rol | Keuze |
 |---|---|
-| Koppen | Young Serif |
-| Tekst | Schibsted Grotesk |
-| Inkt | `#1D2B33` |
-| Accent | `#27449B` |
-| Markeerstift | `#F2B33D` |
-| Vlak | `#EDF1F8` |
+| Letter | Manrope 500 (koppen en tekst) |
+| Bijna zwart | `#222224` |
+| Accent | `#1F1FD8` |
+| Vlak | `#F1EAE5` |
 
-Beide fonts vallen onder de SIL Open Font License (zie `assets/fonts/`).
+Drie alternatieven zitten als stijlvariatie in het thema (Weergave → Editor → Stijlen):
+
+- **Inkt**: Young Serif + Schibsted Grotesk, inktblauw met okergeel.
+- **Kobalt**: Schibsted Grotesk zwaar, kobaltblauwe vlakken, roze accent.
+- **Avond**: Gloock + Schibsted Grotesk, donkere aubergine met hemelsblauw.
+
+## Logo
+
+Het logo staat in de header als HTML-blok: de acht als lijn naast de naam. Bij het laden tekent de lus zich en maakt een punt één ronde, bij hover of focus opnieuw. Wie "beperk beweging" aanzet, ziet het logo stil. De favicon (`assets/favicon.svg`) gebruikt hetzelfde teken.
+
+Alle fonts vallen onder de SIL Open Font License (zie `assets/fonts/`).
