@@ -27,6 +27,11 @@ Alles tussen [vierkante haken] is een tijdelijke tekst. Zoek op `[` in de editor
 - [ ] Concrete termijnen: duur van het kennismakingsgesprek, reactietijd, wanneer je evalueert
 - [ ] FAQ: hoe je met klantgegevens en AI omgaat, je regio
 - [ ] Privacyverklaring op `/privacy/`
+- [ ] Vraag Surfing Elephant of je hen bij naam mag vermelden in "Waar ik nu aan werk", en pas de tekst aan zodra de nieuwe site live is
+
+## Projecten
+
+Het patroon **Projecten** ("Waar ik nu aan werk") staat op de startpagina na de diensten. Voor een tweede project dupliceer je het lichte vlak in de editor. Noem geen cijfers zonder toestemming van de klant.
 
 ## Contactformulier
 
@@ -59,9 +64,9 @@ Standaard gebruikt het thema **Studio**, geïnspireerd op de beeldtaal van iO Di
 
 Drie alternatieven zitten als stijlvariatie in het thema (Weergave → Editor → Stijlen):
 
-- **Inkt**: Young Serif + Schibsted Grotesk, inktblauw met okergeel.
+- **Studio Lus**: Studio met een grote acht naast de hero-titel die zichzelf tekent (vanaf 1100 px breed) en een blauwe slotband.
+- **Studio Donker**: Studio in een donkere versie.
 - **Kobalt**: Schibsted Grotesk zwaar, kobaltblauwe vlakken, roze accent.
-- **Avond**: Gloock + Schibsted Grotesk, donkere aubergine met hemelsblauw.
 
 ## Logo
 

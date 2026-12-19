@@ -10,6 +10,7 @@
 ?>
 <!-- wp:pattern {"slug":"fluid-eight/hero"} /-->
 <!-- wp:pattern {"slug":"fluid-eight/diensten"} /-->
+<!-- wp:pattern {"slug":"fluid-eight/werk"} /-->
 <!-- wp:pattern {"slug":"fluid-eight/werkwijze"} /-->
 <!-- wp:pattern {"slug":"fluid-eight/over"} /-->
 <!-- wp:pattern {"slug":"fluid-eight/faq"} /-->

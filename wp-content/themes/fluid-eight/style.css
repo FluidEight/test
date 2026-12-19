@@ -244,3 +244,11 @@ Text Domain: fluid-eight
 
 /* Geen witte strook tussen header, inhoud en footer. */
 .wp-site-blocks > * + * { margin-block-start: 0; }
+
+/* Projecten: één vlak per project. */
+.project { border-radius: 4px; }
+.project h3 { margin-top: 0; }
+.wp-block-post-content > section > .project { box-sizing: border-box; }
+
+/* Grote lus naast de hero: enkel zichtbaar in de stijlvariatie "Studio Lus". */
+.hero-lus { display: none; }

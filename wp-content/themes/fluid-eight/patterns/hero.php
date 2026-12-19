@@ -24,5 +24,10 @@
 	<!-- wp:paragraph {"className":"is-style-contact-direct","style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}}} -->
 	<p class="is-style-contact-direct" style="margin-top:var(--wp--preset--spacing--40)">Liever meteen bellen of mailen?<br><a href="tel:+32470000000">0470 00 00 00</a> of <a href="mailto:hallo@fluideight.be">hallo@fluideight.be</a></p>
 	<!-- /wp:paragraph -->
+	<!-- wp:html -->
+	<div class="hero-lus" aria-hidden="true">
+		<svg viewBox="0 0 600 300" focusable="false"><path class="hero-lus__pad" pathLength="1" d="M300,150 C240,60 60,60 60,150 C60,240 240,240 300,150 C360,60 540,60 540,150 C540,240 360,240 300,150"/><circle class="hero-lus__punt" r="14"/></svg>
+	</div>
+	<!-- /wp:html -->
 </section>
 <!-- /wp:group -->
