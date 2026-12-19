@@ -1,0 +1,178 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"title": "Studio",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "paper",
+					"color": "#FFFFFF",
+					"name": "Wit"
+				},
+				{
+					"slug": "wash",
+					"color": "#F1EAE5",
+					"name": "Zandroze vlak"
+				},
+				{
+					"slug": "ink",
+					"color": "#222224",
+					"name": "Bijna zwart"
+				},
+				{
+					"slug": "muted",
+					"color": "#66625F",
+					"name": "Gedempt"
+				},
+				{
+					"slug": "line",
+					"color": "#D8CFC9",
+					"name": "Lijn"
+				},
+				{
+					"slug": "accent",
+					"color": "#1F1FD8",
+					"name": "Elektrisch blauw"
+				},
+				{
+					"slug": "highlight",
+					"color": "#1F1FD8",
+					"name": "Markering"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "kop",
+					"name": "Manrope",
+					"fontFamily": "Manrope, system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Manrope",
+							"fontWeight": "500",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/manrope-latin-500-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Manrope",
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/manrope-latin-700-normal.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "tekst",
+					"name": "Manrope",
+					"fontFamily": "Manrope, system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Manrope",
+							"fontWeight": "500",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/manrope-latin-500-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Manrope",
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/manrope-latin-700-normal.woff2"
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"typography": {
+			"fontWeight": "500"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--kop)",
+					"fontWeight": "500",
+					"lineHeight": "1.12",
+					"textWrap": "balance",
+					"letterSpacing": "-0.015em"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--xx-large)",
+					"lineHeight": "1.05"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--x-large)"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--large)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--accent)"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--accent)"
+					}
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--ink)",
+					"text": "#FFFFFF"
+				},
+				"typography": {
+					"fontWeight": "500",
+					"fontSize": "var(--wp--preset--font-size--medium)"
+				},
+				"border": {
+					"radius": "100px"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.85rem",
+						"bottom": "0.85rem",
+						"left": "1.5rem",
+						"right": "1.5rem"
+					}
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--accent)",
+						"text": "#FFFFFF"
+					}
+				}
+			},
+			"caption": {
+				"color": {
+					"text": "var(--wp--preset--color--muted)"
+				},
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--small)"
+				}
+			}
+		},
+		"css": ".wp-block-post-content > section > h2.wp-block-heading { border-bottom: 1px solid var(--wp--preset--color--ink); padding-bottom: var(--wp--preset--spacing--40); margin-bottom: var(--wp--preset--spacing--50); } .dienst { background: #fff; border: 0 !important; border-radius: 20px; padding: clamp(1.5rem, 3vw, 2.5rem) !important; margin-bottom: 1rem !important; } .dienst + .dienst { margin-top: 0 !important; } .dienst h3 { font-size: var(--wp--preset--font-size--x-large); } .wp-block-image img { border-radius: 20px !important; } .is-style-stappen > li::before { font-family: var(--wp--preset--font-family--tekst); font-weight: 500; font-size: 2.5rem; top: -0.35em; } .is-style-stappen > li { padding-left: 4rem; } .wp-block-post-content > section:first-child h1 { font-size: clamp(2.6rem, 6vw, 4.75rem); line-height: 1.05; letter-spacing: -0.02em; } .wp-block-post-content > section:last-child h2 { font-size: clamp(2.75rem, 7.5vw, 6rem); line-height: 1.02; letter-spacing: -0.03em; border: 0 !important; padding-bottom: 0; box-sizing: border-box; padding-inline-end: max(0px, calc(min(100%, 52rem) - 14ch)); } .is-style-contact-direct a { border-bottom-width: 2px; border-bottom-color: var(--wp--preset--color--accent); } .lus__deel { font-family: var(--wp--preset--font-family--tekst); font-weight: 500; } .logo__naam { font-weight: 700; letter-spacing: -0.02em; } .lus__kruis, .logo__punt { fill: var(--wp--preset--color--accent); } .project { border-radius: 20px; }"
+	}
+}

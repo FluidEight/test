@@ -53,20 +53,11 @@ Neem een lichte formulierplugin, bijvoorbeeld WPForms Lite of Contact Form 7, en
 
 ## Stijl
 
-Standaard gebruikt het thema **Studio**, geïnspireerd op de beeldtaal van iO Digital: één geometrische letter (Manrope) in medium gewicht, zandroze vlakken met witte kaarten, zwarte pilknoppen en elektrisch blauw als accent.
+Standaard gebruikt het thema **Karakter**: grote koppen in Instrument Serif, lopende tekst in Manrope, elektrisch blauw (`#1F1FD8`) met zonnig geel (`#FFC93C`). Diensten en projecten staan als grote rijen met lijnen. Rechtsonder staat op desktop een ronde gele knop "Plan een gesprek" (`parts/footer.html`). Op gsm is die verborgen, omdat de Contact-knop daar al in de header staat.
 
-| Rol | Keuze |
-|---|---|
-| Letter | Manrope 500 (koppen en tekst) |
-| Bijna zwart | `#222224` |
-| Accent | `#1F1FD8` |
-| Vlak | `#F1EAE5` |
+Inspiratie: Build in Amsterdam (contrast schreef/schreefloos), Locomotive (grote typografische rijen), Basic/Dept (rond zwevend element), Dogstudio (durf in de toon).
 
-Drie alternatieven zitten als stijlvariatie in het thema (Weergave → Editor → Stijlen):
-
-- **Studio Lus**: Studio met een grote acht naast de hero-titel die zichzelf tekent (vanaf 1100 px breed) en een blauwe slotband.
-- **Studio Donker**: Studio in een donkere versie.
-- **Kobalt**: Schibsted Grotesk zwaar, kobaltblauwe vlakken, roze accent.
+Andere stijlen in het thema (Weergave → Editor → Stijlen): **Studio** (geïnspireerd op iO Digital), **Studio Lus**, **Studio Donker** en **Kobalt**.
 
 ## Logo
 

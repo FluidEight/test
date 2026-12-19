@@ -14,13 +14,13 @@
 
 	<!-- wp:group {"className":"project","backgroundColor":"wash","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50","right":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
 	<div class="wp-block-group project has-wash-background-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)">
-		<!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
-		<p class="has-muted-color has-text-color has-small-font-size">Surfing Elephant en Elephant Events, Wenduine</p>
-		<!-- /wp:paragraph -->
-
 		<!-- wp:heading {"level":3} -->
-		<h3 class="wp-block-heading">Advertenties voor bedrijfsevents en één nieuwe website</h3>
+		<h3 class="wp-block-heading">Surfing Elephant</h3>
 		<!-- /wp:heading -->
+
+		<!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
+		<p class="has-muted-color has-text-color has-small-font-size">Surfschool, strandbar en eventlocatie in Wenduine</p>
+		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph -->
 		<p>Surfing Elephant is een surfschool met strandbar aan de kust. Onder de naam Elephant Events organiseren ze er teambuildings en bedrijfsfeesten. Sinds augustus 2026 beheer ik hun Google Ads-campagnes, met elke maand een evaluatie van kosten en aanvragen. Daarnaast bouw ik een nieuwe WordPress-site die hun twee websites samenbrengt, in het Nederlands en het Engels, zonder te verliezen wat ze vandaag al scoren in Google.</p>

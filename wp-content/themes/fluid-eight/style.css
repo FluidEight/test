@@ -252,3 +252,35 @@ Text Domain: fluid-eight
 
 /* Grote lus naast de hero: enkel zichtbaar in de stijlvariatie "Studio Lus". */
 .hero-lus { display: none; }
+
+/* Ronde contactknop rechtsonder. Standaard verborgen; de basisstijl zet hem aan. */
+.zwevende-knop { display: none; }
+.zwevende-knop {
+	position: fixed;
+	right: clamp(0.75rem, 2vw, 1.5rem);
+	bottom: clamp(0.75rem, 2vw, 1.5rem);
+	z-index: 50;
+	width: 7.25rem;
+	height: 7.25rem;
+	border-radius: 50%;
+	background: var(--wp--preset--color--highlight);
+	color: var(--wp--preset--color--ink);
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.3rem;
+	text-align: center;
+	text-decoration: none;
+	font-weight: 700;
+	font-size: 0.9rem;
+	line-height: 1.15;
+	box-shadow: 0 8px 24px rgb(24 24 27 / 0.18);
+	transition: transform 0.2s ease;
+}
+.zwevende-knop:hover { transform: rotate(-8deg) scale(1.05); color: var(--wp--preset--color--ink); }
+.zwevende-knop svg { width: 2.4rem; height: auto; overflow: visible; }
+.zwevende-knop path { fill: none; stroke: var(--wp--preset--color--ink); stroke-width: 4; stroke-linecap: round; }
+/* Op gsm staat de Contact-knop al in de header; een zwevende knop zou tekst bedekken. */
+@media (max-width: 781px) {
+	body .zwevende-knop { display: none; }
+}

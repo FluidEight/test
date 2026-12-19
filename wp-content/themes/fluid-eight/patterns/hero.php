@@ -8,11 +8,11 @@
 <!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"52rem"}} -->
 <section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:heading {"level":1} -->
-	<h1 class="wp-block-heading">Ik zet digitale tools in waar ze je kmo tijd of klanten opleveren.</h1>
+	<h1 class="wp-block-heading">Minder copy-paste, meer klanten.</h1>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"fontSize":"large","style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}}} -->
-	<p class="has-large-font-size" style="margin-top:var(--wp--preset--spacing--40)">Ik ben [voornaam] van Fluid Eight. Ik denk mee over de aanpak en bouw het daarna zelf: automatisering, AI-toepassingen, advertenties en websites.</p>
+	<p class="has-large-font-size" style="margin-top:var(--wp--preset--spacing--40)">Ik ben [voornaam] van Fluid Eight. Ik help kmo’s met automatisering, AI, advertenties en websites. Eerst kijk ik hoe je werkt, daarna bouw ik wat je tijd of klanten oplevert.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
