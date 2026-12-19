@@ -39,6 +39,11 @@
 					"slug": "highlight",
 					"color": "#8F8FFF",
 					"name": "Markering"
+				},
+				{
+					"slug": "signaal",
+					"color": "#8F8FFF",
+					"name": "Signaal (logo)"
 				}
 			]
 		},

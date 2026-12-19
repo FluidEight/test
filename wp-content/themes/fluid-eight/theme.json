@@ -49,6 +49,11 @@
 					"slug": "highlight",
 					"color": "#FFC93C",
 					"name": "Zon"
+				},
+				{
+					"slug": "signaal",
+					"color": "#1F1FD8",
+					"name": "Signaal (logo)"
 				}
 			]
 		},

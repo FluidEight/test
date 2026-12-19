@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Limoen",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "paper",
+					"color": "#FFFFFF",
+					"name": "Papier"
+				},
+				{
+					"slug": "wash",
+					"color": "#F3F1F5",
+					"name": "Vlak"
+				},
+				{
+					"slug": "ink",
+					"color": "#2B1840",
+					"name": "Inkt"
+				},
+				{
+					"slug": "muted",
+					"color": "#645E6B",
+					"name": "Gedempt"
+				},
+				{
+					"slug": "line",
+					"color": "#DAD3E1",
+					"name": "Lijn"
+				},
+				{
+					"slug": "accent",
+					"color": "#5B2D8E",
+					"name": "Accent"
+				},
+				{
+					"slug": "highlight",
+					"color": "#C8F031",
+					"name": "Markering"
+				},
+				{
+					"slug": "signaal",
+					"color": "#5E8A00",
+					"name": "Signaal (logo)"
+				}
+			]
+		}
+	}
+}

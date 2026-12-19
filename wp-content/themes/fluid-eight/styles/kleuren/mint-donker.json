@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Mint donker",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "paper",
+					"color": "#0C2B2E",
+					"name": "Papier"
+				},
+				{
+					"slug": "wash",
+					"color": "#12373A",
+					"name": "Vlak"
+				},
+				{
+					"slug": "ink",
+					"color": "#F1F3EE",
+					"name": "Inkt"
+				},
+				{
+					"slug": "muted",
+					"color": "#B3C2BD",
+					"name": "Gedempt"
+				},
+				{
+					"slug": "line",
+					"color": "#2A4D50",
+					"name": "Lijn"
+				},
+				{
+					"slug": "accent",
+					"color": "#3EE6B5",
+					"name": "Accent"
+				},
+				{
+					"slug": "highlight",
+					"color": "#3EE6B5",
+					"name": "Markering"
+				},
+				{
+					"slug": "signaal",
+					"color": "#3EE6B5",
+					"name": "Signaal (logo)"
+				}
+			]
+		}
+	}
+}

@@ -117,6 +117,11 @@
 					"slug": "highlight",
 					"color": "#1F1FD8",
 					"name": "Markering"
+				},
+				{
+					"slug": "signaal",
+					"color": "#1F1FD8",
+					"name": "Signaal (logo)"
 				}
 			]
 		},

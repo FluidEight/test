@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Fuchsia donker",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "paper",
+					"color": "#0B261C",
+					"name": "Papier"
+				},
+				{
+					"slug": "wash",
+					"color": "#0F3326",
+					"name": "Vlak"
+				},
+				{
+					"slug": "ink",
+					"color": "#EFF2EE",
+					"name": "Inkt"
+				},
+				{
+					"slug": "muted",
+					"color": "#B2C0B8",
+					"name": "Gedempt"
+				},
+				{
+					"slug": "line",
+					"color": "#28503F",
+					"name": "Lijn"
+				},
+				{
+					"slug": "accent",
+					"color": "#FF4FA3",
+					"name": "Accent"
+				},
+				{
+					"slug": "highlight",
+					"color": "#FF4FA3",
+					"name": "Markering"
+				},
+				{
+					"slug": "signaal",
+					"color": "#FF4FA3",
+					"name": "Signaal (logo)"
+				}
+			]
+		}
+	}
+}

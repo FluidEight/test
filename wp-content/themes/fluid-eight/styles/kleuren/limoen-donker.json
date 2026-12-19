@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Limoen donker",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "paper",
+					"color": "#21122F",
+					"name": "Papier"
+				},
+				{
+					"slug": "wash",
+					"color": "#2B1840",
+					"name": "Vlak"
+				},
+				{
+					"slug": "ink",
+					"color": "#F3F1F5",
+					"name": "Inkt"
+				},
+				{
+					"slug": "muted",
+					"color": "#BDB4C6",
+					"name": "Gedempt"
+				},
+				{
+					"slug": "line",
+					"color": "#45305A",
+					"name": "Lijn"
+				},
+				{
+					"slug": "accent",
+					"color": "#C8F031",
+					"name": "Accent"
+				},
+				{
+					"slug": "highlight",
+					"color": "#C8F031",
+					"name": "Markering"
+				},
+				{
+					"slug": "signaal",
+					"color": "#C8F031",
+					"name": "Signaal (logo)"
+				}
+			]
+		}
+	}
+}

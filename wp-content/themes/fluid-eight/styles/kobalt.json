@@ -39,6 +39,11 @@
 					"slug": "highlight",
 					"color": "#FFB3C7",
 					"name": "Roze"
+				},
+				{
+					"slug": "signaal",
+					"color": "#2234C9",
+					"name": "Signaal (logo)"
 				}
 			]
 		},

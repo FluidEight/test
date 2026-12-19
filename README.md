@@ -59,8 +59,12 @@ Inspiratie: Build in Amsterdam (contrast schreef/schreefloos), Locomotive (grote
 
 Andere stijlen in het thema (Weergave → Editor → Stijlen): **Studio** (geïnspireerd op iO Digital), **Studio Lus**, **Studio Donker** en **Kobalt**.
 
+## Kleuren
+
+De kleuren uit de logo-opties zitten als kleurpaletten in het thema (`styles/kleuren/`): **Mint** (diepzee en mint), **Limoen** (aubergine en limoen) en **Fuchsia** (bosgroen en fuchsia), elk ook in een donkere versie. Je kiest ze in **Weergave > Editor > Stijlen**, onder Kleuren > Paletten, bovenop de stijl die je koos. Neem bij Studio Donker de donkere versie, anders wordt de site licht. Alle tekst haalt WCAG AA. De felle kleur gebruik ik als accent en voor knoppen op een donkere band, nooit voor lopende tekst op wit.
+
 ## Logo
 
-Het logo staat in de header als HTML-blok: de acht als lijn naast de naam. Bij het laden tekent de lus zich en maakt een punt één ronde, bij hover of focus opnieuw. Wie "beperk beweging" aanzet, ziet het logo stil. De favicon (`assets/favicon.svg`) gebruikt hetzelfde teken.
+Het logo staat in de header als HTML-blok: de acht als lijn naast de naam, tweekleurig zoals in de logo-opties (links de inktkleur, rechts de signaalkleur van het palet). Bij het laden tekent de lus zich en maakt een punt één ronde, bij hover of focus opnieuw. Wie "beperk beweging" aanzet, ziet het logo stil. De favicon (`assets/favicon.svg`) gebruikt hetzelfde teken.
 
 Alle fonts vallen onder de SIL Open Font License (zie `assets/fonts/`).
