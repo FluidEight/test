@@ -1,0 +1,196 @@
+/*
+Theme Name: Fluid Eight
+Description: Thema voor Fluid Eight, digitale strategie voor kmo's. Eén doel: bezoekers snel laten begrijpen wat je doet en het makkelijk maken om contact op te nemen.
+Version: 0.1.0
+Requires at least: 6.5
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+Text Domain: fluid-eight
+*/
+
+/* Alles wat via theme.json kan, staat daar. Hier enkel wat theme.json niet aankan. */
+
+/* Skiplink: onzichtbaar tot iemand met Tab navigeert. */
+.skip-link.screen-reader-text:focus {
+	background: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
+	clip: auto;
+	clip-path: none;
+	height: auto;
+	width: auto;
+	left: 1rem;
+	top: 1rem;
+	padding: 0.75rem 1rem;
+	z-index: 100000;
+	text-decoration: underline;
+}
+
+/* Eén duidelijke focusstijl overal, ook op knoppen en formulieren. */
+:where(a, button, input, textarea, select, summary, .wp-element-button):focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+/* Op de donkere footer is oker beter zichtbaar (7,8:1). */
+.has-ink-background-color :where(a, button, .wp-element-button):focus-visible {
+	outline-color: var(--wp--preset--color--highlight);
+}
+
+/* Links in lopende tekst: dikke, rustige onderlijn die bij hover van kleur wisselt. */
+.entry-content a:not(.wp-element-button),
+.wp-block-post-content a:not(.wp-element-button) {
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 0.2em;
+	text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.entry-content a:not(.wp-element-button):hover,
+.wp-block-post-content a:not(.wp-element-button):hover {
+	text-decoration-color: var(--wp--preset--color--highlight);
+	text-decoration-thickness: 0.18em;
+}
+
+/* Contactgegevens in de hero: groot genoeg om op gsm met de duim te tikken. */
+.is-style-contact-direct a {
+	display: inline-block;
+	padding-block: 0.35rem;
+	text-decoration: none;
+	border-bottom: 3px solid var(--wp--preset--color--highlight);
+}
+.is-style-contact-direct a:hover {
+	border-bottom-color: var(--wp--preset--color--accent);
+}
+
+/* Werkwijze: echte volgorde, dus genummerd. Nummers in de headingfont. */
+.is-style-stappen {
+	counter-reset: stap;
+	list-style: none;
+	padding-left: 0;
+}
+.is-style-stappen > li {
+	counter-increment: stap;
+	position: relative;
+	padding-left: 3.25rem;
+	margin-bottom: var(--wp--preset--spacing--40);
+}
+.is-style-stappen > li::before {
+	content: counter(stap);
+	position: absolute;
+	left: 0;
+	top: -0.15em;
+	font-family: var(--wp--preset--font-family--kop);
+	font-size: var(--wp--preset--font-size--x-large);
+	line-height: 1;
+	color: var(--wp--preset--color--accent);
+}
+
+/* FAQ: native <details>, werkt zonder JavaScript en met toetsenbord. */
+.wp-block-details {
+	border-top: 1px solid var(--wp--preset--color--line);
+	padding-block: var(--wp--preset--spacing--30);
+}
+.wp-block-details:last-of-type {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+.wp-block-details summary {
+	cursor: pointer;
+	font-weight: 700;
+}
+.wp-block-details[open] summary {
+	margin-bottom: var(--wp--preset--spacing--20);
+}
+
+/* Formulieren (werkt met de meeste formulierplugins). */
+:where(.entry-content, .wp-block-post-content) :is(input[type="text"], input[type="email"], input[type="tel"], textarea, select) {
+	width: 100%;
+	font: inherit;
+	padding: 0.7rem 0.8rem;
+	border: 2px solid var(--wp--preset--color--muted);
+	border-radius: 4px;
+	background: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		transition: none !important;
+		animation: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Diensten: rijen gescheiden door een lijn, geen kaartjes. */
+.dienst {
+	border-top: 1px solid var(--wp--preset--color--line);
+	padding-top: var(--wp--preset--spacing--40);
+	margin-bottom: var(--wp--preset--spacing--40);
+}
+.dienst h3 { margin-top: 0; hyphens: auto; }
+
+/* De lus: Fluid Eight als werkwijze. Het enige beeldelement met karakter op de site. */
+.lus {
+	margin: var(--wp--preset--spacing--50) 0 0;
+	max-width: 36rem;
+}
+.lus svg { display: block; width: 100%; height: auto; overflow: visible; }
+.lus__pad {
+	fill: none;
+	stroke: var(--wp--preset--color--accent);
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+.lus__punt { fill: var(--wp--preset--color--paper); stroke: var(--wp--preset--color--accent); stroke-width: 3; }
+.lus__kruis { fill: var(--wp--preset--color--highlight); }
+.lus__label {
+	font-family: var(--wp--preset--font-family--tekst);
+	font-weight: 700;
+	font-size: 20px;
+	fill: var(--wp--preset--color--ink);
+	text-anchor: middle;
+}
+.lus__label--klein {
+	font-weight: 400;
+	font-size: 17px;
+	fill: var(--wp--preset--color--muted);
+	stroke: var(--wp--preset--color--paper);
+	stroke-width: 8px;
+	stroke-linejoin: round;
+	paint-order: stroke;
+}
+.lus__deel {
+	font-family: var(--wp--preset--font-family--kop);
+	font-size: 22px;
+	fill: var(--wp--preset--color--accent);
+	text-anchor: middle;
+}
+
+/* Eén bewegend moment: de lus tekent zichzelf als ze in beeld komt. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.lus__pad {
+			stroke-dasharray: 1;
+			animation: lus-teken linear both;
+			animation-timeline: view();
+			animation-range: entry 10% cover 45%;
+		}
+	}
+}
+@keyframes lus-teken {
+	from { stroke-dashoffset: 1; }
+	to { stroke-dashoffset: 0; }
+}
+
+@media (max-width: 781px) {
+	.dienst { gap: 0.25rem; }
+	.lus__label { font-size: 24px; }
+	.lus__deel { font-size: 26px; }
+}
+
+/* Secties op de startpagina sluiten op elkaar aan, zonder witte strook tussen gekleurde vlakken. */
+.wp-block-post-content > section.wp-block-group { margin-block-start: 0; }
+
+/* Alle secties delen één linkerkant (52rem); lopende tekst blijft onder ±70 tekens per regel. */
+/* WordPress centreert kinderen met margin auto, dus geen max-width maar rechter-padding. */
+.wp-block-post-content > section > :is(p, ol, ul, .wp-block-details) {
+	box-sizing: border-box;
+	padding-inline-end: max(0px, calc(min(100%, 52rem) - 40rem));
+}
